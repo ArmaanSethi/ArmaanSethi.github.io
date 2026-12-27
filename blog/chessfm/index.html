@@ -277,10 +277,25 @@
       <section class="chapter reveal" id="ch-depth">
         <div class="prose">
           <p class="chapter-num">04 / Test-Time Compute Physics</p>
-          <h2>1/R Scaling Holds Playing Strength Flat Out to 16x Depth</h2>
+          <h2>Why 1/R Stops Depth Collapse (and Why Anyone Should Care)</h2>
           <p class="chapter-lead">
-            A classic failure mode of looped transformers is overthinking: standard models peak at their training depth (<code>R=8</code>) and steadily degrade if you let them loop longer (<code>-103.7 Elo</code> curvature, <code>p=0.0392</code>). Dividing each recurrent residual step by the loop count (<span class="term" tabindex="0" data-tip="1/R Loop-mUP: divides each recurrent residual update by the loop count R so the core behaves like a contractive ODE solver with bounded activation norm.">1/R Loop-mUP</span>) turns the loop into a well-behaved differential equation solver and holds strength completely flat out to <code>R=128</code> (16x training depth, <code>p=0.604</code>).
+            <strong>Why care:</strong> The entire promise of looped transformers is letting an AI spend extra thinking steps on hard problems at test time. Standard looped models break that promise: run them deeper than training (<code>R &gt; 8</code>) and they overthink and collapse (<code>-103.7 Elo</code> curvature, <code>p=0.0392</code>). Dividing each recurrent step by the loop count (<span class="term" tabindex="0" data-tip="1/R Loop-mUP: divides each recurrent residual update by the loop count R so the core behaves like a contractive ODE solver with bounded activation norm.">1/R Loop-mUP</span>) keeps activations bounded like an ODE solver and holds playing strength completely flat out to <code>R=128</code> (16x training depth, <code>p=0.604</code>).
           </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">1080p Visual Clip &middot; The Test-Time Compute Wall</p>
+              <h3 class="figure-title">Let a Normal Looped AI Think Longer, and It Gets Worse</h3>
+            </div>
+            <a class="ctrl-btn" href="/blog/chessfm/media.html" style="text-decoration:none;">Download 1080p MP4 &rarr;</a>
+          </div>
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
+            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="/assets/media/06-depth-collapse.mp4?v=1" type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         <!-- FIGURE 2 -->

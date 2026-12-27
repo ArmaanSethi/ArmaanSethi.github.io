@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ site.title }}</title>
-  <meta name="description" content="Armaan Sethi: independent ML research on looped transformers, mechanistic interpretability, and verifiable LLM post-training and safety.">
+  <meta name="description" content="Armaan Sethi: independent ML research on silent looped reasoning, mechanistic interpretability, and verifiable LLM post-training and safety.">
 
   <!-- Favicon -->
   <link rel="icon"
@@ -31,33 +31,33 @@
       </nav>
     </header>
 
-    <p class="intro">Software engineer working on foundation models in San Francisco. My independent research tests how neural networks think silently in loops, share internal thoughts across model sizes without retraining, and resist forgetting or backdoors under exact, un-gameable oracles.</p>
+    <p class="intro">Software engineer working on foundation models in San Francisco. I use exact, un-gameable environments as a microscope to study three open frontier problems: how transformers think silently in loops without English text, how internal thoughts transfer across models with zero retraining, and how to stop forgetting and erase sleeper backdoors.</p>
 
     <div class="start-here">
-      <div class="start-here-kicker">Start Here &middot; 30-Second Visual Tour</div>
-      <p class="start-here-copy">Short on time? Watch all five core findings in crisp 1080p animations, or scrub the live Thinking Loops and Thought Grafting labs in your browser.</p>
+      <div class="start-here-kicker">Start Here &middot; Two Microscopes Into Silent Thinking</div>
+      <p class="start-here-copy">Short on time? Watch all 6 core findings in crisp 1080p animations, or open the two interactive interpretability labs to look <em>inside</em> a looping brain and <em>between</em> two different brains.</p>
       <div class="start-here-actions">
-        <a class="sh-btn sh-btn--primary" href="/blog/chessfm/media.html">Watch 5 HD Animations &rarr;</a>
-        <a class="sh-btn" href="/chess-fm/loopchess.html">WebGPU Thinking Loops Lab</a>
-        <a class="sh-btn" href="/blog/platonic-grafting/lab.html">Interactive Grafting Lab</a>
+        <a class="sh-btn sh-btn--primary" href="/blog/chessfm/media.html">Watch 6 HD Animations &rarr;</a>
+        <a class="sh-btn" href="/chess-fm/loopchess.html">Microscope 1: Thinking Loops Lab</a>
+        <a class="sh-btn" href="/blog/platonic-grafting/lab.html">Microscope 2: Thought Grafting Lab</a>
       </div>
     </div>
 
     <section>
       <h2>Research &amp; Writing</h2>
-      <p class="section-intro">Two complementary research tracks: pretraining tiny looped transformers from scratch to study silent reasoning physics, and stress-testing post-training, AI control, and backdoor erasure on 7 open-weight LLM families.</p>
+      <p class="section-intro">Every piece below starts with why it matters for general foundation models, shows the visual proof first, and tucks exact math and statistical audits into expandable drawers.</p>
       <ul class="writing-list">
         <li class="writing-item">
           <div class="writing-row">
-            <a class="writing-title" href="/blog/chessfm/">Teaching Transformers to Think Silently: From a 339 Elo LLM to a 0.93M Looped Chess Engine</a>
+            <a class="writing-title" href="/blog/chessfm/">Teaching Transformers to Think Silently: Looped Reasoning &amp; 1/R Depth Stability</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Forcing a 4B text LLM to think out loud in English stalled at 339 Elo. Pretraining a tiny 0.93M transformer that pauses and loops its own layers crossed 3,059 Elo, beat a 58.2M dense model at 40.8M scale, and stayed stable out to 16x training depth.</p>
+          <p class="writing-summary"><strong>Why care:</strong> Reasoning LLMs waste thousands of English tokens just to think harder, and normal looped models collapse if you run them deeper at test time. We show a 40.8M looped brain beating a 58.2M dense model (+136.7 Elo), a 0.93M brain crossing 3,059 Elo, and a simple 1/R rule that eliminates depth collapse out to 16x.</p>
           <div class="writing-links">
-            <span class="writing-tag">P1 &middot; Pretraining &middot; Latent Reasoning</span>
+            <span class="writing-tag">P1 &middot; Latent Test-Time Compute</span>
             <a href="/blog/chessfm/">Read Essay</a>
-            <a href="/chess-fm/loopchess.html">WebGPU Lab</a>
-            <a href="/blog/chessfm/media.html">1080p Media Kit</a>
+            <a href="/chess-fm/loopchess.html">Thinking Loops Lab</a>
+            <a href="/blog/chessfm/media.html">6 HD Animations</a>
             <a href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">GitHub</a>
           </div>
         </li>
@@ -66,7 +66,7 @@
             <a class="writing-title" href="/blog/platonic-grafting/">Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Can a 58M model lend its intuition to a 1M model mid-thought with zero retraining? One closed-form rotation adds +66.8 Elo instantly (random rotation crashes to -85.0 Elo), the small model naturally ignores hints when sure and listens 8.4x more when stuck, and Pre-RMSNorm creates a 6.49-loop decay law.</p>
+          <p class="writing-summary"><strong>Why care:</strong> Every time a lab trains a new model, steering vectors and safety probes get rebuilt from scratch. We prove two totally different models share the same internal geometry: one closed-form rotation gives a 63x smaller model +66.8 Elo with zero retraining, naturally self-gates 8.4x by uncertainty, and obeys a 6.49-loop Pre-RMSNorm decay law.</p>
           <div class="writing-links">
             <span class="writing-tag">P1 Spoke &middot; Mechanistic Interp</span>
             <a href="/blog/platonic-grafting/">Read Deep Dive</a>
@@ -79,7 +79,7 @@
             <a class="writing-title" href="/blog/game-posttrain-lab/">Using Exact Games to Stress-Test LLM Post-Training, Control, and Sleeper Unlearning</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Replacing noisy LLM judges with exact poker, Connect-4, and SQLite tool-use oracles across 7 open-weight LLM families (0.5B to 9.2B): 2.1x fewer FLOPs without forgetting, 83.7% to 100% probe-based AI control, and 7/7 frontier MLP sleeper backdoor erasure.</p>
+          <p class="writing-summary"><strong>Why care:</strong> Noisy LLM judges hide forgetting and covert sabotage. Using exact poker, Connect-4, and SQLite oracles across 7 open-weight LLM families (0.5B to 9.2B), we cut post-training FLOPs 2.1x with 96.8% zero-replay retention, hit 83.7% to 100% probe-based AI control, and erase sleeper backdoors across 7/7 frontier models by unlocking MLPs.</p>
           <div class="writing-links">
             <span class="writing-tag">P2 &middot; Post-Training &middot; AI Control &middot; Safety</span>
             <a href="/blog/game-posttrain-lab/">Read Essay</a>
