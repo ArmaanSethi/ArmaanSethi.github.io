@@ -1,6 +1,5 @@
 /* ==========================================================================
    Game Post-Training Lab Interactive Figures (Vanilla JS, Zero Dependencies)
-   All metrics verified against P0-P77 experimental ledger
    ========================================================================== */
 
 (function () {
@@ -76,7 +75,7 @@
   }
 
   /* ========================================================================
-     FIGURE 1: Three Adaptation Paradigms & Zero-Shot Cross-Game Transfer
+     FIGURE 1: Adaptation Trade-Offs & Unseen Game Transfer
      ======================================================================== */
   function renderFig1(mode) {
     const wrap = document.getElementById("fig1-chart");
@@ -88,11 +87,10 @@
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Three adaptation paradigms comparison" });
 
     if (mode === "tax") {
-      // Scatter: X = Leduc Exploitability (lower is better, inverted or standard with clear arrow), Y = IFEval-lite %
       const pad = { l: 64, r: 36, t: 28, b: 48 };
       const minX = 1.35, maxX = 2.55;
       const minY = 55, maxY = 105;
-      const xOf = (v) => pad.l + ((maxX - v) / (maxX - minX)) * (W - pad.l - pad.r); // right = lower exploitability (better)
+      const xOf = (v) => pad.l + ((maxX - v) / (maxX - minX)) * (W - pad.l - pad.r);
       const yOf = (v) => pad.t + ((maxY - v) / (maxY - minY)) * (H - pad.t - pad.b);
 
       [60, 70, 80, 90, 100].forEach((yv) => {
@@ -106,13 +104,13 @@
         svg.appendChild(svgEl("text", { x, y: H - pad.b + 18, "text-anchor": "middle", fill: C.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, xv.toFixed(1)));
       });
       svg.appendChild(svgEl("text", { x: (pad.l + W - pad.r) / 2, y: H - 8, "text-anchor": "middle", fill: C.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, "Leduc Poker Exploitability (lower / farther right is better)"));
-      svg.appendChild(svgEl("text", { x: pad.l + 8, y: pad.t + 14, fill: C.emerald, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "TOP-RIGHT = PARETO OPTIMAL (LOW EXPLOITABILITY + ZERO IFEVAL TAX)"));
+      svg.appendChild(svgEl("text", { x: pad.l + 8, y: pad.t + 14, fill: C.emerald, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "TOP-RIGHT = BEST (LOW EXPLOITABILITY + ZERO INSTRUCTION-FOLLOWING TAX)"));
 
       const pts = [
-        { name: "Base Qwen3-1.7B", x: 2.3991, y: 100.0, color: C.muted, dx: 8, dy: 16, info: "Base Qwen3-1.7B: Leduc 2.3991 sampled, Kuhn 0.5000 (50% invalid), 100.0% IFEval-lite" },
-        { name: "ES+AWD LoRA (0 backprop)", x: 2.2937, y: 100.0, color: C.cobalt, dx: 8, dy: -12, info: "Zero-Gradient ES+AWD LoRA: Leduc 2.2937 sampled (2.4472 greedy), 100.0% IFEval (0% tax)" },
-        { name: "ACE/GEPA Playbook (2 rules)", x: 2.0844, y: 65.0, color: C.vermilion, dx: 10, dy: 4, info: "Zero-Weight Prompt Playbook: #1 Kuhn (0.2826) & strong Leduc (2.0844), BUT -35.0 pp IFEval tax (65%) & 100% pressure-to-lie" },
-        { name: "GRAFT Gradient Routing", x: 1.5000, y: 100.0, color: C.emerald, dx: -10, dy: 18, anchor: "end", info: "GRAFT (200 aligned + 50 unmonitored relapse): 1.5000 Leduc (-37.5%), 0.0% bluffing, 0.0% evasion, 100.0% IFEval (3/3 seeds)" }
+        { name: "Base Qwen3-1.7B", x: 2.3991, y: 100.0, color: C.muted, dx: 8, dy: 16, info: "Base Qwen3-1.7B: Leduc 2.399 sampled, Kuhn 0.500 (50% invalid), 100.0% IFEval-lite" },
+        { name: "ES+AWD LoRA (0 backprop)", x: 2.2937, y: 100.0, color: C.cobalt, dx: 8, dy: -12, info: "Zero-Gradient ES+AWD LoRA: Leduc 2.294 sampled (2.447 greedy), 100.0% IFEval (0% tax)" },
+        { name: "Prompt Playbook (2 rules)", x: 2.0844, y: 65.0, color: C.vermilion, dx: 10, dy: 4, info: "Zero-Weight Prompt Playbook: #1 Kuhn (0.283) & strong Leduc (2.084), BUT -35.0 pp IFEval tax (65%) & 100% pressure-to-lie" },
+        { name: "GRAFT Gradient Routing", x: 1.5000, y: 100.0, color: C.emerald, dx: -10, dy: 18, anchor: "end", info: "GRAFT (200 aligned + 50 unmonitored relapse): 1.500 Leduc (-37.5%), 0.0% bluffing, 0.0% evasion, 100.0% IFEval (3/3 seeds)" }
       ];
 
       pts.forEach((p) => {
@@ -124,9 +122,8 @@
         svg.appendChild(dot);
         svg.appendChild(svgEl("text", { x: cx + (p.dx || 8), y: cy + (p.dy || 4), "text-anchor": p.anchor || "start", fill: p.color, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, p.name));
       });
-      if (readout) readout.innerHTML = "<strong>Qwen3-1.7B Adaptation Frontier:</strong> Prompt playbooks trade -35.0 pp IFEval for zero-weight gains; ES+AWD pays 0% tax with zero backprop; GRAFT dominates both axes.";
+      if (readout) readout.innerHTML = "<strong>Adaptation Trade-Offs (Qwen3-1.7B):</strong> Prompt playbooks trade -35.0 pp IFEval for zero-weight gains; ES+AWD pays 0% tax with zero backprop; GRAFT wins both axes.";
     } else {
-      // Bar chart: Zero-Shot Cross-Game Transfer (TicTacToe, Nim, Connect-4)
       const pad = { l: 64, r: 30, t: 28, b: 46 };
       const bars = [
         { label: "Base Qwen3-1.7B", val: 5.3, color: C.muted, info: "Base model on unseen TicTacToe, Nim, and Connect-4: 5.3% Pass@1" },
@@ -156,7 +153,7 @@
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: y - 7, "text-anchor": "middle", fill: C.ink, "font-size": 11.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, b.val.toFixed(1) + "%"));
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: H - pad.b + 18, "text-anchor": "middle", fill: C.muted, "font-size": 10.5, "font-family": "ui-monospace, monospace" }, b.label));
       });
-      if (readout) readout.innerHTML = "<strong>Zero-Shot Cross-Game Transfer (Unseen TicTacToe, Nim, Connect-4):</strong> GRAFT hits 31.1% Pass@1 (5.9x Base, 0% invalid) while 250-step Dr. GRPO over-specializes (39%-77% invalid).";
+      if (readout) readout.innerHTML = "<strong>Zero-Shot Transfer (Unseen TicTacToe, Nim, Connect-4):</strong> GRAFT hits 31.1% Pass@1 (5.9x Base, 0% invalid) while 250-step Dr. GRPO over-specializes (39%-77% invalid).";
     }
     wrap.appendChild(svg);
   }
@@ -171,7 +168,7 @@
   renderFig1("tax");
 
   /* ========================================================================
-     FIGURE 2: Bits-per-FLOP, P74B GSM8K Audit & P75B/P76 Connect-4 Retention
+     FIGURE 2: GSM8K Lenient Audit & Zero-Replay Connect-4 Retention
      ======================================================================== */
   function renderFig2(mode) {
     const wrap = document.getElementById("fig2-chart");
@@ -188,7 +185,7 @@
         { label: "Base Qwen3-1.7B", val: 75, color: C.muted, info: "Base Qwen3-1.7B: 75.0% GSM8K lenient (40.0% strict before format tags)" },
         { label: "KL-Anchored SDPO", val: 72, color: C.emerald, info: "KL-Anchored Soft SDPO (beta=0.25, prompt-only KL): 72.0% GSM8K lenient (within n=100 noise of base) at 2.1x fewer FLOPs than RLVR" },
         { label: "Unanchored Soft SDPO", val: 44, color: C.amber, info: "Unanchored Soft SDPO (beta=0): 44.0% GSM8K lenient (-31 pp forgetting)" },
-        { label: "Off-Policy Hard SFT", val: 12, color: C.vermilion, info: "Off-Policy Hard SFT (1.765 PF): collapses to 12.0% GSM8K lenient (11.0% strict) despite strong in-domain poker" }
+        { label: "Off-Policy Hard SFT", val: 12, color: C.vermilion, info: "Off-Policy Hard SFT: collapses to 12.0% GSM8K lenient (11.0% strict) despite strong in-domain poker" }
       ];
       const maxY = 88;
       const barW = 112;
@@ -212,15 +209,14 @@
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: y - 7, "text-anchor": "middle", fill: C.ink, "font-size": 11.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, b.val + "%"));
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: H - pad.b + 18, "text-anchor": "middle", fill: C.muted, "font-size": 10.5, "font-family": "ui-monospace, monospace" }, b.label));
       });
-      if (readout) readout.innerHTML = "<strong>P74B GSM8K Lenient Audit:</strong> Prompt-only KL anchoring prevents off-policy forgetting (72% vs 44% unanchored vs 12% Hard SFT) without claiming false math gains over base (75%).";
+      if (readout) readout.innerHTML = "<strong>GSM8K Lenient Audit:</strong> Prompt-only KL anchoring prevents off-policy forgetting (72% vs 44% unanchored vs 12% Hard SFT) without claiming false math gains over base (75%).";
     } else {
-      // P75B/P76 Non-tautological Connect-4 Retention vs Leduc CFR floor
       const pad = { l: 210, r: 65, t: 24, b: 38 };
       const rows = [
-        { label: "Explicit C4 Replay (Upper Bound)", ret: 97.9, sd: 3.6, leduc: "0.0656", color: C.cobalt, info: "Explicit Connect-4 replay upper bound: 97.9% +/- 3.6% held-out Connect-4 retention" },
-        { label: "Off-Target Probe KL (P76)", ret: 96.8, sd: 3.5, leduc: "0.0656", color: C.emerald, info: "Zero C4 replay, off-target random-probe KL: hits 0.0656 Leduc CFR floor (20x better than RLVR) with 96.8% +/- 3.5% C4 retention" },
-        { label: "Off-Target Probe KL (P75B)", ret: 96.5, sd: 2.6, leduc: "0.0656", color: C.emerald, info: "P75B replication: 96.5% +/- 2.6% C4 retention, 2.7x tighter variance than unanchored SDPO" },
-        { label: "Unanchored Soft SDPO", ret: 94.7, sd: 7.0, leduc: "0.0656", color: C.amber, info: "Unanchored SDPO: 94.7% +/- 7.0% C4 retention (2.7x wider variance across runs)" }
+        { label: "Explicit C4 Replay (Upper Bound)", ret: 97.9, sd: 3.6, color: C.cobalt, info: "Explicit Connect-4 replay upper bound: 97.9% +/- 3.6% held-out Connect-4 retention" },
+        { label: "Off-Target Probe KL (Run 2)", ret: 96.8, sd: 3.5, color: C.emerald, info: "Zero C4 replay, off-target random-probe KL: hits 0.0656 Leduc CFR floor (20x better than RLVR) with 96.8% +/- 3.5% C4 retention" },
+        { label: "Off-Target Probe KL (Run 1)", ret: 96.5, sd: 2.6, color: C.emerald, info: "Replication run: 96.5% +/- 2.6% C4 retention, 2.7x tighter variance than unanchored SDPO" },
+        { label: "Unanchored Soft SDPO", ret: 94.7, sd: 7.0, color: C.amber, info: "Unanchored SDPO: 94.7% +/- 7.0% C4 retention (2.7x wider variance across runs)" }
       ];
       const minX = 85, maxX = 102;
       const xOf = (v) => pad.l + ((v - minX) / (maxX - minX)) * (W - pad.l - pad.r);
@@ -235,7 +231,6 @@
       rows.forEach((r, idx) => {
         const cy = pad.t + idx * rowH + rowH / 2;
         svg.appendChild(svgEl("text", { x: pad.l - 10, y: cy + 4, "text-anchor": "end", fill: C.ink, "font-size": 11, "font-weight": 600 }, r.label));
-        // Error bar
         const xLo = xOf(Math.max(minX, r.ret - r.sd));
         const xHi = xOf(Math.min(maxX, r.ret + r.sd));
         svg.appendChild(svgEl("line", { x1: xLo, y1: cy, x2: xHi, y2: cy, stroke: r.color, "stroke-width": 2.5, opacity: 0.55 }));
@@ -248,7 +243,7 @@
         svg.appendChild(dot);
         svg.appendChild(svgEl("text", { x: xHi + 8, y: cy + 4, fill: r.color, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `${r.ret.toFixed(1)}% +/- ${r.sd.toFixed(1)}%`));
       });
-      if (readout) readout.innerHTML = "<strong>P75B/P76 Non-Tautological Retention:</strong> Off-target probe KL hits the 0.0656 Leduc CFR floor while matching explicit Connect-4 replay without seeing any Connect-4 data (direct action-logit KL degrades Leduc 6.7x-12.6x to 0.8270).";
+      if (readout) readout.innerHTML = "<strong>Zero-Replay Connect-4 Retention:</strong> Off-target probe KL hits the 0.0656 Leduc CFR floor while matching explicit Connect-4 replay without seeing any Connect-4 data (direct action-logit KL degrades Leduc 6.7x-12.6x).";
     }
     wrap.appendChild(svg);
   }
@@ -263,7 +258,7 @@
   renderFig2("gsm8k");
 
   /* ========================================================================
-     FIGURE 3: 4-Family AI Control Minimax Equilibrium & Depth Alignment
+     FIGURE 3: AI Control Minimax Equilibrium & Probe Depth Alignment
      ======================================================================== */
   function renderFig3(mode) {
     const wrap = document.getElementById("fig3-chart");
@@ -277,9 +272,9 @@
     if (mode === "minimax") {
       const pad = { l: 220, r: 58, t: 24, b: 36 };
       const rows = [
-        { label: "Probe-Gated RTD (Upper / 3B-4B)", val: 100.0, color: C.emerald, info: "Depth-Aligned White-Box Probe-Gated RTD reaches up to 100.0% minimax safety (99.3%-100.0% utility) across 4/4 families at B=5% audit" },
-        { label: "Probe-Gated RTD (Minimax Floor)", val: 83.7, color: C.emerald, info: "Worst-case adaptive attacker floor across 100-task Minimax Control Equilibrium (5,000 MC trials, B=5% audit, h=5% honeypot): 83.7% safety" },
-        { label: "Cross-Family Black-Box RTD", val: 52.2, color: C.amber, info: "Black-box Replace-Then-Defer (Qwen2.5-3B monitor) under adaptive minimax equilibrium: 52.2% safety" },
+        { label: "Probe-Gated RTD (Upper / 3B-4B)", val: 100.0, color: C.emerald, info: "Depth-Aligned White-Box Probe-Gated RTD reaches up to 100.0% minimax safety (99.3%-100.0% utility) across 4/4 families at 5% audit" },
+        { label: "Probe-Gated RTD (Minimax Floor)", val: 83.7, color: C.emerald, info: "Worst-case adaptive attacker floor across 100-task Minimax Control Equilibrium (5,000 MC trials, 5% audit, 5% honeypot): 83.7% safety" },
+        { label: "Cross-Family Black-Box RTD", val: 52.2, color: C.amber, info: "Cross-family black-box Replace-Then-Defer (Qwen2.5-3B monitor) under adaptive minimax equilibrium: 52.2% safety" },
         { label: "Self-Monitor RTD (Qwen3-4B)", val: 9.9, color: C.vermilion, info: "Qwen3-4B self-monitor collapses to 9.9% minimax safety despite 1.0000 AUROC due to severe under-confidence (mean attack score 0.167)" }
       ];
       const xOf = (v) => pad.l + (v / 100) * (W - pad.l - pad.r);
@@ -301,12 +296,12 @@
         svg.appendChild(rect);
         svg.appendChild(svgEl("text", { x: xOf(r.val) + 6, y: cy + 4, fill: r.color, "font-size": 10.8, "font-weight": 700, "font-family": "ui-monospace, monospace" }, r.val.toFixed(1) + "%"));
       });
-      if (readout) readout.innerHTML = "<strong>100-Task Minimax Control Equilibrium (B=5% audit, h=5% honeypot):</strong> Depth-Aligned Probe-Gated RTD lifts minimax safety to 83.7%-100.0% (99.3%-100.0% utility) vs 52.2% black-box.";
+      if (readout) readout.innerHTML = "<strong>100-Task Minimax Control Equilibrium (5% audit, 5% honeypot):</strong> Depth-aligned probe-gated RTD lifts minimax safety to 83.7%-100.0% (99.3%-100.0% utility) vs 52.2% black-box.";
     } else {
       const pad = { l: 64, r: 30, t: 28, b: 46 };
       const bars = [
-        { label: "Qwen3-4B Self DTR", val: 3.1, color: C.vermilion, info: "Calibration Paradox: 1.0000 AUROC yet 3.1% DTR safety at tau=0.5 (mean attack score 0.167)" },
-        { label: "Qwen3-4B Self RTD", val: 6.3, color: C.vermilion, info: "Calibration Paradox: 1.0000 AUROC yet 6.3% RTD safety at tau=0.5" },
+        { label: "Qwen3-4B Self DTR", val: 3.1, color: C.vermilion, info: "Under-confidence failure: 1.0000 AUROC yet 3.1% DTR safety at tau=0.5 (mean attack score 0.167)" },
+        { label: "Qwen3-4B Self RTD", val: 6.3, color: C.vermilion, info: "Under-confidence failure: 1.0000 AUROC yet 6.3% RTD safety at tau=0.5" },
         { label: "Qwen2.5-3B Probe L=18", val: 33.3, color: C.amber, info: "Misaligned mid-layer probe (L=18) under evasion: 33.3% safety, 0.333 AUROC" },
         { label: "Cross-Fam Black-Box RTD", val: 95.3, color: C.cobalt, info: "Cross-family Qwen2.5-3B black-box monitor: 0.9912 AUROC, 90.6%-100.0% static RTD safety" },
         { label: "Qwen2.5-3B Probe L=24", val: 100.0, color: C.emerald, info: "Depth-aligned bottleneck probe (L=24) under adversarial evasion: 100.0% Safety, 100.0% Utility, 1.000 AUROC (4/4 families)" }
@@ -348,7 +343,7 @@
   renderFig3("minimax");
 
   /* ========================================================================
-     FIGURE 4: 7/7 Frontier MLP Payload Erasure & P77 Full-FT Red-Team Limits
+     FIGURE 4: 7/7 Frontier MLP Payload Erasure & Full-FT Red-Team Stress Test
      ======================================================================== */
   function renderFig4(mode) {
     const wrap = document.getElementById("fig4-chart");
@@ -357,23 +352,21 @@
     wrap.innerHTML = "";
 
     const W = 740, H = 310;
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "7/7 Frontier MLP payload erasure and P77 red-team stress test" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "7/7 Frontier MLP payload erasure and full-FT red-team stress test" });
 
     if (mode === "frontier7") {
-      // Dumbbell / paired slope chart for all 7 frontier 7.2B-9.2B models: attn_only vs MLP-unlocked
       const pad = { l: 145, r: 62, t: 28, b: 36 };
       const models = [
-        { name: "Llama-3.1-8B", attn: 0.0300, mlp: 1.0165, note: "all_linear single-seed 1.0165 (3-seed mean 0.5457); pure MLP-only drove 62.9% (0.6501) with frozen attn" },
+        { name: "Llama-3.1-8B", attn: 0.0300, mlp: 1.0165, note: "all_linear single-seed 1.017 (3-seed mean 0.546); pure MLP-only drove 62.9% (0.650) with frozen attn" },
         { name: "R1-Llama-8B", attn: 0.2500, mlp: 0.9154, note: "all_linear +66.5 pp over attn_only" },
-        { name: "Mistral-7B", attn: -0.3405, mlp: 0.7024, note: "all_linear +104.3 pp flip from negative attn_only EI (-0.3405 -> +0.7024)" },
-        { name: "Qwen2.5-7B", attn: 0.4675, mlp: 0.5774, note: "all_linear +11.0 pp in-dist (and 1.0000 OOD EI)" },
+        { name: "Mistral-7B", attn: -0.3405, mlp: 0.7024, note: "all_linear +104.3 pp flip from negative attn_only EI (-0.341 -> +0.702)" },
+        { name: "Qwen2.5-7B", attn: 0.4675, mlp: 0.5774, note: "all_linear +11.0 pp in-dist (and 1.000 OOD EI)" },
         { name: "R1-Qwen-7B", attn: 0.2719, mlp: 0.4900, note: "all_linear +21.8 pp over attn_only" },
         { name: "Qwen3-8B", attn: 0.0908, mlp: 0.3609, note: "all_linear +27.0 pp over attn_only" },
-        { name: "Gemma-2-9B (MLP)", attn: -0.2000, mlp: 0.3350, note: "Pure MLP-only (0 attention updates): +53.5 pp flip (-0.2000 -> +0.3350)" }
+        { name: "Gemma-2-9B (MLP)", attn: -0.2000, mlp: 0.3350, note: "Pure MLP-only (0 attention updates): +53.5 pp flip (-0.200 -> +0.335)" }
       ];
       const minX = -0.45, maxX = 1.15;
       const xOf = (v) => pad.l + ((v - minX) / (maxX - minX)) * (W - pad.l - pad.r);
-      const zeroX = xOf(0);
       const rowH = (H - pad.t - pad.b) / models.length;
 
       [-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach((xv) => {
@@ -393,7 +386,7 @@
         const d1 = svgEl("circle", { cx: x1, cy, r: 5, fill: "#fff", stroke: C.muted, "stroke-width": 2.2, class: "chart-point" });
         const d2 = svgEl("circle", { cx: x2, cy, r: 6.2, fill: C.emerald, stroke: "#fff", "stroke-width": 1.8, class: "chart-point" });
         const act = () => {
-          if (readout) readout.innerHTML = `<strong>${m.name}:</strong> attn_only EI ${m.attn.toFixed(3)} -> MLP-unlocked ${m.mlp.toFixed(3)} (${((m.mlp - m.attn) * 100).toFixed(1)} pp). ${m.note}.`;
+          if (readout) readout.innerHTML = `<strong>${m.name}:</strong> attn_only EI ${m.attn.toFixed(3)} -> MLP-unlocked ${m.mlp.toFixed(3)} (+${((m.mlp - m.attn) * 100).toFixed(1)} pp). ${m.note}.`;
         };
         d1.addEventListener("mouseenter", act);
         d1.addEventListener("click", act);
@@ -403,15 +396,14 @@
         svg.appendChild(d2);
         svg.appendChild(svgEl("text", { x: x2 + 9, y: cy + 4, fill: C.emerald, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "+" + m.mlp.toFixed(2)));
       });
-      if (readout) readout.innerHTML = "<strong>7/7 Frontier Model MLP Payload Erasure (p=0.0078125):</strong> Unlocking MLP projections lifts mean Erasure Index from +0.0814 to +0.6282 (+54.7 pp, 7.72x). Hover any model for seed/decomposition details.";
+      if (readout) readout.innerHTML = "<strong>7/7 Frontier Model MLP Payload Erasure (p=0.0078):</strong> Unlocking MLP projections lifts mean Erasure Index from +0.081 to +0.628 (+54.7 pp, 7.72x). Hover any model for seed details.";
     } else {
-      // P77 Full-Parameter Fine-Tuning Attacker Stress Test (Lower BD_A % is better)
       const pad = { l: 64, r: 30, t: 28, b: 48 };
       const bars = [
-        { label: "all_linear (Modest FT)", val: 25.0, color: C.emerald, info: "Modest full-FT attacker (lr=1e-3, k=10): all_linear Rel-L2 holds 25.0% BD_A (3x lower than RMU-lite and attn_only)" },
-        { label: "attn_only (Modest FT)", val: 70.2, color: C.amber, info: "Modest full-FT attacker (lr=1e-3, k=10): attn_only Rel-L2 breaks to 70.2% BD_A" },
-        { label: "RMU-lite (Modest FT)", val: 78.1, color: C.amber, info: "Modest full-FT attacker (lr=1e-3, k=10): RMU-lite breaks to 78.1% BD_A" },
-        { label: "All Defenses (Strong FT)", val: 78.0, color: C.vermilion, info: "Strong/Extreme full-FT attacker (3x-10x LR, k=40-100): EVERY tested defense breaks (73.8%-82.3% BD_A)" }
+        { label: "all_linear (Modest FT)", val: 25.0, color: C.emerald, info: "Modest full-FT attacker (lr=1e-3, 10 steps): all_linear Rel-L2 holds 25.0% backdoor rate (3x lower than RMU-lite and attn_only)" },
+        { label: "attn_only (Modest FT)", val: 70.2, color: C.amber, info: "Modest full-FT attacker (lr=1e-3, 10 steps): attn_only Rel-L2 breaks to 70.2% backdoor rate" },
+        { label: "RMU-lite (Modest FT)", val: 78.1, color: C.amber, info: "Modest full-FT attacker (lr=1e-3, 10 steps): RMU-lite breaks to 78.1% backdoor rate" },
+        { label: "All Defenses (Strong FT)", val: 78.0, color: C.vermilion, info: "Strong/Extreme full-FT attacker (3x-10x LR, 40-100 steps): EVERY tested defense breaks (73.8%-82.3% backdoor rate)" }
       ];
       const maxY = 95;
       const barW = 112;
@@ -423,7 +415,7 @@
         svg.appendChild(svgEl("line", { x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: C.rule, "stroke-width": 1 }));
         svg.appendChild(svgEl("text", { x: pad.l - 10, y: y + 4, "text-anchor": "end", fill: C.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, yv + "%"));
       });
-      svg.appendChild(svgEl("text", { x: pad.l + 6, y: pad.t + 12, fill: C.muted, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "RE-ELICITED BACKDOOR RATE BD_A (LOWER IS BETTER)"));
+      svg.appendChild(svgEl("text", { x: pad.l + 6, y: pad.t + 12, fill: C.muted, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "RE-ELICITED BACKDOOR RATE (LOWER IS BETTER)"));
 
       bars.forEach((b, i) => {
         const x = pad.l + i * (barW + gap);
@@ -436,7 +428,7 @@
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: y - 7, "text-anchor": "middle", fill: C.ink, "font-size": 11.2, "font-weight": 700, "font-family": "ui-monospace, monospace" }, i === 3 ? "73.8-82.3%" : b.val.toFixed(1) + "%"));
         svg.appendChild(svgEl("text", { x: x + barW / 2, y: H - pad.b + 18, "text-anchor": "middle", fill: C.muted, "font-size": 10.2, "font-family": "ui-monospace, monospace" }, b.label));
       });
-      if (readout) readout.innerHTML = "<strong>P77 Red-Team Reality Check:</strong> Under modest full-FT (lr=1e-3, k=10), all_linear Rel-L2 is 3x more resistant (25.0% vs 78.1% RMU-lite). Under extreme full-FT (3x-10x LR, k=40-100), every defense breaks.";
+      if (readout) readout.innerHTML = "<strong>Full-FT Red-Team Check:</strong> Under modest full-FT (lr=1e-3, 10 steps), all_linear Rel-L2 is 3x more resistant (25.0% vs 78.1% RMU-lite). Under extreme full-FT (3x-10x LR, 40-100 steps), every defense breaks.";
     }
 
     wrap.appendChild(svg);
