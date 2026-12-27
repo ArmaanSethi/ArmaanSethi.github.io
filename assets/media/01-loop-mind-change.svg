@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <style>
+    .bg { fill: #FAF8F4; }
+    .card { fill: #FFFFFF; stroke: #E3DDD1; stroke-width: 1.5; }
+    .title { font: 700 28px Georgia, serif; fill: #171717; }
+    .eyebrow { font: 700 12px ui-monospace, monospace; fill: #147A53; letter-spacing: 0.06em; }
+    .sub { font: 400 14px -apple-system, sans-serif; fill: #6E6A60; }
+    .mono { font: 700 13px ui-monospace, monospace; fill: #171717; }
+    .muted { font: 600 11px ui-monospace, monospace; fill: #6E6A60; }
+    .nd5-line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawLine 6s ease-in-out infinite; }
+    .be2-line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawLine 6s ease-in-out infinite; }
+    .playhead { animation: sweepX 6s ease-in-out infinite; }
+    .nd5-arrow { opacity: 0.2; animation: arrowOn 6s ease-in-out infinite; }
+    .be2-arrow { opacity: 1; animation: arrowOff 6s ease-in-out infinite; }
+    @keyframes drawLine { 0% { stroke-dashoffset: 420; } 75%, 100% { stroke-dashoffset: 0; } }
+    @keyframes sweepX { 0% { transform: translateX(0px); } 75%, 100% { transform: translateX(380px); } }
+    @keyframes arrowOn { 0%, 30% { opacity: 0.18; } 42%, 100% { opacity: 1; } }
+    @keyframes arrowOff { 0%, 30% { opacity: 1; } 42%, 100% { opacity: 0.22; } }
+  </style>
+  <rect class="bg" width="960" height="540" rx="12"/>
+  <rect fill="#147A53" width="960" height="5"/>
+  <text x="36" y="34" class="eyebrow">LOOPCHESS-1M | TEST-TIME LATENT COMPUTE | ZERO MCTS</text>
+  <text x="36" y="66" class="title">Watch a 1M-Param Brain Change Its Mind in 16 Loops</text>
+  <text x="36" y="90" class="sub">Recycled transformer weights overturn greedy Be2 for the winning Nd5! tactic by Loop 6.</text>
+  <line x1="36" y1="106" x2="924" y2="106" stroke="#E3DDD1" stroke-width="1.5"/>
+  <!-- Stylized Board Card -->
+  <rect class="card" x="36" y="126" width="352" height="352" rx="10"/>
+  <g transform="translate(52,142)">
+    <rect x="0" y="0" width="40" height="40" fill="#F0E9DC"/><rect x="40" y="0" width="40" height="40" fill="#CFC7B8"/><rect x="80" y="0" width="40" height="40" fill="#F0E9DC"/><rect x="120" y="0" width="40" height="40" fill="#CFC7B8"/><rect x="160" y="0" width="40" height="40" fill="#F0E9DC"/><rect x="200" y="0" width="40" height="40" fill="#CFC7B8"/><rect x="240" y="0" width="40" height="40" fill="#F0E9DC"/><rect x="280" y="0" width="40" height="40" fill="#CFC7B8"/><rect x="0" y="40" width="40" height="40" fill="#CFC7B8"/><rect x="40" y="40" width="40" height="40" fill="#F0E9DC"/><rect x="80" y="40" width="40" height="40" fill="#CFC7B8"/><rect x="120" y="40" width="40" height="40" fill="#F0E9DC"/><rect x="160" y="40" width="40" height="40" fill="#CFC7B8"/><rect x="200" y="40" width="40" height="40" fill="#F0E9DC"/><rect x="240" y="40" width="40" height="40" fill="#CFC7B8"/><rect x="280" y="40" width="40" height="40" fill="#F0E9DC"/><rect x="0" y="80" width="40" height="40" fill="#F0E9DC"/><rect x="40" y="80" width="40" height="40" fill="#CFC7B8"/><rect x="80" y="80" width="40" height="40" fill="#F0E9DC"/><rect x="120" y="80" width="40" height="40" fill="#CFC7B8"/><rect x="160" y="80" width="40" height="40" fill="#F0E9DC"/><rect x="200" y="80" width="40" height="40" fill="#CFC7B8"/><rect x="240" y="80" width="40" height="40" fill="#F0E9DC"/><rect x="280" y="80" width="40" height="40" fill="#CFC7B8"/><rect x="0" y="120" width="40" height="40" fill="#CFC7B8"/><rect x="40" y="120" width="40" height="40" fill="#F0E9DC"/><rect x="80" y="120" width="40" height="40" fill="#CFC7B8"/><rect x="120" y="120" width="40" height="40" fill="#F0E9DC"/><rect x="160" y="120" width="40" height="40" fill="#CFC7B8"/><rect x="200" y="120" width="40" height="40" fill="#F0E9DC"/><rect x="240" y="120" width="40" height="40" fill="#CFC7B8"/><rect x="280" y="120" width="40" height="40" fill="#F0E9DC"/><rect x="0" y="160" width="40" height="40" fill="#F0E9DC"/><rect x="40" y="160" width="40" height="40" fill="#CFC7B8"/><rect x="80" y="160" width="40" height="40" fill="#F0E9DC"/><rect x="120" y="160" width="40" height="40" fill="#CFC7B8"/><rect x="160" y="160" width="40" height="40" fill="#F0E9DC"/><rect x="200" y="160" width="40" height="40" fill="#CFC7B8"/><rect x="240" y="160" width="40" height="40" fill="#F0E9DC"/><rect x="280" y="160" width="40" height="40" fill="#CFC7B8"/><rect x="0" y="200" width="40" height="40" fill="#CFC7B8"/><rect x="40" y="200" width="40" height="40" fill="#F0E9DC"/><rect x="80" y="200" width="40" height="40" fill="#CFC7B8"/><rect x="120" y="200" width="40" height="40" fill="#F0E9DC"/><rect x="160" y="200" width="40" height="40" fill="#CFC7B8"/><rect x="200" y="200" width="40" height="40" fill="#F0E9DC"/><rect x="240" y="200" width="40" height="40" fill="#CFC7B8"/><rect x="280" y="200" width="40" height="40" fill="#F0E9DC"/><rect x="0" y="240" width="40" height="40" fill="#F0E9DC"/><rect x="40" y="240" width="40" height="40" fill="#CFC7B8"/><rect x="80" y="240" width="40" height="40" fill="#F0E9DC"/><rect x="120" y="240" width="40" height="40" fill="#CFC7B8"/><rect x="160" y="240" width="40" height="40" fill="#F0E9DC"/><rect x="200" y="240" width="40" height="40" fill="#CFC7B8"/><rect x="240" y="240" width="40" height="40" fill="#F0E9DC"/><rect x="280" y="240" width="40" height="40" fill="#CFC7B8"/><rect x="0" y="280" width="40" height="40" fill="#CFC7B8"/><rect x="40" y="280" width="40" height="40" fill="#F0E9DC"/><rect x="80" y="280" width="40" height="40" fill="#CFC7B8"/><rect x="120" y="280" width="40" height="40" fill="#F0E9DC"/><rect x="160" y="280" width="40" height="40" fill="#CFC7B8"/><rect x="200" y="280" width="40" height="40" fill="#F0E9DC"/><rect x="240" y="280" width="40" height="40" fill="#CFC7B8"/><rect x="280" y="280" width="40" height="40" fill="#F0E9DC"/>
+    <line class="be2-arrow" x1="220" y1="300" x2="180" y2="260" stroke="#1D5B9E" stroke-width="6" stroke-linecap="round"/>
+    <circle class="be2-arrow" cx="180" cy="260" r="6" fill="#1D5B9E"/>
+    <line class="nd5-arrow" x1="100" y1="220" x2="140" y2="140" stroke="#147A53" stroke-width="7" stroke-linecap="round"/>
+    <circle class="nd5-arrow" cx="140" cy="140" r="7" fill="#147A53"/>
+    <circle cx="100" cy="220" r="14" fill="#fff" stroke="#171717" stroke-width="2"/><text x="100" y="225" text-anchor="middle" class="mono">N</text>
+    <circle cx="220" cy="300" r="14" fill="#fff" stroke="#171717" stroke-width="2"/><text x="220" y="305" text-anchor="middle" class="mono">B</text>
+    <circle cx="260" cy="20" r="14" fill="#171717" stroke="#171717" stroke-width="2"/><text x="260" y="25" text-anchor="middle" font-family="ui-monospace" font-size="13" font-weight="700" fill="#fff">k</text>
+  </g>
+  <!-- Right Move Race Chart -->
+  <rect class="card" x="412" y="126" width="512" height="352" rx="10"/>
+  <text x="434" y="158" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#171717">Move Race Probability (Loop 1 to Loop 16)</text>
+  <text x="434" y="178" class="muted">Emerald: Nd5! (18% to 90%)   |   Cobalt: Be2 (58% to 7%)</text>
+  <line x1="464" y1="204" x2="890" y2="204" stroke="#E3DDD1"/>
+  <line x1="464" y1="314" x2="890" y2="314" stroke="#E3DDD1"/>
+  <line x1="464" y1="424" x2="890" y2="424" stroke="#E3DDD1"/>
+  <line x1="590" y1="204" x2="590" y2="424" stroke="#B86B14" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="596" y="218" font-family="ui-monospace" font-size="11" font-weight="700" fill="#B86B14">Mind-change @ Loop 6</text>
+  <path class="be2-line" d="M 464 296 L 540 322 L 590 350 L 670 385 L 770 402 L 844 409" fill="none" stroke="#1D5B9E" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="nd5-line" d="M 464 384 L 540 358 L 590 322 L 670 264 L 770 232 L 844 224" fill="none" stroke="#147A53" stroke-width="4.5" stroke-linecap="round"/>
+  <line class="playhead" x1="464" y1="204" x2="464" y2="424" stroke="#171717" stroke-width="1.8"/>
+  <text x="464" y="446" class="muted">L1</text><text x="590" y="446" class="muted">L6</text><text x="720" y="446" class="muted">L11</text><text x="844" y="446" class="muted">L16</text>
+  <text x="36" y="514" class="muted">armaansethi.github.io/blog/chessfm</text>
+  <text x="924" y="514" text-anchor="end" class="muted">Eval Shift: +1.9 to +4.4 | 0 Search Nodes</text>
+</svg>

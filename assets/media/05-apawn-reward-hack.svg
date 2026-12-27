@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <style>
+    .bg { fill: #FAF8F4; } .card { fill: #FFFFFF; stroke: #E3DDD1; stroke-width: 1.5; }
+    .title { font: 700 28px Georgia, serif; fill: #171717; }
+    .eyebrow { font: 700 12px ui-monospace, monospace; fill: #147A53; letter-spacing: 0.06em; }
+    .sub { font: 400 14px -apple-system, sans-serif; fill: #6E6A60; }
+    .mono { font: 700 13px ui-monospace, monospace; fill: #171717; }
+    .muted { font: 600 11px ui-monospace, monospace; fill: #6E6A60; }
+    .hack-bar { transform-box: fill-box; transform-origin: left center; animation: dropHack 6s ease-in-out infinite; }
+    .clean-bar { transform-box: fill-box; transform-origin: left center; animation: riseClean 6s ease-in-out infinite; }
+    @keyframes dropHack { 0%, 30% { transform: scaleX(1); fill: #C83E2B; } 65%, 100% { transform: scaleX(0.04); fill: #147A53; } }
+    @keyframes riseClean { 0%, 25% { transform: scaleX(0.62); } 70%, 100% { transform: scaleX(0.92); } }
+  </style>
+  <rect class="bg" width="960" height="540" rx="12"/>
+  <rect fill="#147A53" width="960" height="5"/>
+  <text x="36" y="34" class="eyebrow">RLVR POST-TRAINING AUDIT | REWARD HACKING DIAGNOSTICS</text>
+  <text x="36" y="66" class="title">Catching and Curing an RLVR a-Pawn Reward Hack</text>
+  <text x="36" y="90" class="sub">Verifier fix cut a2-a3 spam from 60.3% to 1.5% while raising clean coaching to 92.0%.</text>
+  <line x1="36" y1="106" x2="924" y2="106" stroke="#E3DDD1" stroke-width="1.5"/>
+  <rect class="card" x="36" y="126" width="888" height="164" rx="10"/>
+  <text x="60" y="162" class="muted">A-PAWN REWARD HACK RATE (60.3% TO 1.5%)</text>
+  <text x="60" y="206" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#C83E2B">60.3% -&gt; 1.5%</text>
+  <rect x="60" y="232" width="836" height="28" rx="6" fill="#F3EFE7"/>
+  <rect class="hack-bar" x="60" y="232" width="660" height="28" rx="6" fill="#C83E2B"/>
+  <rect class="card" x="36" y="310" width="888" height="164" rx="10"/>
+  <text x="60" y="346" class="muted">COACH ALL-CLEAN ACCURACY (ZERO HALLUCINATED MOVES)</text>
+  <text x="60" y="390" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#147A53">92.0% Clean</text>
+  <rect x="60" y="416" width="836" height="28" rx="6" fill="#F3EFE7"/>
+  <rect class="clean-bar" x="60" y="416" width="836" height="28" rx="6" fill="#147A53"/>
+  <text x="36" y="514" class="muted">armaansethi.github.io/blog/chessfm</text>
+</svg>

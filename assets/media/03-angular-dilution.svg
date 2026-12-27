@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <style>
+    .bg { fill: #FAF8F4; } .card { fill: #FFFFFF; stroke: #E3DDD1; stroke-width: 1.5; }
+    .title { font: 700 28px Georgia, serif; fill: #171717; }
+    .eyebrow { font: 700 12px ui-monospace, monospace; fill: #147A53; letter-spacing: 0.06em; }
+    .sub { font: 400 14px -apple-system, sans-serif; fill: #6E6A60; }
+    .mono { font: 700 12px ui-monospace, monospace; fill: #171717; }
+    .muted { font: 600 11px ui-monospace, monospace; fill: #6E6A60; }
+    .curve { stroke-dasharray: 480; stroke-dashoffset: 480; animation: drawC 6s ease-in-out infinite; }
+    .bar-up { transform-box: fill-box; transform-origin: bottom center; animation: growY 6s ease-in-out infinite; }
+    @keyframes drawC { 0% { stroke-dashoffset: 480; } 75%, 100% { stroke-dashoffset: 0; } }
+    @keyframes growY { 0% { transform: scaleY(0.2); } 75%, 100% { transform: scaleY(1); } }
+  </style>
+  <rect class="bg" width="960" height="540" rx="12"/>
+  <rect fill="#147A53" width="960" height="5"/>
+  <text x="36" y="34" class="eyebrow">MECHANISTIC LAW | PRE-RMSNORM RESIDUAL PHYSICS | R^2 = 0.910</text>
+  <text x="36" y="66" class="title">Why Grafts Decay with a 6.49-Loop Half-Life</text>
+  <text x="36" y="90" class="sub">Native residual norm expands 4.96x vs. graft delta 2.20x, pinpointing the k = 4 splice sweet spot.</text>
+  <line x1="36" y1="106" x2="924" y2="106" stroke="#E3DDD1" stroke-width="1.5"/>
+  <rect class="card" x="36" y="126" width="360" height="352" rx="10"/>
+  <text x="56" y="156" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#171717">Residual Norm Growth</text>
+  <rect class="bar-up" x="104" y="212" width="84" height="210" rx="6" fill="#1D5B9E"/>
+  <text x="146" y="202" text-anchor="middle" font-family="ui-monospace" font-size="13" font-weight="700" fill="#1D5B9E">4.96x</text>
+  <text x="146" y="446" text-anchor="middle" class="mono">Native</text>
+  <rect class="bar-up" x="242" y="328" width="84" height="94" rx="6" fill="#147A53"/>
+  <text x="284" y="318" text-anchor="middle" font-family="ui-monospace" font-size="13" font-weight="700" fill="#147A53">2.20x</text>
+  <text x="284" y="446" text-anchor="middle" class="mono">Graft Delta</text>
+  <rect class="card" x="416" y="126" width="508" height="352" rx="10"/>
+  <text x="438" y="156" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#171717">Angular Perturbation Decay (tau = 6.49)</text>
+  <rect x="650" y="190" width="56" height="232" fill="#147A53" opacity="0.12"/>
+  <text x="678" y="206" text-anchor="middle" font-family="ui-monospace" font-size="10" font-weight="700" fill="#147A53">k=4</text>
+  <path class="curve" d="M 472 224 Q 620 290 886 356" fill="none" stroke="#1D5B9E" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="678" cy="306" r="6" fill="#147A53" stroke="#fff" stroke-width="2"/>
+  <text x="472" y="446" class="muted">+0</text><text x="670" y="446" class="muted">+4 loops</text><text x="866" y="446" class="muted">+8</text>
+  <text x="36" y="514" class="muted">armaansethi.github.io/blog/platonic-grafting/lab.html</text>
+</svg>

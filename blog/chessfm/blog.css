@@ -964,3 +964,14 @@ table.ed-table tr.row-warn td {
 
 /* tooltips.js override */
 .term::after { display: none !important; }
+
+.site-nav-links a.active:not(.nav-cta) {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom: 2px solid var(--emerald);
+  padding-bottom: 2px;
+}
+.site-nav-links a.nav-cta.active {
+  background: var(--emerald);
+  color: #fff;
+}

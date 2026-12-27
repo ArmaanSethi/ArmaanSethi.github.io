@@ -6,14 +6,14 @@
   <title>Teaching Transformers to Think Silently | Armaan Sethi</title>
   <meta name="description" content="From a 339 Elo 4B text LLM to a 0.93M looped chess transformer crossing 3,059 Elo, 1/R fixed-point stability to 16x depth, and a live WebGPU browser lab.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
-  <link rel="stylesheet" href="./blog.css?v=4">
+  <link rel="stylesheet" href="./blog.css?v=5">
   <meta property="og:image" content="/assets/og/chessfm.png" />
   <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <div class="reading-progress" id="reading-progress"></div>
 
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Site navigation">
     <div class="site-nav-inner">
       <a class="site-brand" href="/">
         <span class="site-brand-mark">&#9822;</span>
@@ -21,8 +21,11 @@
       </a>
       <div class="site-nav-links">
         <a href="/">Home</a>
+        <a class="active" aria-current="page" href="/blog/chessfm/">ChessFM</a>
         <a href="/blog/platonic-grafting/">Platonic Grafting</a>
-        <a href="/blog/game-posttrain-lab/">Post-Training Lab</a>
+        <a href="/blog/platonic-grafting/lab.html">Grafting Lab</a>
+        <a href="/blog/game-posttrain-lab/">Post-Training</a>
+        <a href="/blog/chessfm/media.html">Media Kit</a>
         <a class="nav-cta" href="/chess-fm/loopchess.html">WebGPU Lab</a>
       </div>
     </div>
@@ -105,7 +108,7 @@
           </div>
           <div class="svg-chart-wrap" id="fig-act1"></div>
           <div class="inspector-strip">
-            <span><strong>Takeaway:</strong> Text tokens waste compute on English grammar. Read the full Act 1 write-up at <a href="https://armaansethi.github.io/chess-fm/blog.html" target="_blank" rel="noopener">chess-fm/blog.html</a>.</span>
+            <span><strong>Takeaway:</strong> Text tokens waste compute on English grammar. Expand the Act 1 drawer below for LoRA vs. Full-FT, quadratic reward shaping, and piece-tracker head numbers.</span>
           </div>
         </div>
 
@@ -394,6 +397,11 @@
             <span class="resource-kicker">P1 Spoke Essay</span>
             <span class="resource-title">Zero-Gradient Thought Grafting</span>
             <span class="resource-desc">Interactive Procrustes alignment, self-gating, and Pre-RMSNorm angular dilution.</span>
+          </a>
+          <a class="resource-card" href="/blog/chessfm/media.html">
+            <span class="resource-kicker">Thread &amp; Press Kit</span>
+            <span class="resource-title">Visual Animation Kit (SVG / MP4 / GIF)</span>
+            <span class="resource-desc">5 looping visual hooks ready to attach to X/Twitter threads, LinkedIn, Substack, or slides.</span>
           </a>
           <a class="resource-card" href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">
             <span class="resource-kicker">Open Source (MIT)</span>
