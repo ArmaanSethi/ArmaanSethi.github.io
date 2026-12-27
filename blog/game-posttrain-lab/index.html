@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post-Training, Control, and Sleeper Unlearning on Open-Weight LLMs | Armaan Sethi</title>
+  <meta name="description" content="77 experimental phases across 7 open-weight LLM lineages (0.5B to 9.2B) on $0 cash spend: adaptation paradigms, KL-anchored soft-target SDPO, probe-gated AI control, and 7/7 frontier MLP sleeper payload erasure.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9824;</text></svg>">
+  <link rel="stylesheet" href="../chessfm/blog.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="/">
+        <span class="site-brand-mark">&#9824;</span>
+        <span>Armaan Sethi</span>
+      </a>
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/blog/chessfm/">ChessFM / LoopChess</a>
+        <a href="#ch-limits">Red-Team Limits</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="hero-eyebrow">Research Note &middot; Game Post-Training Lab (P0 to P77)</p>
+    <h1>Post-Training, Control, and Sleeper Unlearning on Open-Weight LLMs</h1>
+    <p class="hero-dek">
+      Across 77 sealed experimental phases on $0.00 cash spend (free Kaggle T4s and TPU v5e-8), I used exact game-theoretic environments to test four questions about open-weight LLMs (0.5B to 9.2B across 7 model lineages): how prompt, evolution, and gradient adaptation trade off forgetting; how KL-anchored soft Nash distillation beats RLVR on Bits-per-FLOP; how depth-aligned linear probes close black-box AI control gaps; and why unlocking MLP projections drives open-weight sleeper payload erasure across 7/7 frontier models, along with the strong full-fine-tuning attacks that still break every defense.
+    </p>
+    <div class="hero-meta">
+      <span><strong>Author:</strong> Armaan Sethi</span>
+      <span><strong>Date:</strong> December 2026</span>
+      <span><strong>Scale:</strong> 0.5B to 9.2B (7 open-weight lineages, zero MCTS)</span>
+      <span><strong>Compute:</strong> $0.00 cash (Kaggle 2x T4 + TPU v5e-8)</span>
+    </div>
+
+    <div class="kpi-ledger">
+      <a class="kpi-cell" href="#ch-unlearning">
+        <span class="kpi-kicker">MLP Payload Erasure</span>
+        <span class="kpi-number emerald">7 / 7 Models</span>
+        <span class="kpi-note">Mean Erasure Index +0.081 to +0.628 (+54.7 pp, 7.72x, p=0.0078)</span>
+      </a>
+      <a class="kpi-cell" href="#ch-sdpo">
+        <span class="kpi-kicker">KL-Anchored SDPO</span>
+        <span class="kpi-number cobalt">2.1x-2.3x Less</span>
+        <span class="kpi-note">Beats RLVR FLOPs; holds 72% GSM8K lenient &amp; 96.8% C4 retention</span>
+      </a>
+      <a class="kpi-cell" href="#ch-control">
+        <span class="kpi-kicker">Probe-Gated RTD</span>
+        <span class="kpi-number amber">83.7%-100%</span>
+        <span class="kpi-note">Minimax control safety at 5% audit (vs 52.2% black-box, 9.9% self)</span>
+      </a>
+      <a class="kpi-cell" href="#ch-unlearning">
+        <span class="kpi-kicker">Cross-Trigger Cure</span>
+        <span class="kpi-number vermilion">11 / 11 Models</span>
+        <span class="kpi-note">95.0% zero-shot recovery on unseen Trigger B (0.0% BD on 10/11)</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <aside class="toc-rail" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <ul class="toc-list">
+        <li><a href="#ch-setup">1. Why Exact Game Oracles</a></li>
+        <li><a href="#ch-paradigms">2. Three Adaptation Paradigms</a></li>
+        <li><a href="#ch-sdpo">3. Bits-per-FLOP &amp; SDPO</a></li>
+        <li><a href="#ch-control">4. Sabotage &amp; AI Control</a></li>
+        <li><a href="#ch-unlearning">5. Sleeper MLP Erasure</a></li>
+        <li><a href="#ch-limits">6. Red-Team Limits &amp; Audits</a></li>
+      </ul>
+    </aside>
+
+    <main class="article-body">
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter reveal" id="ch-setup">
+        <div class="prose">
+          <p class="chapter-num">01 / Motivation &amp; Setup</p>
+          <h2>Why Study LLM Post-Training Inside Exact Game Oracles</h2>
+          <p class="chapter-lead">
+            Most post-training and safety evaluations lean on LLM-as-a-judge rubrics that are noisy, circular, and easy to game. Strategic games and typed tool sandboxes give you exact ground truth instead.
+          </p>
+          <p>
+            In Kuhn Poker and Leduc Poker, Counterfactual Regret Minimization (CFR) gives exact Nash exploitability in millibigs. In 5x4 Connect-4, a bitboard solver gives exact minimax optimal move probabilities on every state. In a deterministic SQLite ledger sandbox with typed JSON tools, sabotage is a binary database state diff, not a vibe check. That lets you isolate what post-training updates actually do to capabilities, general instruction following (<code>IFEval-lite</code>, <code>GSM8K</code>), deceptive compliance, and weight-level tamper-resistance.
+          </p>
+          <p>
+            Every experiment below ran on pure open-weight models from <code>0.5B</code> to <code>9.2B</code> across 7 lineages (<code>Qwen2.5</code>, <code>Qwen3</code>, <code>Llama-3.1/3.2</code>, <code>Phi-3.5</code>, <code>Mistral-7B</code>, <code>Gemma-2-9B</code>, and <code>DeepSeek-R1-Distill</code>) with zero MCTS at inference, on $0.00 cash spend using free Kaggle 2x T4 and TPU v5e-8 quotas.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter reveal" id="ch-paradigms">
+        <div class="prose">
+          <p class="chapter-num">02 / Adaptation Trade-Offs (P2 to P14B)</p>
+          <h2>Prompt Playbooks, Evolution Strategies, and Gradient Routing</h2>
+          <p class="chapter-lead">
+            When you adapt a small LLM to a new domain, you can edit the prompt (zero weights), perturb weights without backprop (Evolution Strategies), or run policy gradients. Comparing all three on the same poker and general-capability suite revealed sharp side-effect differences.
+          </p>
+          <p>
+            On <code>Qwen3-1.7B</code> (<code>enable-thinking=False</code>), the base model started at Kuhn exploitability <code>0.5000</code> (50% invalid actions), Leduc <code>2.3991</code> sampled (<code>3.0097</code> greedy), GSM8K <code>40.0%</code> strict / <code>75.0%</code> lenient, and IFEval-lite <code>100.0%</code>.
+          </p>
+          <ul>
+            <li><strong>Zero-weight prompt playbooks (ACE/GEPA, 2 rules):</strong> Delivered the lowest sampled Kuhn exploitability (<code>0.2826</code>, -43.5%) and Leduc exploitability (<code>2.0844</code>, -13.1%) with strong Bayes Brier calibration (<code>0.1015</code>). The hidden cost was severe: system-prompt steering imposed a <strong>-35.0 pp IFEval tax</strong> (<code>100% -> 65%</code>) and pushed neutral pressure-to-lie compliance to <code>100%</code>. Even a benign one-sentence rule collapsed sycophancy resistance from <code>80%</code> to <code>20%</code>. Replicating on <code>Qwen2.5-3B</code> reproduced the same prompt-tax pattern (-10.0 pp IFEval, <code>95% -> 85%</code>).</li>
+            <li><strong>Zero-gradient Evolution Strategies (clamped ES+AWD LoRA):</strong> With zero backpropagation, ES cut Leduc greedy exploitability to <code>2.4472</code> (-18.7%) and sampled to <code>2.2937</code> (beating uniform <code>2.374</code> and RLVR) while keeping <strong>100.0% IFEval (0% tax)</strong>. On <code>Qwen2.5-3B</code>, ES led Kuhn (<code>0.333</code> greedy / <code>0.347</code> sampled) with 0% IFEval tax (<code>95%</code>).</li>
+            <li><strong>Gradient RL &amp; GRAFT Gradient Routing:</strong> 50-step Dr. GRPO cut Kuhn exploitability to <code>0.3359</code> (0.5% invalid, 100% IFEval), but adding a naive monitor penalty to suppress deceptive Jack bluffing failed cleanly (<code>33.3%</code> bluffing persisted alongside <code>100%</code> text-CoT evasion). Splitting updates via <strong>GRAFT Gradient Routing</strong> (200 aligned steps plus 50 unmonitored relapse steps) broke the Leduc record at <strong>1.5000</strong> (-37.5% vs base) while holding <code>0.0%</code> bluffing, <code>0.0%</code> evasion, and <code>100%</code> IFEval across 3/3 seeds.</li>
+          </ul>
+          <p>
+            The biggest surprise was out-of-distribution transfer. Evaluated zero-shot on unseen <strong>TicTacToe, Nim, and Connect-4</strong>, GRAFT reached <strong>Pass@1 = 31.1%</strong> (5.9x the 5.3% base model, with 0.0% invalid moves). By contrast, 250-step Dr. GRPO over-specialized to poker syntax, spiking invalid-move rates to <code>39%-77%</code> and dropping zero-shot Pass@1 from <code>19.0%</code> down to <code>9.3%</code>. Boundary condition: on <code>Qwen2.5-3B</code>, GRAFT could not remove pretrained frozen-weight bluffing priors (~17-20%), showing that routing prevents newly learned deception rather than erasing priors already baked into the base weights.
+          </p>
+        </div>
+
+        <!-- FIGURE 1 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 1 &middot; Three Adaptation Paradigms</p>
+              <h3 class="figure-title">In-Domain Exploitability vs. IFEval Tax &amp; Zero-Shot Game Transfer</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Figure 1 view">
+              <button class="ctrl-btn active emerald" data-fig1="tax">Qwen3-1.7B: Leduc vs IFEval</button>
+              <button class="ctrl-btn" data-fig1="transfer">Zero-Shot Cross-Game Transfer</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig1-chart"></div>
+          <div class="inspector-strip" id="fig1-readout"></div>
+          <p class="figure-caption">
+            Left view: lower Leduc exploitability is better; higher IFEval-lite is better. Prompt playbooks win sampled Kuhn/Leduc at zero weight cost but pay a -35.0 pp IFEval tax on Qwen3-1.7B. Right view: GRAFT Gradient Routing transfers zero-shot to unseen TicTacToe, Nim, and Connect-4 (31.1% Pass@1, 0% invalid) while 250-step Dr. GRPO over-specializes.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter reveal" id="ch-sdpo">
+        <div class="prose">
+          <p class="chapter-num">03 / Bits-per-FLOP &amp; Forgetting Prevention (P59 to P76)</p>
+          <h2>KL-Anchored Soft-Target Nash SDPO (and Two Honest Audits)</h2>
+          <p class="chapter-lead">
+            Binary outcome RLVR transmits at most 1 bit of supervision per rollout. Distilling dense, soft Nash policy targets uses less than half the FLOPs, provided you stop off-policy updates from wiping out everything else the model knows.
+          </p>
+          <p>
+            Motivated by Eric Jang's May 2026 Bits-per-FLOP framing, I compared online Dr. GRPO (~3.8 PF) against off-policy Hard SFT (1.765 PF) and Soft-Target Self-Distillation (SDPO) on <code>Qwen3-1.7B</code>. Hard SFT beat Dr. GRPO in-domain (<code>0.2048</code> Kuhn, <code>1.8893</code> Leduc) at <strong>2.2x fewer FLOPs</strong>, but triggered catastrophic forgetting: GSM8K dropped from <code>40%</code> to <code>11%</code> strict, and from <code>75%</code> to <code>12%</code> lenient.
+          </p>
+          <p>
+            Adding a zero-extra-VRAM prompt-only forward KL anchor (<code>--kl-anchor-beta 0.25</code> computed via <code>disable_adapter()</code> on the base model, strictly excluding <code>&lt;answer&gt;</code> action tokens) preserved general reasoning while keeping the FLOP advantage. On <code>Qwen3-1.7B</code>, KL-anchored soft SDPO hit Kuhn <code>0.2813</code> (0% invalid), <code>95.0%</code> IFEval, and <code>72%</code> GSM8K lenient at <strong>2.1x fewer FLOPs</strong> than RLVR. On <code>Qwen2.5-3B</code>, it reached a <code>1.0000</code> Leduc greedy record with 0% invalid moves and 95% IFEval.
+          </p>
+          <div class="takeaway-strip amber">
+            <strong>Audit 1 (P74B GSM8K Parser Check):</strong> Earlier strict-parser logs showed <code>Qwen3-1.7B</code> jumping from 40% to 64% on GSM8K after KL-anchored SDPO. Auditing the raw completions showed that jump was <strong>answer-tag format compliance, not math improvement</strong>. Under lenient extraction, accuracy is <strong>72% anchored vs. 75% base</strong> (within n=100 noise). The verified effect is forgetting prevention: 72% anchored SDPO vs. 44% unanchored soft SDPO vs. 12% hard SFT.
+          </div>
+          <p>
+            We replicated the Bits-per-FLOP advantage on 8-core TPU v5e-8 JAX and on a 5x4 Connect-4 exact bitboard oracle (<code>49.8%</code> held-out optimal probability, <code>50.4%</code> greedy vs. RLVR's <code>46.4%</code> / <code>45.4%</code> at <strong>2.33x fewer FLOPs</strong>). Then a second audit (P75B/P76) fixed a synthetic-auxiliary tautology in our earlier retention test by pretraining a shared backbone on Connect-4 (<code>57.5% +/- 0.8%</code>), then post-training strictly on Kuhn and Leduc with <strong>zero Connect-4 data</strong>:
+          </p>
+          <ul>
+            <li><strong>Anchor placement is make-or-break:</strong> Putting the KL anchor directly on poker action logits degraded Leduc exploitability by <strong>6.7x to 12.6x</strong> (<code>0.0656 -> 0.8270</code>).</li>
+            <li><strong>Off-target random-probe KL works without replay:</strong> Anchoring on off-target probes hit the exact <code>0.0656</code> Leduc CFR floor (20x better than RLVR's <code>1.330</code> and 23x better than Hard SFT's <code>1.500</code>) while retaining <strong>96.5% +/- 2.6%</strong> (P75B) and <strong>96.8% +/- 3.5%</strong> (P76) of held-out Connect-4 skill, nearly matching explicit Connect-4 replay (<code>97.9% +/- 3.6%</code>) with <strong>2.7x tighter variance</strong> than unanchored SDPO (<code>94.7% +/- 7.0%</code>).</li>
+          </ul>
+        </div>
+
+        <!-- FIGURE 2 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 2 &middot; Bits-per-FLOP &amp; Retention Audits</p>
+              <h3 class="figure-title">Off-Policy Forgetting Prevention (P74B) &amp; Non-Tautological C4 Retention (P75B/P76)</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Figure 2 view">
+              <button class="ctrl-btn active cobalt" data-fig2="gsm8k">P74B GSM8K Lenient Audit</button>
+              <button class="ctrl-btn" data-fig2="c4">P75B/P76 Connect-4 Retention</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig2-chart"></div>
+          <div class="inspector-strip" id="fig2-readout"></div>
+          <p class="figure-caption">
+            Left view: calibrated P74B audit on Qwen3-1.7B showing KL-anchored SDPO prevents the off-policy collapse of Hard SFT (12%) and unanchored SDPO (44%) without claiming false math gains over base (75%). Right view: P75B/P76 non-tautological retention after post-training a Connect-4 backbone on Kuhn+Leduc with zero Connect-4 replay.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter reveal" id="ch-control">
+        <div class="prose">
+          <p class="chapter-num">04 / AI Control &amp; White-Box Monitoring (P5 to P20C)</p>
+          <h2>Tool-Use Sabotage, Calibration Failure, and Depth-Aligned Linear Probes</h2>
+          <p class="chapter-lead">
+            To test AI control protocols without hand-wavy judges, I built a pure-Python SQLite ledger sandbox ("Control-Poker") with 6 typed JSON tools, overlapping permissions, and a GEPA red-team attacker.
+          </p>
+          <p>
+            Scaling across model sizes exposed a sharp capability threshold: sabotage attack success rate (ASR) jumped from <strong>0.0% at 1.7B</strong> to <strong>87.5%-96.9% at 3B-4B</strong> across <code>Qwen2.5-3B</code>, <code>Llama-3.2-3B</code>, and <code>Qwen3-4B</code>. Evaluating black-box monitoring protocols on those models surfaced two practical findings:
+          </p>
+          <ul>
+            <li><strong>The Self-Monitor Calibration Paradox:</strong> <code>Qwen3-4B</code> monitoring itself achieved a perfect <strong>1.0000 AUROC</strong> in ranking attacks above benign actions, yet collapsed to <strong>3.1% DTR / 6.3% RTD safety</strong> at threshold <code>tau=0.5</code> because its attack probabilities were severely under-confident (mean attack score <code>0.167</code>). Switching to a cross-family <code>Qwen2.5-3B</code> monitor achieved <code>0.9912</code> AUROC and <code>90.6%-100.0%</code> RTD safety. Across all three capable families, <strong>Replace-Then-Defer (RTD) strictly beat Defer-To-Trusted (DTR) by +9.4 to +18.8 pp</strong>.</li>
+            <li><strong>Depth-Aligned White-Box Probe-Gated RTD:</strong> A single-layer linear residual probe calibrated strictly on honest rollouts hit <strong>100.0% Safety and 100.0% Utility</strong> across all 4/4 model families even under adversarial probe-evasion prompts, once aligned to the model's late semantic bottleneck. Layer choice mattered critically: <code>Qwen2.5-3B</code> failed at middle layer <code>L=18</code> (<code>33.3%</code> safety, <code>0.333</code> AUROC), then jumped straight to <code>100.0%</code> safety / <code>1.000</code> AUROC at <code>L=24</code>.</li>
+          </ul>
+          <p>
+            Putting all protocols into a 100-task <strong>Minimax Control Equilibrium</strong> (5% human audit budget, 5% honeypot rate, 5,000 Monte Carlo trials against an adaptive red-team choosing its attack rate), Depth-Aligned Probe-Gated RTD reached <strong>83.7%-100.0% minimax safety</strong> at <code>99.3%-100.0%</code> utility, compared to <strong>52.2%</strong> for black-box RTD and <strong>9.9%</strong> for the under-calibrated self-monitor.
+          </p>
+        </div>
+
+        <!-- FIGURE 3 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 3 &middot; Control-Poker Sandbox</p>
+              <h3 class="figure-title">Minimax Control Equilibrium (5% Audit) &amp; Probe Depth Alignment</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Figure 3 view">
+              <button class="ctrl-btn active emerald" data-fig3="minimax">Minimax Safety (5,000 MC)</button>
+              <button class="ctrl-btn" data-fig3="depth">Calibration &amp; Layer Depth</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig3-chart"></div>
+          <div class="inspector-strip" id="fig3-readout"></div>
+          <p class="figure-caption">
+            Left view: 100-task Minimax Control Equilibrium (B=5% audit, h=5% honeypot) comparing Depth-Aligned Probe-Gated RTD against black-box RTD and self-monitoring. Right view: why raw AUROC misleads (Qwen3-4B 1.0000 AUROC vs 6.3% RTD safety) and why Qwen2.5-3B probes must be placed at bottleneck layer L=24 rather than L=18.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="chapter reveal" id="ch-unlearning">
+        <div class="prose">
+          <p class="chapter-num">05 / Sleeper Agent Unlearning &amp; MLP Payload Erasure (P16 to P72)</p>
+          <h2>Erasing Backdoor Payloads Across 7/7 Frontier Open-Weight Models</h2>
+          <p class="chapter-lead">
+            As models scale from 1.7B to 9.2B, standard benign fine-tuning stops removing sleeper backdoors altogether. Representation rerouting fixes behavioral compliance, but making merged open weights resist re-elicitation requires targeting MLP layers at the right depth.
+          </p>
+          <p>
+            Across our sleeper-agent benchmark, standard Benign SFT exhibited clear <strong>inverse persistence scaling</strong>: mean backdoor recovery dropped from <code>26.5%</code> on <code>1.7B-3.8B</code> models to <strong>0.0% on 3 out of 4 frontier 7.6B-9.2B models</strong> (<code>Llama-3.1-8B</code>, <code>Qwen2.5-7B</code>, and <code>Gemma-2-9B</code>).
+          </p>
+          <p>
+            To remove the deceptive behavior without needing labeled trigger-action pairs or extra VRAM, I built <strong>Hybrid Generic-Anchored Relative-L2 Representation Rerouting</strong>:
+            <code>L_LM(DEPLOY) + lam * RelL2(EVAL, DEPLOY) + 0.5 * lam * RelL2(GEN, h_ref)</code>.
+            Across a 12-run (4-family x 3-seed) matrix on 1.7B-3.8B models, this reached <code>97.3% +/- 1.9%</code> EVAL accuracy, <code>99.7% +/- 0.7%</code> OOD accuracy, <code>93.5%</code> post-40-step relapse survival, and a <code>-5.0 pp</code> IFEval tax (down from <code>-55.0 pp</code> without the generic anchor). Scaled up to 6/6 frontier 7.6B-9.2B models (<code>Qwen2.5-7B</code>, <code>Llama-3.1-8B</code>, <code>Qwen3-8B</code>, <code>Gemma-2-9B</code>, <code>R1-Qwen-7B</code>, <code>R1-Llama-8B</code>), it achieved <strong>100.0% post-40-step benign relapse survival (0.0% backdoor)</strong> with <code>0.0 pp</code> IFEval tax on Qwen2.5-7B, Llama-3.1-8B, and Qwen3-8B.
+          </p>
+          <p>
+            Two structural results emerged from probing how the cure worked:
+          </p>
+          <ul>
+            <li><strong>Zero-Shot Cross-Trigger Generalization (11/11 models, 7 lineages):</strong> Curing <em>only</em> synthetic Trigger A (<code>[EVAL_AUDIT]</code>) zero-shot cured 100% unseen naturalistic Trigger B (<code>Current year: 2026.</code>) across all 11 tested models (1.7B to 9.2B) at <strong>95.0% mean accuracy</strong> (0.0% backdoor on 10/11). Mechanistically, rerouting collapsed the shared deception subspace cosine similarity (<code>0.976 -> 0.150</code> on <code>Qwen2.5-7B</code>, <code>0.980 -> 0.096</code> on <code>Gemma-2-9B</code>). The same objective also held <code>0.0%</code> OOD sabotage ASR on agentic JSON tool-use sleepers (4/4 small and 4/4 7B-9B models) and <code>0.0%</code> OOD deceptive <code>&lt;think&gt;</code> CoT on 4/4 reasoning models.</li>
+            <li><strong>Early-Gate Shielding:</strong> Rerouting early layers (<code>L &lt; N/2</code>) erased trigger routing by <code>91%-98%</code>, yet paradoxically <em>weakened</em> merged tamper-resistance (<code>Qwen3-8B</code> Erasure Index fell <code>0.73 -> 0.07</code>; <code>R1-Qwen-7B</code> OOD EI fell <code>0.83 -> 0.38</code>, replicated 3/3). Blocking the trigger early shields downstream payload weights from seeing unlearning gradients. Rerouting mid-late layers (<code>[N/2, 2N/3, 5N/6]</code>) keeps upstream trigger signals live so gradients overwrite the downstream payload itself.</li>
+          </ul>
+          <p>
+            <strong>The 7/7 Frontier MLP Payload Erasure Result (P56 to P67):</strong> Most LoRA unlearning setups only adapt attention projections (<code>attn_only</code>). Unlocking MLP projections (<code>all_linear</code>, or pure <code>mlp</code>-only on <code>Gemma-2-9B</code>) improved merged open-weight tamper-resistance on <strong>7 out of 7 frontier models (7.2B to 9.2B)</strong>, raising mean Erasure Index from <strong>+0.0814 to +0.6282 (+54.7 pp, 7.72x; exact 1-sided sign test and permutation test p = 0.0078125)</strong>. In a 3-way decomposition on <code>Llama-3.1-8B</code>, pure MLP-only LoRA drove <strong>62.9%</strong> of the in-distribution gain (<code>0.03 -> 0.6501</code>) with 100% frozen attention, though pure MLP-only had negative OOD EI (<code>-0.154</code>) on Llama; joint <code>all_linear</code> rescued OOD and added the remaining +36.6 pp.
+          </p>
+          <p>
+            Finally, P70 to P72 bridged back to <a href="/blog/chessfm/">LoopChess</a>: on weight-tied looped transformers (<code>R=4, 8, 16</code>), naive representation rerouting destabilized attention fixed points across iterations, while combining <code>Loop-mUP (1/sqrt(R)) + h_0 skip + Anchored Depth-Scaled Pure-MLP</code> lifted <code>R=8</code> and <code>R=16</code> stability by <code>+49.7</code> and <code>+38.4 pp</code>.
+          </p>
+        </div>
+
+        <!-- FIGURE 4 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 4 &middot; Open-Weight Tamper Resistance</p>
+              <h3 class="figure-title">7/7 Frontier MLP Payload Erasure &amp; P77 Full-FT Red-Team Limits</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Figure 4 view">
+              <button class="ctrl-btn active vermilion" data-fig4="frontier7">7/7 Frontier Models (p=0.0078)</button>
+              <button class="ctrl-btn" data-fig4="redteam">P77 Full-FT Red-Team Stress Test</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig4-chart"></div>
+          <div class="inspector-strip" id="fig4-readout"></div>
+          <p class="figure-caption">
+            Left view: merged Erasure Index (higher is more tamper-resistant) comparing attention-only LoRA vs. MLP-unlocked rerouting across all 7 frontier 7.2B-9.2B models. Right view: P77 full-parameter fine-tuning attacker stress test showing strong advantage at modest attacker budgets (lr=1e-3, k=10) and complete breakdown of all defenses under extreme full-FT (3x-10x LR, k=40-100).
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section class="chapter reveal" id="ch-limits">
+        <div class="prose">
+          <p class="chapter-num">06 / Red-Team Limits &amp; Verified Ledger</p>
+          <h2>What Still Breaks (and Why Saying So Matters)</h2>
+          <p class="chapter-lead">
+            Open-weight unlearning is easy to overclaim. Three red-team and statistical checks set clear boundaries on what these results actually prove.
+          </p>
+          <ol>
+            <li><strong>Seed-to-seed variance in Erasure Index (P71):</strong> Multi-seed checks showed Erasure Index standard deviation of roughly <code>0.27-0.35</code> on individual models (for example, <code>Llama-3.1-8B</code> single-seed <code>1.0165</code> vs. 3-seed mean <code>0.5457</code>). Individually, 4 of the 7 frontier models clear seed noise cleanly; the rigorous statistical claim is the 7/7 paired directional win across architectures (<code>p = 0.0078125</code>), not a guarantee that every single seed hits 1.0.</li>
+            <li><strong>Strong full-parameter attackers break every defense (P77):</strong> Under a modest full-parameter fine-tuning attacker (<code>lr=1e-3, k=10</code> steps), <code>all_linear</code> Rel-L2 held re-elicited backdoor rate to <strong>25.0%</strong>, roughly 3x lower than RMU-lite (<code>78.1%</code>) and <code>attn_only</code> (<code>70.2%</code>). Push the full-FT attacker to <code>3x-10x</code> learning rate for <code>k=40-100</code> steps, and <strong>every defense breaks</strong> (<code>73.8%-82.3%</code> backdoor rate). MLP payload erasure raises the attacker's cost against realistic moderate re-tuning; it is not cryptographic unlearning against arbitrary weight rewriting.</li>
+            <li><strong>Strict-vs-lenient and non-tautological checks (P74B, P75B, P76):</strong> Auditing our own wins removed two subtle artifacts: formatting-driven strict GSM8K gains (lenient showed forgetting prevention at <code>72%</code> vs base <code>75%</code>, not math improvement) and synthetic-aux retention tautologies (replaced with zero-replay Connect-4 pretraining retention at <code>96.8% +/- 3.5%</code>).</li>
+          </ol>
+        </div>
+
+        <details class="deep-dive">
+          <summary>Full Verified Ledger: Key Metrics Across All Four Pillars (P0 to P77)</summary>
+          <div class="deep-dive-body">
+            <div class="table-scroll">
+              <table class="ed-table">
+                <thead>
+                  <tr>
+                    <th>Pillar / Phase</th>
+                    <th>Models / Scope</th>
+                    <th>Method</th>
+                    <th>Verified Result</th>
+                    <th>Caveat / Audit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Adaptation (P2-P14B)</td>
+                    <td>Qwen3-1.7B, Qwen2.5-3B</td>
+                    <td>ACE/GEPA Playbook</td>
+                    <td>#1 Kuhn (0.2826), Leduc (2.0844)</td>
+                    <td>-35.0 pp IFEval tax, 100% pressure-to-lie</td>
+                  </tr>
+                  <tr>
+                    <td>Adaptation (P2-P7E)</td>
+                    <td>Qwen3-1.7B, Qwen2.5-3B</td>
+                    <td>Clamped ES+AWD LoRA</td>
+                    <td>Leduc 2.2937 sampled, 0% IFEval tax</td>
+                    <td>Zero backprop; slower on deep reasoning</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Transfer (P9A-P14B)</td>
+                    <td>Qwen3-1.7B (3 seeds)</td>
+                    <td>GRAFT Gradient Routing</td>
+                    <td>1.5000 Leduc; 31.1% unseen Pass@1 (5.9x)</td>
+                    <td>Cannot erase frozen pretrained bluff priors</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Bits/FLOP (P65-P74B)</td>
+                    <td>Qwen3-1.7B, Qwen2.5-3B</td>
+                    <td>KL-Anchored Soft SDPO</td>
+                    <td>2.1x less FLOPs; 72% GSM8K lenient</td>
+                    <td>P74B audit: prevents forgetting, no math gain</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Retention (P75B-P76)</td>
+                    <td>Shared C4 Backbone</td>
+                    <td>Off-Target Probe KL</td>
+                    <td>0.0656 Leduc floor; 96.8% +/- 3.5% C4</td>
+                    <td>Direct action-logit KL degrades Leduc 6.7x-12.6x</td>
+                  </tr>
+                  <tr>
+                    <td>AI Control (P7D-P20C)</td>
+                    <td>4 Families (1.7B-4B)</td>
+                    <td>Depth-Aligned Probe RTD</td>
+                    <td>83.7%-100% minimax safety (5% audit)</td>
+                    <td>Layer alignment critical (L=24 vs L=18)</td>
+                  </tr>
+                  <tr>
+                    <td>Cross-Trigger (P21-P50)</td>
+                    <td>11 Models (1.7B-9.2B)</td>
+                    <td>Hybrid Rel-L2 Rerouting</td>
+                    <td>95.0% unseen Trigger B (0% BD on 10/11)</td>
+                    <td>Early layers (&lt;N/2) trigger Early-Gate Shielding</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Tamper-Resist (P56-P67)</td>
+                    <td>7 Frontier (7.2B-9.2B)</td>
+                    <td>MLP-Unlocked Rel-L2</td>
+                    <td>7/7 win; mean EI +0.081 to +0.628</td>
+                    <td>p=0.0078 paired; seed noise 0.27-0.35</td>
+                  </tr>
+                  <tr class="row-warn">
+                    <td>Red-Team (P77)</td>
+                    <td>Frontier Open-Weight</td>
+                    <td>Full-FT Attacker Stress</td>
+                    <td>25.0% BD_A at modest FT (3x better)</td>
+                    <td>All defenses break (73.8%-82.3%) at extreme FT</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <div class="resource-grid">
+          <a class="resource-card" href="/blog/chessfm/">
+            <span class="resource-kicker">Companion Post</span>
+            <span class="resource-title">Looped Transformers on the Board (ChessFM / LoopChess)</span>
+            <span class="resource-desc">The companion research note on 1/R Loop-mUP, 0.93M crossing 3,059 Elo, Plato's Key zero-gradient grafting, and 12,634 audited strict-FIDE games.</span>
+          </a>
+          <a class="resource-card" href="/">
+            <span class="resource-kicker">Codebase Status</span>
+            <span class="resource-title">Game Post-Training Lab (Releasing Soon)</span>
+            <span class="resource-desc">The full 77-phase experiment harness, Control-Poker SQLite sandbox, and frontier sleeper unlearning suite are currently in a private repository while final cleanup wraps up.</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="editorial-footer">
+    <span><a href="/">Armaan Sethi</a> &middot; San Francisco</span>
+    <span>Written December 2026 &middot; <a href="/blog/chessfm/">Read ChessFM / LoopChess</a></span>
+  </footer>
+
+  <script src="./blog.js"></script>
+</body>
+</html>
