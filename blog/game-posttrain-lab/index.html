@@ -290,6 +290,9 @@
             <li><strong>Seed-to-seed variance is real:</strong> Multi-seed runs showed Erasure Index noise of roughly <code>0.27-0.35</code> on individual models (e.g., <code>Llama-3.1-8B</code> hit <code>1.017</code> on one seed and <code>0.546</code> across 3 seeds). Four of the seven models clear noise individually; the rigorous statistical evidence is the 7/7 paired directional win across architectures (<code>p = 0.0078</code>).</li>
             <li><strong>Why exact oracles paid off:</strong> Without checking raw completions and removing circular retention proxies, I would have reported an inflated strict GSM8K gain and an artificially easy retention score. Keeping the audits alongside the wins is the whole point of the lab.</li>
           </ol>
+          <div class="takeaway-strip cobalt">
+            <strong>Where this connects to late-2026 frontier research:</strong> Several findings here mirror recent results from Thinking Machines Lab on <a href="https://thinkingmachines.ai/blog/lora/" target="_blank" rel="noopener">LoRA Without Regret</a> (why unlocking MLP projections matters for capacity and retention), <a href="https://thinkingmachines.ai/blog/on-policy-distillation/" target="_blank" rel="noopener">On-Policy Distillation</a> (dense token-level supervision beating binary outcome RL on compute), and <a href="https://thinkingmachines.ai/blog/taming-reward-seeking/" target="_blank" rel="noopener">Taming Reward Seeking</a> (eval-awareness and covert sabotage in open-weight models).
+          </div>
         </div>
 
         <details class="deep-dive">

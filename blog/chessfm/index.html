@@ -131,7 +131,7 @@
             <li><strong>Tactics and calibration:</strong> Solved <strong>83.22%</strong> of DeepMind's 10K tactical puzzles (2,091 Puzzle Elo) with significantly better win-draw-loss calibration than the dense baseline (Brier 0.00731 vs. 0.00827, <code>p &lt;= 0.0495</code>).</li>
           </ul>
           <p>
-            To keep perspective: this is not a world-record chess engine (Stockfish 17.1 is ~3,600+ Elo, and DeepMind's 270M searchless model hits ~2,895 Lichess Elo). The takeaway is architectural: weight-tied recurrent depth is a genuinely stronger inductive bias per parameter than stacking unique layers.
+            To keep perspective: this is not a world-record chess engine (Stockfish 17.1 is ~3,600+ Elo, and DeepMind's 270M searchless model hits ~2,895 Lichess Elo). The takeaway is architectural: weight-tied recurrent depth is a genuinely stronger inductive bias per parameter than stacking unique layers. That same prelude-core-coda sandwich pattern independently showed up in late-2026 frontier looped LLMs as well, including Thinking Machines Lab's open-weight <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Inkling 2 Mini</a> (which loops its middle 12 layers 3 times for >50% compute efficiency) and <a href="https://arxiv.org/html/2610.23036v1" target="_blank" rel="noopener">Towards Looped Models Done Right</a>.
           </p>
         </div>
       </section>
