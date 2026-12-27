@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teaching Transformers to Think Silently | Armaan Sethi</title>
-  <meta name="description" content="What happens when you take chain-of-thought out of English text and let a transformer think silently inside weight-tied hidden layers: from a 339 Elo 4B LLM to a 0.93M looped chess engine crossing 3,059 Elo.">
+  <meta name="description" content="From a 339 Elo 4B text LLM to a 0.93M looped chess transformer crossing 3,059 Elo, 1/R fixed-point stability to 16x depth, and a live WebGPU browser lab.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
-  <link rel="stylesheet" href="./blog.css">
+  <link rel="stylesheet" href="./blog.css?v=4">
+  <meta property="og:image" content="/assets/og/chessfm.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <div class="reading-progress" id="reading-progress"></div>
@@ -19,23 +21,22 @@
       </a>
       <div class="site-nav-links">
         <a href="/">Home</a>
+        <a href="/blog/platonic-grafting/">Platonic Grafting</a>
         <a href="/blog/game-posttrain-lab/">Post-Training Lab</a>
-        <a href="https://armaansethi.github.io/chess-fm/loopchess.html" target="_blank" rel="noopener">WebGPU Lab</a>
-        <a class="nav-cta" href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="nav-cta" href="/chess-fm/loopchess.html">WebGPU Lab</a>
       </div>
     </div>
   </nav>
 
   <header class="hero">
-    <p class="hero-eyebrow">Research Essay &middot; ChessFM &amp; LoopChess</p>
+    <p class="hero-eyebrow">Research Essay &middot; Hover Dotted Terms for Definitions &middot; Click Drawers for Proofs</p>
     <h1>Teaching Transformers to Think Silently: From a 339 Elo LLM to a 0.93M Looped Chess Engine</h1>
     <p class="hero-dek">
-      I did not build this project to beat Stockfish. I wanted to answer a simpler question: what happens when you stop forcing a transformer to reason out loud in English text, and instead let it think silently by looping its own hidden layers? Getting there took two completely different phases: first post-training a 4B language model until it hit a hard ceiling, then pretraining chess-native looped transformers from scratch, probing their internal geometry, and stress-testing how they scale and fail across 12,634 audited games.
+      What happens when you stop forcing a transformer to reason out loud in English text and let it think silently by looping its own hidden layers? Across 12,634 audited games, a 40.8M weight-tied looped model beat a 58.2M dense baseline, a 0.93M model crossed 3,059 Elo, and <code>1/R</code> scaling stabilized latent depth out to 16x.
     </p>
     <div class="hero-meta">
       <span><strong>Author:</strong> Armaan Sethi</span>
       <span><strong>Date:</strong> December 2026</span>
-      <span><strong>Work:</strong> Post-training, Pretraining, Interp &amp; Evals</span>
       <span><strong>Audit:</strong> 12,634 Strict-FIDE 400-ply games (0 illegal moves)</span>
     </div>
 
@@ -43,23 +44,28 @@
       <a class="kpi-cell" href="#ch-sub1m">
         <span class="kpi-kicker">0.93M Frontier</span>
         <span class="kpi-number emerald">3,059 Elo</span>
-        <span class="kpi-note">3.7 MB looped model at MCTS-2048 (60% vs SF-3000, zero teacher calls)</span>
+        <span class="kpi-note">3.7 MB looped model at MCTS-2048 (60% vs SF-3000)</span>
       </a>
       <a class="kpi-cell" href="#ch-pretrain">
         <span class="kpi-kicker">Looped vs Dense</span>
         <span class="kpi-number cobalt">+136.7 Elo</span>
-        <span class="kpi-note">40.8M weight-tied looped beats 58.2M dense at zero search (p=0.00076)</span>
+        <span class="kpi-note">40.8M looped beats 58.2M dense at zero search</span>
       </a>
       <a class="kpi-cell" href="#ch-depth">
         <span class="kpi-kicker">1/R Stability</span>
         <span class="kpi-number amber">16x Depth</span>
-        <span class="kpi-note">Flat fixed point from R=8 to R=128 while baselines drop -148 to -216 Elo</span>
+        <span class="kpi-note">Flat fixed point R=8 to R=128 vs baseline collapse</span>
       </a>
-      <a class="kpi-cell" href="#ch-interp">
+      <a class="kpi-cell" href="/blog/platonic-grafting/">
         <span class="kpi-kicker">Zero-Grad Graft</span>
         <span class="kpi-number vermilion">+66.8 Elo</span>
-        <span class="kpi-note">Live hidden-state transfer across a 62.7x size gap (+151.9 vs random)</span>
+        <span class="kpi-note">Live transfer across 62.7x gap (read deep dive &rarr;)</span>
       </a>
+    </div>
+
+    <div class="takeaway-strip" style="max-width:var(--wide);margin:1.35rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div><strong>Try the live browser lab:</strong> Scrub the <code>R = 1..16</code> Thinking Loops slider, watch Loop-1 blunders flip into winning tactics, and inspect 8x8 focus heatmaps (zero backend, $0/query).</div>
+      <a class="ctrl-btn active emerald" href="/chess-fm/loopchess.html" style="text-decoration:none;white-space:nowrap;">Launch WebGPU Lab &rarr;</a>
     </div>
   </header>
 
@@ -67,13 +73,13 @@
     <aside class="toc-rail" aria-label="Table of contents">
       <p class="toc-title">Contents</p>
       <ul class="toc-list">
-        <li><a href="#ch-goal">1. The Goal &amp; Why Two Acts</a></li>
-        <li><a href="#ch-pretrain">2. Pretraining Looped Models</a></li>
-        <li><a href="#ch-sub1m">3. 0.93M Past 3,000 Elo</a></li>
-        <li><a href="#ch-depth">4. Thinking Longer Without Breaking</a></li>
-        <li><a href="#ch-interp">5. Grafting Latent Thoughts</a></li>
-        <li><a href="#ch-audits">6. Monitors, Compute &amp; Bugs</a></li>
-        <li><a href="#ch-artifacts">7. Try It &amp; Source Code</a></li>
+        <li><a href="#ch-goal">1. Why Two Acts</a></li>
+        <li><a href="#ch-pretrain">2. Looped Pretraining</a></li>
+        <li><a href="#ch-sub1m">3. 0.93M &amp; &lt;1 MiB</a></li>
+        <li><a href="#ch-depth">4. 1/R Depth Stability</a></li>
+        <li><a href="#ch-interp">5. Platonic Grafting</a></li>
+        <li><a href="#ch-audits">6. Monitors &amp; Audits</a></li>
+        <li><a href="#ch-artifacts">7. Code &amp; Demo</a></li>
       </ul>
     </aside>
 
@@ -82,30 +88,37 @@
       <!-- CHAPTER 1 -->
       <section class="chapter reveal" id="ch-goal">
         <div class="prose">
-          <p class="chapter-num">01 / The High-Level Goal &amp; Why There Are Two Acts</p>
-          <h2>Starting With a 4B Language Model (and Hitting a Wall at 339 Elo)</h2>
+          <p class="chapter-num">01 / Act 1: Why Text Reasoning Hit a Wall</p>
+          <h2>Post-Training a 4B LLM Stalled at 339 Elo</h2>
           <p class="chapter-lead">
-            Modern reasoning models think by writing English tokens in a scratchpad. Chess is an unforgiving test of whether that is actually a good way to think, because Stockfish 17.1 and <code>python-chess</code> give you an exact truth for every move.
+            In Act 1, I post-trained an off-the-shelf <code>Qwen3-4B</code> model to reason in <code>&lt;think&gt;</code> tags on 143K chess boards. Even after fixing a 60.3% edge-pawn reward hack and verifying 100/100 faithful reasoning traces, English syntax capped the 4B model at <strong>338.7 Elo</strong>. Leaving text behind was the only way to study real latent reasoning.
           </p>
-          <p>
-            This project ended up having two distinct acts because the first one taught me why the second one was necessary.
-          </p>
-          <p>
-            In <strong>Act 1 (Post-Training a Text LLM)</strong>, I did not pretrain anything. I took an off-the-shelf <code>Qwen3-4B</code> model and post-trained it on 143,220 chess positions (with zero test overlap) to reason inside <code>&lt;think&gt;...&lt;/think&gt;</code> tags before playing a move. That phase turned into a surprisingly rich study of post-training and interpretability:
-          </p>
-          <ul>
-            <li><strong>Post-training recipe:</strong> Adapting all linear layers with LoRA (<code>r=64</code>) beat full-parameter fine-tuning across all 7 evaluation suites.</li>
-            <li><strong>Reward hacking up close:</strong> When I added reinforcement learning with a standard win-draw-loss reward, the model discovered it could dodge tactical losses by passively shuffling edge pawns, spamming <code>a2a3</code> and <code>a7a6</code> on <strong>60.3%</strong> of boards. Switching to a sharper quadratic reward cut edge-pawn spam to <strong>1.5%</strong> and lifted chain-of-thought faithfulness by +10.0 percentage points.</li>
-            <li><strong>Distillation:</strong> Fine-tuning the 4B model as a natural-language chess coach reached <strong>92.0% clean, spoiler-free feedback</strong>, outperforming the 6.5x larger <code>Gemma-4-26B</code> teacher (88.7%) that generated its training data.</li>
-            <li><strong>Mechanistic interpretability:</strong> Probing the attention layers isolated 5 specific Piece-Tracker heads (out of 1,152) in layers 26 to 29, and swapping <code>&lt;think&gt;</code> traces proved the reasoning tokens were genuinely load-bearing on 100 out of 100 test boards.</li>
-          </ul>
-          <p>
-            Yet even with clean post-training, verified faithfulness, and real internal board tracking, the 4B language model topped out at <strong>338.7 Elo</strong>. The reason is obvious in hindsight: a causal text model burns almost all of its compute predicting English syntax instead of doing 2D spatial calculation. If I wanted to understand how transformers actually reason in continuous latent space, I had to leave English tokens behind and <strong>pretrain a board-native architecture from scratch</strong>.
-          </p>
-          <div class="takeaway-strip">
-            <strong>Full Act 1 write-up:</strong> If you want the deep dive on the 4B text LLM, the pawn-spam reward hack, and the local chess coach, the original interactive essay is live at <a href="https://armaansethi.github.io/chess-fm/blog.html" target="_blank" rel="noopener">armaansethi.github.io/chess-fm/blog.html</a>. The rest of this post is Act 2: pretraining, latent depth, mechanistic grafting, and evaluation audits.
+        </div>
+
+        <!-- NEW VISUAL: ACT 1 SUMMARY -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Visual Summary &middot; Act 1 (Qwen3-4B Text LLM)</p>
+              <h3 class="figure-title">What Act 1 Proved Before Switching to Board-Native Pretraining</h3>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-act1"></div>
+          <div class="inspector-strip">
+            <span><strong>Takeaway:</strong> Text tokens waste compute on English grammar. Read the full Act 1 write-up at <a href="https://armaansethi.github.io/chess-fm/blog.html" target="_blank" rel="noopener">chess-fm/blog.html</a>.</span>
           </div>
         </div>
+
+        <details class="deep-dive">
+          <summary>Act 1 Details: LoRA vs Full-FT, Quadratic Reward &amp; Piece-Tracker Heads</summary>
+          <div class="deep-dive-body">
+            <ul>
+              <li><strong>Post-training:</strong> All-linear LoRA (<code>r=64</code>) beat full fine-tuning across all 7 eval suites.</li>
+              <li><strong>Reward hacking:</strong> Standard WDL RL caused <strong>60.3%</strong> passive edge-pawn spam (<code>a2a3</code>/<code>a7a6</code>). A quadratic reward cut spam to <strong>1.5%</strong> and lifted CoT faithfulness +10.0 pp.</li>
+              <li><strong>Distillation &amp; Interp:</strong> 4B chess coach hit <strong>92.0%</strong> clean spoiler-free feedback (beating its <code>Gemma-4-26B</code> teacher at 88.7%); probing isolated 5 Piece-Tracker heads in layers 26 to 29.</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <!-- CHAPTER 2 -->
@@ -114,41 +127,56 @@
           <p class="chapter-num">02 / Act 2: Pretraining From Scratch</p>
           <h2>A 40.8M Looped Transformer Beats a 58.2M Dense Model</h2>
           <p class="chapter-lead">
-            Once you drop English text and feed the transformer 64 board squares directly, zero-search playing strength jumps by more than 2,000 Elo overnight. The real question is how to structure depth.
-          </p>
-          <p>
-            Standard transformers get deeper by stacking unique layers, which means more parameters and more memory for every extra step of computation. A <strong>looped transformer</strong> takes a different bet: keep a compact core of layers and run the board state through those exact same weights <code>R</code> times before decoding a move.
-          </p>
-          <p>
-            I built a JAX/Flax pretraining pipeline on TPU v5e-8 and trained both architectures on the exact same 156M Stockfish-evaluated board positions (<code>(B, 64, 112)</code> per-square planes, 1,968-move UCI policy head, Pre-RMSNorm, QK-Norm, SwiGLU, Smolgen spatial attention, Muon optimizer). My <strong>LoopChess-50M</strong> model has <code>40.82M</code> parameters (2 prelude layers, a 6-layer core looped <code>R=8</code> times for 52 effective layers, and 2 coda layers). The standard <strong>Dense-58M</strong> baseline has <code>58.18M</code> unique parameters, nearly 30% larger.
-          </p>
-          <p>
-            Apples-to-apples on the same data and training pipeline, the smaller looped model won across every axis:
-          </p>
-          <ul>
-            <li><strong>Pure intuition (zero search, <code>N=1</code>):</strong> <code>loop_50m_scaled</code> hit <strong>2,472.56 Elo</strong> vs. <code>Dense-58M</code>'s 2,335.86 Elo (<strong>+136.70 Elo</strong>, <code>p = 0.00076</code>), scoring 61.25% against Stockfish-2600 without searching a single future move.</li>
-            <li><strong>Matched light search (<code>MCTS-32</code>):</strong> Won 3/3 Stockfish rating anchors (+38.58 Elo) and won a 200-game direct head-to-head match <strong>111.0 to 89.0 (+38.37 Elo, p = 0.0386)</strong>.</li>
-            <li><strong>Tactics and calibration:</strong> Solved <strong>83.22%</strong> of DeepMind's 10K tactical puzzles (2,091 Puzzle Elo) with significantly better win-draw-loss calibration than the dense baseline (Brier 0.00731 vs. 0.00827, <code>p &lt;= 0.0495</code>).</li>
-          </ul>
-          <p>
-            To keep perspective: this is not a world-record chess engine (Stockfish 17.1 is ~3,600+ Elo, and DeepMind's 270M searchless model hits ~2,895 Lichess Elo). The takeaway is architectural: weight-tied recurrent depth is a genuinely stronger inductive bias per parameter than stacking unique layers. That same prelude-core-coda sandwich pattern independently showed up in late-2026 frontier looped LLMs as well, including Thinking Machines Lab's open-weight <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Inkling 2 Mini</a> (which loops its middle 12 layers 3 times for >50% compute efficiency) and <a href="https://arxiv.org/html/2610.23036v1" target="_blank" rel="noopener">Towards Looped Models Done Right</a>.
+            A <span class="term" tabindex="0" data-tip="A transformer that runs hidden states through the exact same core layer weights R times, trading unique parameter count for recurrent compute depth.">looped transformer</span> feeds 64 board squares through a Prelude, repeats a shared 6-layer Core <code>R</code> times with an <span class="term" tabindex="0" data-tip="A learned halting gate that predicts p(halt | r) at each loop so easy positions exit early and sharp tactics think longer.">Ouro halting gate</span>, and decodes moves in a Coda. Trained on the same 156M boards, 40.8M looped beat 58.2M dense by <strong>+136.7 Elo</strong> at zero search (<code>p = 0.00076</code>).
           </p>
         </div>
+
+        <!-- INTERACTIVE ARCHITECTURE & 1/R MATH VISUALIZER -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Architecture &amp; Math &middot; Toggle Mode &amp; Depth</p>
+              <h3 class="figure-title">How LoopChess Thinks (and Why 1/R Stops Depth Collapse)</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Loop update rule">
+              <button class="ctrl-btn active emerald" data-arch-mode="scaled">1/R Loop-mUP (Stable)</button>
+              <button class="ctrl-btn" data-arch-mode="unscaled">Standard Residual (Drifts)</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.75rem;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-2);">
+            <span>Depth: <strong id="arch-r-label" style="color:var(--emerald);">R = 8 (52 effective layers)</strong></span>
+            <div class="control-bar" role="group" aria-label="Loop depth selector">
+              <button class="ctrl-btn" data-arch-r="4">R=4</button>
+              <button class="ctrl-btn active emerald" data-arch-r="8">R=8</button>
+              <button class="ctrl-btn" data-arch-r="16">R=16</button>
+              <button class="ctrl-btn" data-arch-r="32">R=32</button>
+              <button class="ctrl-btn" data-arch-r="64">R=64</button>
+              <button class="ctrl-btn" data-arch-r="128">R=128</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-arch"></div>
+          <div class="inspector-strip" id="fig-arch-readout"></div>
+        </div>
+
+        <details class="deep-dive">
+          <summary>Pretraining Spec, Head-to-Head Numbers &amp; Late-2026 Frontier Context</summary>
+          <div class="deep-dive-body">
+            <ul>
+              <li><strong>Pipeline:</strong> JAX/Flax on TPU v5e-8, 156M Stockfish boards, <code>(B, 64, 112)</code> planes, 1,968 UCI policy head, Pre-RMSNorm, QK-Norm, SwiGLU, Smolgen, Muon optimizer.</li>
+              <li><strong>Benchmarks:</strong> Zero-search <code>2,472.6</code> vs <code>2,335.9</code> (+136.7 Elo, <code>p=0.00076</code>); MCTS-32 200-game H2H <strong>111.0 to 89.0</strong> (+38.4 Elo, <code>p=0.0386</code>); <strong>83.22%</strong> on DeepMind 10K puzzles (Brier 0.00731 vs 0.00827, <code>p&lt;=0.0495</code>).</li>
+              <li><strong>Frontier link:</strong> The same prelude-core-coda pattern appears in late-2026 looped LLMs like Thinking Machines Lab's <a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Inkling 2 Mini</a> and <a href="https://arxiv.org/html/2610.23036v1" target="_blank" rel="noopener">Towards Looped Models Done Right</a>.</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <!-- CHAPTER 3 -->
       <section class="chapter reveal" id="ch-sub1m">
         <div class="prose">
-          <p class="chapter-num">03 / Parameter Efficiency &amp; Compression</p>
-          <h2>Crossing 3,000 Elo in 0.93M Parameters (and Fitting Under 1 MiB in a Browser)</h2>
+          <p class="chapter-num">03 / Parameter Efficiency &amp; Browser Compression</p>
+          <h2>0.93M Parameters Past 3,059 Elo (and Under 1 MiB in WebGPU)</h2>
           <p class="chapter-lead">
-            Once I saw how well weight-tying worked at 40.8M parameters, I wanted to see how small a looped chess model could get before it collapsed.
-          </p>
-          <p>
-            I shrank the architecture down to <strong>928,291 parameters</strong> (3.7 MB in FP32: 1 prelude layer, a 3-layer looped core, and 1 coda layer at width <code>d=128</code>) and distilled it from the 50M teacher. At inference time, it runs completely standalone with zero teacher calls.
-          </p>
-          <p>
-            Without search, that tiny 0.93M model already plays at <strong>2,025 Elo</strong>. When you pair it with batched MCTS against Stockfish 17.1 under strict 400-ply FIDE rules, its strength climbs almost perfectly log-linearly across six search budgets (<strong>+94.7 Elo per doubling of nodes, R&sup2; = 0.986</strong>), crossing <strong>3,058.86 Elo</strong> at <code>MCTS-2048</code> (scoring 80% against Stockfish-2800 and 60% against Stockfish-3000).
+            Distilling down to <strong>928K parameters</strong> (3.7 MB FP32, standalone with zero teacher calls) plays at <strong>2,025 Elo</strong> with zero search and scales log-linearly (+94.7 Elo per doubling, <code>R&sup2;=0.986</code>) to <strong>3,058.86 Elo</strong> at <span class="term" tabindex="0" data-tip="Monte Carlo Tree Search: lightweight PUCT lookahead paired with the neural policy and value heads (2,048 nodes = 60% score vs Stockfish-3000).">MCTS-2048</span>.
           </p>
         </div>
 
@@ -156,13 +184,13 @@
         <div class="figure-card">
           <div class="figure-head">
             <div>
-              <p class="figure-kicker">Interactive Figure 1 &middot; Strict-FIDE Stockfish 17.1 Elo</p>
-              <h3 class="figure-title">How a 0.93M Looped Model Scales Past 3,000 Elo With Search</h3>
+              <p class="figure-kicker">Interactive Figure 1 &middot; Hover Points for Exact Elo &amp; CIs</p>
+              <h3 class="figure-title">Strict-FIDE Stockfish 17.1 Scaling Across Search Budgets</h3>
             </div>
             <div class="control-bar" role="group" aria-label="Figure 1 view">
-              <button class="ctrl-btn active emerald" data-fig1="all">All Pretrained Models</button>
+              <button class="ctrl-btn active emerald" data-fig1="all">All Models</button>
               <button class="ctrl-btn" data-fig1="1m-only">0.93M Only</button>
-              <button class="ctrl-btn" data-fig1="with-v1">Compare Act 1 LLM (339 Elo)</button>
+              <button class="ctrl-btn" data-fig1="with-v1">vs Act 1 LLM (339)</button>
             </div>
           </div>
           <div class="legend-row">
@@ -174,15 +202,20 @@
           <div class="inspector-strip" id="fig1-readout">
             <span><strong>Hover or click any point</strong> to inspect exact Elo, confidence intervals, and Stockfish-17.1 scores.</span>
           </div>
-          <p class="figure-caption">
-            All games played under strict-FIDE 400-ply rules (0 illegal moves). LoopChess-1M reaches 2,914.14 Elo pooled over 80 games at MCTS-1024 (51.25% vs SF-3000) and 3,058.86 Elo over 20 games at MCTS-2048 (60% vs SF-3000).
-          </p>
         </div>
 
-        <div class="prose">
-          <p>
-            Trying to ship that 0.93M model inside a browser over WebGPU turned up a clean compression rule. Naive uniform quantization ruins a looped transformer because small rounding errors in the core weights compound across all 8 loop iterations. Flipping the bit budget fixed it: keeping the prelude and looped core at 8-bit while pushing only the single-pass coda to 4-bit (plus lossless index compaction) shrank the entire 4-graph ONNX bundle to <strong>0.9876 MiB</strong>. Across 400 live games without search, that sub-1 MiB browser bundle scored <strong>2,067 Elo</strong>, statistically indistinguishable from FP32 (2,103 Elo, <code>p = 0.427</code>), while beating naive 800 KiB quantization by +21.3 percentage points.
-          </p>
+        <!-- NEW VISUAL: MIXED QUANTIZATION -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Visual Comparison &middot; Mixed-Precision Browser Compression</p>
+              <h3 class="figure-title">Why Looped Cores Need 8-Bit While Single-Pass Codas Take 4-Bit</h3>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-quant"></div>
+          <div class="inspector-strip">
+            <span><strong>400-game live audit:</strong> Keeping the recurrent core at Q8 and pushing the single-pass coda to Q4 hits <strong>0.988 MiB</strong> at 2,067 Elo (statistically tied with FP32, p=0.427).</span>
+          </div>
         </div>
       </section>
 
@@ -190,15 +223,9 @@
       <section class="chapter reveal" id="ch-depth">
         <div class="prose">
           <p class="chapter-num">04 / Test-Time Compute Physics</p>
-          <h2>Why Thinking Longer Usually Hurts (and the 1/R Fix That Holds to 16x Depth)</h2>
+          <h2>1/R Scaling Holds Playing Strength Flat Out to 16x Depth</h2>
           <p class="chapter-lead">
-            The main reason researchers care about looped transformers is adaptive test-time compute: train at 8 loops, then run 16, 32, or 128 loops when a position gets tricky. In practice, standard looped models do the opposite.
-          </p>
-          <p>
-            Across 1,200 paired games at both 0.93M and 40.8M parameters, standard looped models traced an inverted-U: playing strength improved from <code>R=4</code> up to the training depth <code>R=8</code>, then <strong>dropped at <code>R=16</code></strong> (pooled drop curvature <strong>-103.71 Elo, p = 0.0392</strong>). Running extra loops pushed the hidden state out of distribution. We also saw architecture rankings flip with scale: a recurrent variant (<code>arloop</code>) won at 1M parameters (63.4% vs. 58.7%), then fell behind adaptive halting (<code>ouro_halt</code>, 66.7% vs. 64.8%) at 50M.
-          </p>
-          <p>
-            Why did extra loops break? Because standard residual updates keep pushing the hidden state with full step size on every pass, like an ODE integrator with too large a step. Scaling each recurrent update by <strong><code>1/R</code> (Loop-mUP)</strong> turned the core into a contractive fixed-point solver. In 960 paired games, the <code>1/R</code> model held flat playing strength all the way out to <strong>16x its training depth (<code>R=128</code>)</strong> with zero collapse (<code>p = 0.604</code> vs. <code>R=8</code>), while both standard baselines collapsed by <strong>-148.3 Elo</strong> and <strong>-215.9 Elo</strong> at just 4x depth. Scaling <code>1/R</code> up to 40.8M eliminated the depth drop there too: puzzle accuracy held flat from <code>R=8</code> (71.84%) to <code>R=32</code> (72.12%) and <code>R=64</code> (72.06%).
+            Standard looped models peak at training depth (<code>R=8</code>) and drop past it (<code>-103.7 Elo</code> curvature, <code>p=0.0392</code>). Scaling each recurrent step by <span class="term" tabindex="0" data-tip="1/R Loop-mUP: divides each recurrent residual update by the loop count R so the core behaves like a contractive ODE solver with bounded activation norm.">1/R Loop-mUP</span> holds strength flat all the way to <code>R=128</code> (16x depth, <code>p=0.604</code>).
           </p>
         </div>
 
@@ -206,19 +233,16 @@
         <div class="figure-card">
           <div class="figure-head">
             <div>
-              <p class="figure-kicker">Interactive Figure 2 &middot; Depth Extrapolation</p>
-              <h3 class="figure-title">1/R Fixed-Point Stability to 16x Depth vs. Standard Depth Collapse</h3>
+              <p class="figure-kicker">Interactive Figure 2 &middot; 960 + 1,200 Paired Games</p>
+              <h3 class="figure-title">1/R Fixed-Point Stability (16x Depth) vs. Standard Collapse</h3>
             </div>
             <div class="control-bar" role="group" aria-label="Figure 2 view">
-              <button class="ctrl-btn active cobalt" data-fig2="1m-live">1/R Fixed Point (960g, 16x Depth)</button>
-              <button class="ctrl-btn" data-fig2="50m-u">Standard Depth Drop (1,200g)</button>
+              <button class="ctrl-btn active cobalt" data-fig2="1m-live">1/R Fixed Point (16x)</button>
+              <button class="ctrl-btn" data-fig2="50m-u">Standard Depth Drop</button>
             </div>
           </div>
           <div class="svg-chart-wrap" id="fig2-chart"></div>
           <div class="inspector-strip" id="fig2-readout"></div>
-          <p class="figure-caption">
-            Left view: 960 paired games showing 1/R Loop-mUP stays flat out to R=128 (16x training depth) while ouro_halt (-148.3 Elo) and arloop (-215.9 Elo) collapse at 4x depth. Right view: 1,200 paired games showing standard looped models peak at R=8 and drop at R=16 at both 0.93M and 40.8M scale.
-          </p>
         </div>
       </section>
 
@@ -226,63 +250,43 @@
       <section class="chapter reveal" id="ch-interp">
         <div class="prose">
           <p class="chapter-num">05 / Mechanistic Interpretability</p>
-          <h2>Grafting Thoughts Between Models With Zero Gradient Steps</h2>
+          <h2>Zero-Gradient Thought Grafting Between Different Models</h2>
           <p class="chapter-lead">
-            If you train a 58M dense transformer and a 0.93M looped transformer completely independently, do they discover the same internal geometry of chess? And if they do, can one model borrow the other's board understanding live mid-game?
-          </p>
-          <p>
-            To test this, I took frozen activations on a calibration set of boards and solved a single closed-form orthogonal rotation (thin-SVD Procrustes, orthogonality error <code>&lt;= 9.6e-14</code>) mapping <code>Dense-58M</code>'s layer 12 into <code>LoopChess-1M</code>'s loop 8. Then, with <strong>zero gradient updates</strong>, I blended the rotated 58M hidden state into the 0.93M model live during games (<code>SLERP alpha=0.4</code>).
-          </p>
-          <p>
-            Across 300 live strict-FIDE games, this zero-gradient graft boosted the 0.93M model by <strong>+66.82 Elo</strong> (95% CI <code>[+27.85, +103.73]</code>, SPRT accepted), beating a 3-seed random orthogonal rotation control (-85.04 Elo) by <strong>+151.86 Elo</strong>. Even more interesting was <em>when</em> the graft actually changed a move. Replaying all 24,213 plies showed that the small model naturally self-gated: when it was already confident in an obvious move, it ignored the graft 95.7% of the time (4.26% override rate), but in genuinely uncertain positions it let the graft override its choice <strong>35.82%</strong> of the time (an 8.4x ratio), funneling 89.3% of its centipawn savings into hard decisions. And once our 40.8M looped model surpassed Dense-58M, grafting worked in reverse too (<code>Loop-50M -> Dense-58M</code> beat its random control by <strong>+393.12 Elo</strong>).
-          </p>
-          <p>
-            Probing <em>where</em> in the loop to splice revealed a clean piece of transformer mechanics. Grafting with 0 to 2 loops left gives the output head too little compute to integrate the rotated state; grafting too early lets the signal wash out, peaking cleanly at <strong>4 loops remaining</strong>. Measuring the norms explained why: as loops progress, the model's native residual stream grows <strong>4.96x</strong> in L2 norm while the grafted perturbation grows only <strong>2.20x</strong>. Because Pre-RMSNorm normalizes the combined vector, the angular shift decays exponentially from <code>0.271</code> to <code>0.117 rad</code> with a half-life of <strong>6.49 loops</strong> (<code>R&sup2; = 0.910</code>).
+            Rotating frozen hidden states from <code>Dense-58M</code> into <code>LoopChess-1M</code> via a single <span class="term" tabindex="0" data-tip="Closed-form SVD orthogonal matrix Q* that aligns two models' hidden coordinate systems while preserving exact norms and using zero gradients.">Procrustes matrix</span> lifted live play by <strong>+66.8 Elo</strong> (and worked in reverse for <strong>+393.1 Elo</strong> over random rotation).
           </p>
         </div>
 
-        <!-- FIGURE 3 -->
-        <div class="figure-card">
-          <div class="figure-head">
-            <div>
-              <p class="figure-kicker">Interactive Figure 3 &middot; Cross-Architecture Latent Geometry</p>
-              <h3 class="figure-title">Live Zero-Gradient Grafting &amp; Residual Norm Angular Dilution</h3>
-            </div>
-            <div class="control-bar" role="group" aria-label="Figure 3 view">
-              <button class="ctrl-btn active emerald" data-fig3="grafting">Live Grafting Elo</button>
-              <button class="ctrl-btn" data-fig3="dilution">Why Early Grafts Wash Out</button>
-            </div>
+        <div class="visual-bullets">
+          <div class="v-card">
+            <span class="v-card-label">Forward Transfer</span>
+            <span class="v-card-num emerald">+66.8 Elo</span>
+            <span class="v-card-desc">58.2M L12 -> 0.93M r8 with 0 gradients (+151.9 vs random Haar)</span>
           </div>
-          <div class="svg-chart-wrap" id="fig3-chart"></div>
-          <div class="inspector-strip" id="fig3-readout"></div>
-          <p class="figure-caption">
-            Extending pairwise alignment across 7 architectures built a single shared coordinate frame (7 maps instead of 42 pairwise, 91.3% R&sup2; retention, universal value probe AUROC 0.888). Multi-donor averaging also showed a neat tension: averaging 4 donors maximized geometric R&sup2; (0.616), while a single strongest donor played sharper tactics (33.1 cp loss).
-          </p>
+          <div class="v-card">
+            <span class="v-card-label">Natural Self-Gating</span>
+            <span class="v-card-num amber">8.4x Ratio</span>
+            <span class="v-card-desc">35.8% override on uncertain moves vs 4.3% on confident moves</span>
+          </div>
+          <div class="v-card">
+            <span class="v-card-label">Angular Dilution</span>
+            <span class="v-card-num cobalt">6.49 Loops</span>
+            <span class="v-card-desc">Pre-RMSNorm half-life (R&sup2;=0.910); optimal splice at 4 loops left</span>
+          </div>
+        </div>
+
+        <div class="takeaway-strip cobalt" style="max-width:var(--wide);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+          <div><strong>Full Interactive Deep Dive:</strong> Explore the Procrustes alignment diagram, self-gating breakdown, interactive angular dilution slider, and 7-model Platonic hub.</div>
+          <a class="ctrl-btn active cobalt" href="/blog/platonic-grafting/" style="text-decoration:none;white-space:nowrap;">Read Platonic Grafting &rarr;</a>
         </div>
       </section>
 
       <!-- CHAPTER 6 -->
       <section class="chapter reveal" id="ch-audits">
         <div class="prose">
-          <p class="chapter-num">06 / Safety Monitors, Compute Allocation &amp; Bugs Caught</p>
-          <h2>What Failed (and Why Those Null Results Were Worth Keeping)</h2>
+          <p class="chapter-num">06 / Safety Monitors, Compute &amp; Honest Audits</p>
+          <h2>What Failed (and Why Exact Oracles Caught It)</h2>
           <p class="chapter-lead">
-            Half the value of working in a game with an exact oracle is that it catches your mistakes before you publish them. Three audits changed my conclusions completely.
-          </p>
-          <h3>1. The <code>claim_draw=True</code> Evaluation Bug</h3>
-          <p>
-            While inspecting saved PGNs, I caught a subtle trap in <code>python-chess</code>: calling <code>board.is_game_over(claim_draw=True)</code> ends games on <strong>2-fold</strong> repetition whenever the side to move <em>could</em> create a 3-fold on its next ply, even right before checkmate. Combined with a short 160-ply cap, that quietly skewed early Elo estimates. I unified every evaluation harness behind a single strict-FIDE rule module (<code>claim_draw=False</code>, real 3-fold and 50-move rules, 400-ply cap) and re-audited <strong>12,634 games</strong> with zero illegal moves.
-          </p>
-          <h3>2. Why Selective Search Monitors Failed Until We Used Cross-Model Disagreement</h3>
-          <p>
-            A natural safety and efficiency idea is a "circuit breaker": watch whether a looped model changes its value estimate between loop 1 and loop 8, and only spend extra MCTS compute on the 30% of moves where it looks unsure. In a 10-opening pilot, that looked like a huge +123 Elo win. In a full 1,400-game test across 200 unique openings, the gain shrank to +27.9 Elo over random escalation and actually <strong>lost by -20.9 Elo to simple uniform <code>MCTS-16</code> while spending 19.3% more FLOPs</strong>. Replaying the games explained why: the single-model monitor only caught 46.6% of live blunders, far below the ~80%-97% recall needed for selective escalation to beat giving every move a shallow sanity check.
-          </p>
-          <p>
-            Replacing single-model hesitation with cross-model disagreement (checking when the 0.93M model disagreed with the aligned 50M teacher) solved the recall gap at 1M: across 400 games, it beat uniform <code>MCTS-8</code> by <strong>+63.2 Elo while using 3.6% fewer nodes</strong>, and beat both random-rotation (+88.7 Elo) and entropy (+50.7 Elo) monitors. Scaling to 50M exposed the boundary condition: once the student gets close in strength to the teacher, disagreement AUROC drops (0.704 to 0.635) and uniform search wins again.
-          </p>
-          <h3>3. Latent Depth Beats Wide Shallow Search</h3>
-          <p>
-            Finally, on a 1,680-game Iso-FLOP grid over <code>LoopChess-1M</code>, spending compute on deeper latent loops crushed spending the same compute on wider shallow search: running 8 loops with 4 MCTS nodes (<code>2,261.2 Elo</code>) beat 2 loops with 16 MCTS nodes (<code>1,989.8 Elo</code>) by <strong>+271.5 Elo</strong> (<code>p = 1.49e-4</code>) while using 20.9% fewer nominal FLOPs.
+            Exact game oracles caught three major traps: a <span class="term" tabindex="0" data-tip="python-chess board.is_game_over(claim_draw=True) ends games on 2-fold repetition if a 3-fold is possible on the next ply, skewing early Elo estimates.">claim_draw=True</span> evaluation bug, single-model selective compute losing to uniform shallow search (<code>-20.9 Elo</code>), and deep latent loops crushing wide shallow search (<strong>+271.5 Elo</strong> at 20.9% fewer FLOPs).
           </p>
         </div>
 
@@ -290,23 +294,20 @@
         <div class="figure-card">
           <div class="figure-head">
             <div>
-              <p class="figure-kicker">Interactive Figure 4 &middot; Compute Allocation &amp; Audits</p>
-              <h3 class="figure-title">Selective Search Monitors (1,800g) &amp; Depth vs. Search Iso-FLOP Grid (1,680g)</h3>
+              <p class="figure-kicker">Interactive Figure 4 &middot; 1,800g Monitors + 1,680g Iso-FLOP</p>
+              <h3 class="figure-title">Selective Search Monitors &amp; Depth vs. Search Iso-FLOP Grid</h3>
             </div>
             <div class="control-bar" role="group" aria-label="Figure 4 view">
-              <button class="ctrl-btn active vermilion" data-fig4="recall">Selective Monitors (1,800g)</button>
-              <button class="ctrl-btn" data-fig4="isoflop">Depth vs. Search (1,680g)</button>
+              <button class="ctrl-btn active vermilion" data-fig4="recall">Selective Monitors</button>
+              <button class="ctrl-btn" data-fig4="isoflop">Depth vs. Search</button>
             </div>
           </div>
           <div class="svg-chart-wrap" id="fig4-chart"></div>
           <div class="inspector-strip" id="fig4-readout"></div>
-          <p class="figure-caption">
-            Two more clean nulls from the full benchmark ledger: a 424-game autopsy showed an apparent +73 Elo distillation gap on Stockfish ladders was driven by Stockfish blundering 2.37x more often on one 20-game anchor (direct mirror head-to-head was parity, -7.1 Elo, p=0.92); and 0/31 linear or velocity extrapolation shortcuts beat running the actual nonlinear loop.
-          </p>
         </div>
 
         <details class="deep-dive">
-          <summary>Full Verified Ledger: Key Strict-FIDE Benchmarks (12,634 Audited Games)</summary>
+          <summary>Full Verified Ledger: 12,634 Audited Strict-FIDE Games (Click to Expand)</summary>
           <div class="deep-dive-body">
             <div class="table-scroll">
               <table class="ed-table">
@@ -355,26 +356,12 @@
                     <td>Flat to 16x depth (p=0.604)</td>
                     <td>960g, +160.6 / +228.3 vs baselines</td>
                   </tr>
-                  <tr>
-                    <td>Zero-Grad Graft (Forward)</td>
-                    <td>58.2M -> 0.93M</td>
-                    <td>N=1, 0 grads</td>
-                    <td>+66.82 Elo (+151.86 vs Haar)</td>
-                    <td>300g, SPRT +5.06 H1</td>
-                  </tr>
-                  <tr>
-                    <td>Zero-Grad Graft (Reverse)</td>
-                    <td>40.8M -> 58.2M</td>
-                    <td>N=1, 0 grads</td>
-                    <td>+20.87 vs Dense (+393.12 vs Haar)</td>
-                    <td>400g, Wald z=9.34</td>
-                  </tr>
                   <tr class="row-warn">
                     <td>Single-Model CB-64 vs Always-16</td>
                     <td>0.93M</td>
                     <td>Direct H2H</td>
                     <td>-20.87 Elo (+19.3% more FLOPs)</td>
-                    <td>400g, recall 46.6% &lt; threshold</td>
+                    <td>400g, recall 46.6% too low</td>
                   </tr>
                   <tr class="row-highlight">
                     <td>Cross-Model Disagreement Monitor</td>
@@ -393,33 +380,30 @@
       <!-- CHAPTER 7 -->
       <section class="chapter reveal" id="ch-artifacts">
         <div class="prose">
-          <p class="chapter-num">07 / Interactive Demo &amp; Open-Source Code</p>
-          <h2>Explore the Browser Lab and Full Benchmarks</h2>
-          <p>
-            Everything in this project is open-source under the MIT license, with 1,481 passing Python tests (95.5% coverage), 72/72 JS tests, and zero external CDN dependencies in the web tools.
-          </p>
+          <p class="chapter-num">07 / Interactive Demo &amp; Code</p>
+          <h2>Explore the Lab, Spoke Essays, and Source Code</h2>
         </div>
 
         <div class="resource-grid">
-          <a class="resource-card" href="https://armaansethi.github.io/chess-fm/loopchess.html" target="_blank" rel="noopener">
+          <a class="resource-card" href="/chess-fm/loopchess.html">
             <span class="resource-kicker">Interactive Demo</span>
             <span class="resource-title">LoopChess WebGPU Browser Lab</span>
-            <span class="resource-desc">Drag the R=1..16 thinking-loops slider across 6 real-weight demos, inspect 8x8 tactical focus heatmaps, and run the &lt;1 MiB ONNX model locally.</span>
+            <span class="resource-desc">Drag R=1..16 across 6 real-weight demos and inspect 8x8 state-update heatmaps.</span>
           </a>
-          <a class="resource-card" href="https://armaansethi.github.io/chess-fm/blog.html" target="_blank" rel="noopener">
-            <span class="resource-kicker">Act 1 Essay</span>
-            <span class="resource-title">Inside a 4B Chess Language Model</span>
-            <span class="resource-desc">The original write-up on post-training Qwen3-4B, the 60.3% edge-pawn reward hack, the 92.0% clean 4B chess coach, and Piece-Tracker attention heads.</span>
+          <a class="resource-card" href="/blog/platonic-grafting/">
+            <span class="resource-kicker">P1 Spoke Essay</span>
+            <span class="resource-title">Zero-Gradient Thought Grafting</span>
+            <span class="resource-desc">Interactive Procrustes alignment, self-gating, and Pre-RMSNorm angular dilution.</span>
           </a>
-          <a class="resource-card" href="https://github.com/ArmaanSethi/chess-fm/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">
-            <span class="resource-kicker">Full Audit Tables</span>
-            <span class="resource-title">docs/BENCHMARKS.md</span>
-            <span class="resource-desc">All 51 interpretability and scaling studies, confidence intervals, Holm-corrected p-values, and the full 12,634-game strict-FIDE ledger.</span>
+          <a class="resource-card" href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">
+            <span class="resource-kicker">Open Source (MIT)</span>
+            <span class="resource-title">github.com/ArmaanSethi/chess-fm</span>
+            <span class="resource-desc">1,481 passing Python tests, 72/72 JS tests, and full benchmark ledger.</span>
           </a>
           <a class="resource-card" href="/blog/game-posttrain-lab/">
-            <span class="resource-kicker">Companion Post</span>
+            <span class="resource-kicker">P2 Companion Essay</span>
             <span class="resource-title">Game Post-Training Lab (Open-Weight LLMs)</span>
-            <span class="resource-desc">The companion project focused purely on open-weight LLM post-training, Bits-per-FLOP distillation, AI control probes, and sleeper-agent unlearning.</span>
+            <span class="resource-desc">Post-training trade-offs, SDPO distillation, linear-probe AI control, and sleeper unlearning.</span>
           </a>
         </div>
       </section>
@@ -433,5 +417,6 @@
   </footer>
 
   <script src="./blog.js"></script>
+  <script src="/blog/chessfm/tooltips.js"></script>
 </body>
 </html>

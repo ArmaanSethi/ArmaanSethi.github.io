@@ -87,7 +87,7 @@
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Three adaptation paradigms comparison" });
 
     if (mode === "tax") {
-      const pad = { l: 64, r: 36, t: 28, b: 48 };
+      const pad = { l: 64, r: 36, t: 36, b: 48 };
       const minX = 1.35, maxX = 2.55;
       const minY = 55, maxY = 105;
       const xOf = (v) => pad.l + ((maxX - v) / (maxX - minX)) * (W - pad.l - pad.r);
@@ -104,10 +104,10 @@
         svg.appendChild(svgEl("text", { x, y: H - pad.b + 18, "text-anchor": "middle", fill: C.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, xv.toFixed(1)));
       });
       svg.appendChild(svgEl("text", { x: (pad.l + W - pad.r) / 2, y: H - 8, "text-anchor": "middle", fill: C.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, "Leduc Poker Exploitability (lower / farther right is better)"));
-      svg.appendChild(svgEl("text", { x: pad.l + 8, y: pad.t + 14, fill: C.emerald, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "TOP-RIGHT = BEST (LOW EXPLOITABILITY + ZERO INSTRUCTION-FOLLOWING TAX)"));
+      svg.appendChild(svgEl("text", { x: pad.l + 4, y: 16, fill: C.emerald, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "TOP-RIGHT = BEST (LOW EXPLOITABILITY + ZERO INSTRUCTION-FOLLOWING TAX)"));
 
       const pts = [
-        { name: "Base Qwen3-1.7B", x: 2.3991, y: 100.0, color: C.muted, dx: 8, dy: 16, info: "Base Qwen3-1.7B: Leduc 2.399 sampled, Kuhn 0.500 (50% invalid), 100.0% IFEval-lite" },
+        { name: "Base Qwen3-1.7B", x: 2.3991, y: 100.0, color: C.muted, dx: 8, dy: 18, info: "Base Qwen3-1.7B: Leduc 2.399 sampled, Kuhn 0.500 (50% invalid), 100.0% IFEval-lite" },
         { name: "ES+AWD LoRA (0 backprop)", x: 2.2937, y: 100.0, color: C.cobalt, dx: 8, dy: -12, info: "Zero-Gradient ES+AWD LoRA: Leduc 2.294 sampled (2.447 greedy), 100.0% IFEval (0% tax)" },
         { name: "Prompt Playbook (2 rules)", x: 2.0844, y: 65.0, color: C.vermilion, dx: 10, dy: 4, info: "Zero-Weight Prompt Playbook: #1 Kuhn (0.283) & strong Leduc (2.084), BUT -35.0 pp IFEval tax (65%) & 100% pressure-to-lie" },
         { name: "GRAFT Gradient Routing", x: 1.5000, y: 100.0, color: C.emerald, dx: -10, dy: 18, anchor: "end", info: "GRAFT (200 aligned + 50 unmonitored relapse): 1.500 Leduc (-37.5%), 0.0% bluffing, 0.0% evasion, 100.0% IFEval (3/3 seeds)" }

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap | Armaan Sethi</title>
+  <meta name="description" content="Testing the Platonic Representation Hypothesis on chess transformers: rotating hidden states between a 58.2M dense model and a 0.93M looped model with zero gradients.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
+  <link rel="stylesheet" href="../chessfm/blog.css?v=4">
+  <meta property="og:image" content="/assets/og/platonic-grafting.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="/">
+        <span class="site-brand-mark">&#9822;</span>
+        <span>Armaan Sethi</span>
+      </a>
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/blog/chessfm/">ChessFM Hub</a>
+        <a href="/blog/game-posttrain-lab/">Post-Training Lab</a>
+        <a class="nav-cta" href="/chess-fm/loopchess.html">WebGPU Lab</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="hero-eyebrow">Mechanistic Interpretability &middot; Hover Dotted Terms for Definitions</p>
+    <h1>Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap</h1>
+    <p class="hero-dek">
+      Train a 58.2M dense transformer and a 0.93M looped transformer independently. Do they discover the same internal map of chess? With one orthogonal rotation and zero gradient steps, we can splice live thoughts between them mid-game and measure the exact Elo gain.
+    </p>
+    <div class="hero-meta">
+      <span><strong>Author:</strong> Armaan Sethi</span>
+      <span><strong>Date:</strong> December 2026</span>
+      <span><strong>Audit:</strong> 700+ Strict-FIDE games &middot; 24,213 plies</span>
+    </div>
+
+    <div class="kpi-ledger">
+      <a class="kpi-cell" href="#ch-procrustes">
+        <span class="kpi-kicker">Forward Graft</span>
+        <span class="kpi-number emerald">+66.8 Elo</span>
+        <span class="kpi-note">58.2M -> 0.93M, 0 grads (+151.9 vs random)</span>
+      </a>
+      <a class="kpi-cell" href="#ch-procrustes">
+        <span class="kpi-kicker">Reverse Graft</span>
+        <span class="kpi-number cobalt">+393.1 Elo</span>
+        <span class="kpi-note">40.8M looped -> 58.2M dense vs random</span>
+      </a>
+      <a class="kpi-cell" href="#ch-gating">
+        <span class="kpi-kicker">Self-Gating</span>
+        <span class="kpi-number amber">8.4x Ratio</span>
+        <span class="kpi-note">35.8% override when unsure vs 4.3% sure</span>
+      </a>
+      <a class="kpi-cell" href="#ch-dilution">
+        <span class="kpi-kicker">Dilution Half-Life</span>
+        <span class="kpi-number vermilion">6.49 Loops</span>
+        <span class="kpi-note">Pre-RMSNorm norm growth (R&sup2; = 0.910)</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <aside class="toc-rail" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <ul class="toc-list">
+        <li><a href="#ch-procrustes">1. Procrustes Alignment</a></li>
+        <li><a href="#ch-gating">2. Natural Self-Gating</a></li>
+        <li><a href="#ch-dilution">3. Angular Dilution</a></li>
+        <li><a href="#ch-universal">4. 7-Model Shared Hub</a></li>
+      </ul>
+    </aside>
+
+    <main class="article-body">
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter reveal" id="ch-procrustes">
+        <div class="prose">
+          <p class="chapter-num">01 / Causal Platonic Test</p>
+          <h2>One Orthogonal Matrix Transfers Chess Intuition Both Ways</h2>
+          <p class="chapter-lead">
+            The <span class="term" tabindex="0" data-tip="The hypothesis that strong neural networks trained independently on the same world converge to the same underlying representation geometry, up to a linear rotation.">Platonic Representation Hypothesis</span> is usually tested with passive similarity scores. Here we test it causally: fit one closed-form <span class="term" tabindex="0" data-tip="Orthogonal Procrustes: solves Q* = U V^T from SVD(A^T B) to rotate one model's hidden activations into another's coordinate frame while preserving exact vector norms.">Procrustes rotation</span>, blend via <span class="term" tabindex="0" data-tip="Spherical Linear Interpolation (SLERP): blends two vectors along the arc between them (alpha=0.4) so vector magnitude never shrinks.">SLERP</span> with zero gradients, and play live Stockfish 17.1 games.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE FIGURE 1 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 1 &middot; Click Modes to Compare</p>
+              <h3 class="figure-title">Zero-Gradient Hidden-State Transfer Across Architectures</h3>
+            </div>
+            <div class="control-bar" role="group" aria-label="Procrustes mode">
+              <button class="ctrl-btn active emerald" data-proc="forward">Forward (58M -> 0.93M)</button>
+              <button class="ctrl-btn" data-proc="reverse">Reverse (40.8M -> 58M)</button>
+              <button class="ctrl-btn" data-proc="haar">Random Haar Control</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-procrustes"></div>
+          <div class="inspector-strip" id="fig-procrustes-readout"></div>
+        </div>
+
+        <details class="deep-dive">
+          <summary>Math &amp; Statistical Audit Details (Click to Expand)</summary>
+          <div class="deep-dive-body">
+            <ul>
+              <li><strong>Exact orthogonality:</strong> Thin-SVD Procrustes on frozen calibration boards yields orthogonality error <code>&lt;= 9.6e-14</code> with zero weight updates.</li>
+              <li><strong>Forward (300g):</strong> <code>Dense-58M L12 -> Loop-1M r8</code> hits <strong>+66.82 Elo</strong> (95% CI <code>[+27.85, +103.73]</code>, SPRT <code>+5.06 H1</code>) vs. 3-seed random <span class="term" tabindex="0" data-tip="Haar Random Orthogonal Matrix: a uniformly random norm-preserving rotation used as a strict null control.">Haar control</span> (<code>-85.04 Elo</code>).</li>
+              <li><strong>Reverse (400g):</strong> <code>Loop-50M r8 -> Dense-58M L12</code> adds <strong>+20.87 Elo</strong> over unassisted Dense-58M and <strong>+393.12 Elo</strong> over reverse random Haar (<code>-372.25 Elo</code>, Wald <code>z = 9.34</code>).</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter reveal" id="ch-gating">
+        <div class="prose">
+          <p class="chapter-num">02 / Behavioral Mechanism</p>
+          <h2>The Small Model Automatically Self-Gates the Graft</h2>
+          <p class="chapter-lead">
+            Replaying all 24,213 live plies showed we did not even need a confidence threshold: when <code>LoopChess-1M</code> is sure, it ignores the rotated 58M thought; when it is torn, it lets the graft steer the move.
+          </p>
+        </div>
+
+        <!-- NEW INTERACTIVE FIGURE 2: SELF-GATING -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 2 &middot; 24,213 Replayed Plies</p>
+              <h3 class="figure-title">Natural Self-Gating: Override Rate by Position Uncertainty</h3>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-selfgate"></div>
+          <div class="inspector-strip" id="fig-selfgate-readout">
+            <span><strong>8.4x Self-Gating Ratio:</strong> 89.3% of all centipawn savings flowed automatically into genuinely hard positions (explicit entropy gating also worked: +48.96 Elo, p=0.00105).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter reveal" id="ch-dilution">
+        <div class="prose">
+          <p class="chapter-num">03 / Residual Stream Physics</p>
+          <h2>Why Early Grafts Wash Out: Pre-RMSNorm Angular Dilution</h2>
+          <p class="chapter-lead">
+            Splicing too late gives the coda too little compute; splicing too early washes the signal out. Why? Because native residual norm grows <strong>4.96x</strong> across loops while the graft delta grows only <strong>2.20x</strong>, so <span class="term" tabindex="0" data-tip="Pre-RMSNorm normalizes the residual stream onto a fixed radius before each block, meaning only the angle theta between native and grafted vectors survives.">Pre-RMSNorm</span> shrinks the angle exponentially.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE FIGURE 3 -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 3 &middot; Scrub Splice Depth</p>
+              <h3 class="figure-title">Angular Dilution Curve &amp; the 4-Loop Splice Sweet Spot</h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <label for="dilution-slider" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-2);">
+                Loops Left k = <strong id="dilution-k-val" style="color:var(--emerald);">4</strong>
+              </label>
+              <input id="dilution-slider" type="range" min="0" max="8" step="1" value="4" style="width:160px;accent-color:#147A53;cursor:pointer;" aria-label="Remaining loops after graft">
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-dilution"></div>
+          <div class="inspector-strip" id="fig-dilution-readout"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter reveal" id="ch-universal">
+        <div class="prose">
+          <p class="chapter-num">04 / Multi-Model Geometry</p>
+          <h2>One Shared Hub Replaces 42 Pairwise Maps</h2>
+          <p class="chapter-lead">
+            Extending Procrustes across 7 distinct chess architectures built one canonical coordinate frame using just <strong>7 maps</strong> instead of 42, retaining <strong>91.3% of pairwise R&sup2;</strong>.
+          </p>
+        </div>
+
+        <!-- NEW INTERACTIVE FIGURE 4: STAR HUB -->
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">Interactive Figure 4 &middot; 7-Architecture Star Topology</p>
+              <h3 class="figure-title">Universal Platonic Frame &amp; Geometry vs. Sharpness Trade-Off</h3>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="fig-star"></div>
+          <div class="inspector-strip">
+            <span><strong>Key tension:</strong> Averaging 4 aligned donors maximizes geometric R&sup2; (0.616), while a single strongest donor plays sharper live tactics (33.1 cp loss).</span>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <a class="resource-card" href="/blog/chessfm/">
+            <span class="resource-kicker">Main Hub Essay</span>
+            <span class="resource-title">Teaching Transformers to Think Silently</span>
+            <span class="resource-desc">Full story: 339 Elo LLM -> 0.93M past 3,059 Elo, 1/R stability, and strict-FIDE audits.</span>
+          </a>
+          <a class="resource-card" href="/chess-fm/loopchess.html">
+            <span class="resource-kicker">Interactive Playground</span>
+            <span class="resource-title">LoopChess WebGPU Browser Lab</span>
+            <span class="resource-desc">Drag R=1..16 live and inspect 8x8 state-update heatmaps in your browser.</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="editorial-footer">
+    <span><a href="/">Armaan Sethi</a> &middot; San Francisco</span>
+    <span>Written December 2026 &middot; <a href="/blog/chessfm/">ChessFM Hub</a> &middot; <a href="/blog/game-posttrain-lab/">Post-Training Lab</a></span>
+  </footer>
+
+  <script src="./blog.js"></script>
+  <script src="/blog/chessfm/tooltips.js"></script>
+</body>
+</html>

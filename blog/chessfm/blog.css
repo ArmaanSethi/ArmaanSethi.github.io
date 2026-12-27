@@ -796,10 +796,105 @@ table.ed-table tr.row-warn td {
   text-underline-offset: 3px;
 }
 
-/* Scroll Reveal */
-.reveal {
+/* Hover/Click Glossary Tooltips (.term) */
+.term {
+  position: relative;
+  display: inline;
+  border-bottom: 1.5px dotted var(--cobalt);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: help;
+  outline: none;
+}
+
+.term:hover,
+.term:focus {
+  border-bottom-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.term::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: min(300px, 82vw);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   opacity: 0;
-  transform: translateY(12px);
+  pointer-events: none;
+  z-index: 950;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.term:hover::after,
+.term:focus::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Compact visual summary pills */
+.visual-bullets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.35rem;
+  max-width: var(--wide);
+}
+
+.v-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.v-card-num {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.v-card-num.emerald { color: var(--emerald); }
+.v-card-num.cobalt { color: var(--cobalt); }
+.v-card-num.amber { color: var(--amber); }
+.v-card-num.vermilion { color: var(--vermilion); }
+
+.v-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.v-card-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* Scroll Reveal (always visible by default so tall chapters never clip) */
+.reveal {
+  opacity: 1;
+  transform: none;
   transition: opacity 480ms var(--ease), transform 480ms var(--ease);
 }
 
@@ -866,3 +961,6 @@ table.ed-table tr.row-warn td {
     border-bottom: none;
   }
 }
+
+/* tooltips.js override */
+.term::after { display: none !important; }

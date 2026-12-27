@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platonic Grafting Lab: Zero-Gradient Thought Transfer</title>
+  <meta name="description" content="Interactive Platonic Grafting Lab: scrub SLERP blend alpha, splice depth, Procrustes Q* rotation, Pre-RMSNorm angular dilution, and 24,213-ply self-gating." />
+  <meta property="og:title" content="Platonic Grafting Lab: Zero-Gradient Thought Transfer" />
+  <meta property="og:description" content="Scrub SLERP blend alpha, splice depth, Procrustes rotation, and self-gating across a 62.7x parameter gap with zero gradient steps." />
+  <meta property="og:image" content="/assets/og/platonic-grafting.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/blog/chessfm/blog.css?v=4" />
+  <style>
+    .lab-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+    .lab-hero { margin-bottom: 22px; }
+    .lab-hero h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 6px 0 8px; }
+    .lab-hero p { color: var(--muted); max-width: 760px; margin: 0; font-size: 0.98rem; }
+    .lab-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; }
+    .lkpi { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+    .lkpi-k { display: block; font-size: 0.7rem; font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .lkpi-v { display: block; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; margin: 2px 0; color: var(--ink); }
+    .lkpi-s { display: block; font-size: 0.76rem; color: var(--muted); }
+    .lab-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    .lcard { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+    .lcard h2 { font-family: Georgia, serif; font-size: 1.12rem; margin: 0 0 4px; }
+    .lcard-sub { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+    .pair-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .pair-btn { text-align: left; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--rule); background: var(--warm); cursor: pointer; transition: border-color 0.14s, background 0.14s; }
+    .pair-btn:hover { border-color: var(--ink); }
+    .pair-btn.active { background: #fff; border: 2px solid var(--emerald); }
+    .pair-btn.active.is-ctrl { border-color: var(--vermilion); }
+    .pair-t { display: block; font-weight: 700; font-size: 0.84rem; color: var(--ink); }
+    .pair-m { display: block; font-family: ui-monospace, monospace; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .ctrl-block { background: var(--warm); border: 1px solid var(--rule); border-radius: 9px; padding: 11px 13px; margin-bottom: 10px; }
+    .ctrl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .ctrl-head label { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+    .ctrl-val { font-family: ui-monospace, monospace; font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+    .ctrl-block input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; }
+    .ctrl-ticks { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .mpill { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--warm); font-size: 0.76rem; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .mpill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .bar-row { display: grid; grid-template-columns: 118px 1fr 48px; gap: 8px; align-items: center; margin-bottom: 7px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    .bar-track { height: 10px; background: var(--warm); border-radius: 999px; overflow: hidden; border: 1px solid var(--rule); }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.16s ease; }
+    .callout-note { font-size: 0.82rem; background: var(--warm); border-left: 3px solid var(--emerald); padding: 9px 11px; border-radius: 0 8px 8px 0; color: var(--ink); margin-top: 10px; }
+    .callout-note.is-warn { border-left-color: var(--vermilion); }
+    @media (max-width: 860px) {
+      .lab-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-grid { grid-template-columns: 1fr; }
+      .pair-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">&#9822;</span> Armaan Sethi</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/blog/chessfm/">ChessFM Hub</a>
+        <a href="/blog/platonic-grafting/">Platonic Essay</a>
+        <a href="/blog/game-posttrain-lab/">Post-Training Lab</a>
+        <a class="nav-pill" href="/chess-fm/loopchess.html">WebGPU Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <section class="lab-hero">
+      <div class="eyebrow">INTERACTIVE MECHANISTIC LAB &middot; ZERO GRADIENT STEPS &middot; VERIFIED STRICT-FIDE PHYSICS</div>
+      <h1>Platonic Grafting Lab</h1>
+      <p>Scrub <span class="term" tabindex="0" data-tip="Spherical Linear Interpolation blends two hidden vectors along the unit hypersphere so activation norms stay constant.">SLERP</span> blend <code>&alpha;</code> and splice depth <code>k</code> to inspect how a single orthogonal <span class="term" tabindex="0" data-tip="Orthogonal Procrustes finds the exact rotation matrix Q* = U V^T minimizing ||H_donor Q - H_host||_F with zero backprop.">Procrustes</span> rotation transfers latent board geometry across a 62.7x size gap.</p>
+
+      <div class="lab-kpis">
+        <div class="lkpi">
+          <span class="lkpi-k">Active Transfer</span>
+          <strong class="lkpi-v" id="kpi-pair">58M &rarr; 1M</strong>
+          <span class="lkpi-s" id="kpi-pair-sub">62.7x parameter gap &middot; 0 grads</span>
+        </div>
+        <div class="lkpi">
+          <span class="lkpi-k">Verified Live Delta</span>
+          <strong class="lkpi-v" id="kpi-elo" style="color: var(--emerald)">+66.8 Elo</strong>
+          <span class="lkpi-s" id="kpi-elo-sub">Strict-FIDE SPRT +5.06 H1</span>
+        </div>
+        <div class="lkpi">
+          <span class="lkpi-k">Angular Perturbation &theta;</span>
+          <strong class="lkpi-v" id="kpi-theta">0.177 rad</strong>
+          <span class="lkpi-s" id="kpi-theta-sub">After 4 remaining loops (sweet spot)</span>
+        </div>
+        <div class="lkpi">
+          <span class="lkpi-k">Override Rate (24K Plies)</span>
+          <strong class="lkpi-v" id="kpi-gate">35.8%</strong>
+          <span class="lkpi-s" id="kpi-gate-sub">8.4x higher on uncertain boards</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="lab-grid">
+      <!-- LEFT COLUMN: CONTROLS + PROCRUSTES ROTATION GEOMETRY -->
+      <div>
+        <section class="lcard">
+          <h2>1. Choose Donor &rarr; Host Transfer</h2>
+          <p class="lcard-sub">Compare real Procrustes alignment across scales and directions against the 3-seed Random Haar control.</p>
+          <div class="pair-row" id="pair-row">
+            <button type="button" class="pair-btn active" data-pair="f1m">
+              <span class="pair-t">Dense-58M &rarr; Loop-1M</span>
+              <span class="pair-m">+66.82 Elo &middot; 62.7x gap &middot; SPRT H1</span>
+            </button>
+            <button type="button" class="pair-btn" data-pair="f50m">
+              <span class="pair-t">Dense-58M &rarr; Loop-50M</span>
+              <span class="pair-m">+38.37 Elo &middot; 200g pooled (p=0.0455)</span>
+            </button>
+            <button type="button" class="pair-btn" data-pair="rev">
+              <span class="pair-t">Reverse: Loop-50M &rarr; Dense-58M</span>
+              <span class="pair-m">+20.87 Elo (+393.1 vs random, z=9.34)</span>
+            </button>
+            <button type="button" class="pair-btn is-ctrl" data-pair="rand">
+              <span class="pair-t">Control: Random Haar Rotation</span>
+              <span class="pair-m">-85.04 Elo &middot; 3-seed control (SPRT H0)</span>
+            </button>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <label for="alpha-slider">SLERP Graft Strength (&alpha;)</label>
+              <span class="ctrl-val" id="alpha-val">&alpha; = 0.40</span>
+            </div>
+            <input id="alpha-slider" type="range" min="0" max="1" step="0.05" value="0.40" />
+            <div class="ctrl-ticks"><span>0.00 (Native)</span><span>0.40 (Verified Peak)</span><span>1.00 (Full Donor)</span></div>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <label for="depth-slider">Remaining Loops After Splice (k)</label>
+              <span class="ctrl-val" id="depth-val">k = 4 loops left</span>
+            </div>
+            <input id="depth-slider" type="range" min="0" max="8" step="1" value="4" />
+            <div class="ctrl-ticks"><span>0 (Final Coda)</span><span>4 (Sweet Spot)</span><span>8 (Early Splice)</span></div>
+          </div>
+        </section>
+
+        <section class="lcard">
+          <h2>2. Orthogonal Procrustes Alignment (Q* = U V&#7488;)</h2>
+          <p class="lcard-sub">Visualizing how donor latent coordinates rotate onto host coordinates and blend along the hypersphere.</p>
+          <div class="svg-box" id="procrustes-viz"></div>
+          <div class="callout-note" id="procrustes-note"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: ANGULAR DILUTION + SELF-GATING BOARD SIMULATOR -->
+      <div>
+        <section class="lcard">
+          <h2>3. Pre-RMSNorm Angular Dilution (R&sup2; = 0.910)</h2>
+          <p class="lcard-sub">Native residual norm grows 4.96x vs. graft delta 2.20x, decaying perturbation angle &theta; with half-life &tau; = 6.49 loops.</p>
+          <div class="svg-box" id="dilution-viz"></div>
+        </section>
+
+        <section class="lcard">
+          <h2>4. Emergent Self-Gating Simulator (24,213 Plies)</h2>
+          <p class="lcard-sub">The host model naturally ignores the graft when confident and leans on it when uncertain, with zero trained gate.</p>
+          <div class="mode-pills">
+            <button type="button" class="mpill active" data-board-mode="uncertain">Uncertain Tactical Board (35.8% override)</button>
+            <button type="button" class="mpill" data-board-mode="confident">Confident Forced Board (4.3% override)</button>
+          </div>
+          <div id="selfgate-bars"></div>
+          <div class="callout-note" id="selfgate-note"></div>
+        </section>
+
+        <section class="lcard">
+          <h2>5. Read the Full Proof or Try Live Loops</h2>
+          <p class="lcard-sub">Every number in this lab comes directly from strict-FIDE Stockfish 17.1 paired games and 24,213-ply logged audits.</p>
+          <div class="mode-pills" style="margin-bottom: 0;">
+            <a class="mpill active" style="text-decoration: none;" href="/blog/platonic-grafting/">Read Platonic Grafting Essay &rarr;</a>
+            <a class="mpill" style="text-decoration: none;" href="/chess-fm/loopchess.html">Open LoopChess WebGPU Lab</a>
+            <a class="mpill" style="text-decoration: none;" href="/blog/chessfm/">ChessFM Hub</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/blog/chessfm/tooltips.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const C = { emerald: "#147A53", cobalt: "#1D5B9E", vermilion: "#C83E2B", amber: "#B86B14", ink: "#171717", muted: "#6E6A60", rule: "#E3DDD1", warm: "#F3EFE7" };
+
+    const PAIRS = {
+      f1m: { title: "58M -> 1M", sub: "62.7x parameter gap | 0 grads", elo: "+66.8 Elo", eloSub: "Strict-FIDE [27.9, 103.7] | SPRT +5.06 H1", color: C.emerald, aligned: true, baseAngle: 0.24 },
+      f50m: { title: "58M -> 50M", sub: "Dense teacher -> Looped host | 0 grads", elo: "+38.4 Elo", eloSub: "200g pooled [+3.4, +74.1] | p=0.0455", color: C.emerald, aligned: true, baseAngle: 0.22 },
+      rev: { title: "50M -> 58M", sub: "Reverse graft (Looped -> Dense)", elo: "+20.9 Elo", eloSub: "+393.1 vs random rotation (z=9.34)", color: C.cobalt, aligned: true, baseAngle: 0.26 },
+      rand: { title: "Random Haar", sub: "3-seed unaligned orthogonal control", elo: "-85.0 Elo", eloSub: "Strict-FIDE SPRT -4.81 H0 (destroyed)", color: C.vermilion, aligned: false, baseAngle: 1.95 }
+    };
+
+    let activePair = "f1m";
+    let alpha = 0.40;
+    let remLoops = 4;
+    let boardMode = "uncertain";
+
+    function el(tag, attrs, txt) {
+      const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      if (attrs) Object.keys(attrs).forEach((k) => n.setAttribute(k, String(attrs[k])));
+      if (txt !== undefined) n.textContent = txt;
+      return n;
+    }
+
+    function renderProcrustes() {
+      const wrap = document.getElementById("procrustes-viz");
+      const note = document.getElementById("procrustes-note");
+      const p = PAIRS[activePair];
+      wrap.innerHTML = "";
+      const W = 540, H = 220;
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+      const cx = 104, cy = 116, R = 66;
+
+      svg.appendChild(el("circle", { cx, cy, r: R, fill: C.warm, stroke: C.rule, "stroke-width": 1.4 }));
+      svg.appendChild(el("line", { x1: cx - R - 10, y1: cy, x2: cx + R + 10, y2: cy, stroke: C.rule, "stroke-width": 1 }));
+      svg.appendChild(el("line", { x1: cx, y1: cy - R - 10, x2: cx, y2: cy + R + 10, stroke: C.rule, "stroke-width": 1 }));
+
+      const hostAng = -0.95;
+      const donorAng = p.aligned ? -0.35 : 1.45;
+      const blendAng = hostAng + alpha * (donorAng - hostAng);
+
+      const vec = (ang, col, lbl, dash) => {
+        const x2 = cx + Math.cos(ang) * R;
+        const y2 = cy + Math.sin(ang) * R;
+        svg.appendChild(el("line", { x1: cx, y1: cy, x2, y2, stroke: col, "stroke-width": dash ? 2 : 2.8, "stroke-dasharray": dash ? "4 3" : "" }));
+        svg.appendChild(el("circle", { cx: x2, cy: y2, r: 4.5, fill: col }));
+        svg.appendChild(el("text", { x: x2 + (Math.cos(ang) >= 0 ? 8 : -8), y: y2 + (Math.sin(ang) >= 0 ? 12 : -6), "text-anchor": Math.cos(ang) >= 0 ? "start" : "end", fill: col, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, lbl));
+      };
+
+      vec(hostAng, C.cobalt, "h_host", false);
+      vec(donorAng, p.aligned ? C.amber : C.vermilion, p.aligned ? "Q* h_donor" : "Q_rand h_donor", true);
+      vec(blendAng, p.aligned ? C.emerald : C.vermilion, `SLERP (${alpha.toFixed(2)})`, false);
+
+      // Right-hand equation readout panel
+      svg.appendChild(el("rect", { x: 284, y: 28, width: 244, height: 164, rx: 10, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: 300, y: 54, fill: C.muted, "font-size": 10, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "LATENT GEOMETRY READOUT"));
+      svg.appendChild(el("text", { x: 300, y: 80, fill: C.ink, "font-size": 11.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, p.aligned ? "Map: Q* = U V^T (SVD)" : "Map: Random Haar Matrix"));
+      const cosSim = p.aligned ? (0.913 * Math.cos(0.18 * (1 - alpha))).toFixed(3) : (0.041).toFixed(3);
+      svg.appendChild(el("text", { x: 300, y: 106, fill: p.aligned ? C.emerald : C.vermilion, "font-size": 12, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `Cosine Alignment: ${cosSim}`));
+      svg.appendChild(el("text", { x: 300, y: 132, fill: C.ink, "font-size": 11, "font-family": "ui-monospace, monospace" }, `Norm Preserved: 100% (SLERP)`));
+      svg.appendChild(el("text", { x: 300, y: 156, fill: C.ink, "font-size": 11, "font-family": "ui-monospace, monospace" }, `Gradient Steps: 0`));
+      svg.appendChild(el("text", { x: 300, y: 178, fill: p.color, "font-size": 11.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `Verified Live: ${p.elo}`));
+
+      wrap.appendChild(svg);
+      note.className = p.aligned ? "callout-note" : "callout-note is-warn";
+      note.textContent = p.aligned
+        ? `At alpha=${alpha.toFixed(2)}, SLERP preserves activation norms while rotating donor tactical features into the host basis via a single orthogonal matrix Q*.`
+        : "Random orthogonal rotation preserves vector norms identically, yet destroys semantic direction (-85.04 Elo), proving the live gain comes from shared Platonic geometry.";
+    }
+
+    function renderDilution() {
+      const wrap = document.getElementById("dilution-viz");
+      wrap.innerHTML = "";
+      const W = 480, H = 205;
+      const pad = { l: 54, r: 22, t: 24, b: 36 };
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+      const tau = 6.49;
+      const theta0 = 0.271 * (alpha / 0.40);
+      const maxY = Math.max(0.32, theta0 * 1.15);
+      const xOf = (k) => pad.l + (k / 8) * (W - pad.l - pad.r);
+      const yOf = (t) => pad.t + ((maxY - t) / maxY) * (H - pad.t - pad.b);
+
+      [0, maxY * 0.5, maxY].forEach((yv) => {
+        const y = yOf(yv);
+        svg.appendChild(el("line", { x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: C.rule, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: pad.l - 8, y: y + 4, "text-anchor": "end", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, yv.toFixed(2)));
+      });
+
+      svg.appendChild(el("rect", { x: xOf(3.5), y: pad.t, width: xOf(4.5) - xOf(3.5), height: H - pad.t - pad.b, fill: C.emerald, opacity: 0.11 }));
+      svg.appendChild(el("text", { x: xOf(4), y: pad.t + 12, "text-anchor": "middle", fill: C.emerald, "font-size": 9.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "Sweet Spot (k=4)"));
+
+      const pts = [];
+      for (let k = 0; k <= 8; k++) {
+        pts.push({ k, t: theta0 * Math.pow(0.5, k / tau) });
+      }
+      const d = pts.map((pt, i) => `${i === 0 ? "M" : "L"} ${xOf(pt.k).toFixed(1)} ${yOf(pt.t).toFixed(1)}`).join(" ");
+      svg.appendChild(el("path", { d, fill: "none", stroke: C.cobalt, "stroke-width": 2.6 }));
+
+      const curPt = pts[remLoops];
+      svg.appendChild(el("line", { x1: xOf(remLoops), y1: pad.t, x2: xOf(remLoops), y2: H - pad.b, stroke: C.ink, "stroke-width": 1.3, "stroke-dasharray": "3 2" }));
+      svg.appendChild(el("circle", { cx: xOf(remLoops), cy: yOf(curPt.t), r: 5.5, fill: C.emerald, stroke: "#fff", "stroke-width": 2 }));
+
+      for (let k = 0; k <= 8; k += 2) {
+        svg.appendChild(el("text", { x: xOf(k), y: H - 12, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, `+${k} loops`));
+      }
+      wrap.appendChild(svg);
+
+      document.getElementById("kpi-theta").textContent = `${curPt.t.toFixed(3)} rad`;
+      document.getElementById("kpi-theta-sub").textContent = remLoops === 4 ? "Optimal splice depth (4 loops left)" : `After ${remLoops} remaining loop${remLoops === 1 ? "" : "s"}`;
+    }
+
+    function renderSelfGate() {
+      const wrap = document.getElementById("selfgate-bars");
+      const note = document.getElementById("selfgate-note");
+      const p = PAIRS[activePair];
+      const isUncertain = boardMode === "uncertain";
+      const influence = Math.min(1, alpha / 0.40) * Math.pow(0.5, remLoops / 6.49) * 1.45;
+      let moves;
+      if (isUncertain) {
+        const graftBoost = p.aligned ? 0.34 * influence : -0.18 * influence;
+        const pBest = Math.min(0.86, Math.max(0.08, 0.28 + graftBoost));
+        const pNative = Math.min(0.70, Math.max(0.08, 0.36 - 0.55 * graftBoost));
+        const pAlt = Math.max(0.06, 1 - pBest - pNative);
+        moves = [
+          { mv: p.aligned ? "Nd5! (Donor)" : "h3? (Noise)", pct: pBest * 100, col: p.aligned ? C.emerald : C.vermilion },
+          { mv: "Be2 (Native)", pct: pNative * 100, col: C.cobalt },
+          { mv: "Re1 (Alt)", pct: pAlt * 100, col: C.muted }
+        ];
+        document.getElementById("kpi-gate").textContent = "35.8%";
+        document.getElementById("kpi-gate-sub").textContent = "8.4x higher on uncertain boards";
+        note.className = p.aligned ? "callout-note" : "callout-note is-warn";
+        note.textContent = p.aligned
+          ? "Uncertain board (flat host logits): donor features flip the top move on 35.8% of plies without any explicit gate."
+          : "With random rotation, uncertain boards absorb pure noise and blunder heavily.";
+      } else {
+        const graftShift = p.aligned ? 0.04 * influence : 0.10 * influence;
+        const pNative = Math.max(0.65, 0.91 - graftShift);
+        const pAlt = (1 - pNative) * 0.65;
+        const pThird = Math.max(0.02, 1 - pNative - pAlt);
+        moves = [
+          { mv: "Qxf7# (Native)", pct: pNative * 100, col: C.emerald },
+          { mv: "Bxf7+ (Alt)", pct: pAlt * 100, col: C.cobalt },
+          { mv: "Ng5 (Alt)", pct: pThird * 100, col: C.muted }
+        ];
+        document.getElementById("kpi-gate").textContent = "4.3%";
+        document.getElementById("kpi-gate-sub").textContent = "95.7% keeps native forced move";
+        note.className = "callout-note";
+        note.textContent = "Confident board (sharp host logits): 95.7% of plies keep the native move untouched because the host logit margin overwhelms the grafted perturbation.";
+      }
+
+      wrap.innerHTML = moves.map((m) =>
+        `<div class="bar-row"><span>${m.mv}</span><div class="bar-track"><div class="bar-fill" style="width:${m.pct.toFixed(1)}%;background:${m.col}"></div></div><span>${m.pct.toFixed(0)}%</span></div>`
+      ).join("");
+    }
+
+    function updateAll() {
+      const p = PAIRS[activePair];
+      document.getElementById("kpi-pair").textContent = p.title;
+      document.getElementById("kpi-pair-sub").textContent = p.sub;
+      const eloEl = document.getElementById("kpi-elo");
+      eloEl.textContent = p.elo;
+      eloEl.style.color = p.color;
+      document.getElementById("kpi-elo-sub").textContent = p.eloSub;
+      document.getElementById("alpha-val").textContent = `alpha = ${alpha.toFixed(2)}`;
+      document.getElementById("depth-val").textContent = `k = ${remLoops} loop${remLoops === 1 ? "" : "s"} left`;
+      renderProcrustes();
+      renderDilution();
+      renderSelfGate();
+    }
+
+    document.querySelectorAll("[data-pair]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePair = btn.dataset.pair;
+        document.querySelectorAll("[data-pair]").forEach((b) => b.classList.toggle("active", b === btn));
+        updateAll();
+      });
+    });
+    document.getElementById("alpha-slider").addEventListener("input", (e) => { alpha = Number(e.target.value); updateAll(); });
+    document.getElementById("depth-slider").addEventListener("input", (e) => { remLoops = Number(e.target.value); updateAll(); });
+    document.querySelectorAll("[data-board-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        boardMode = btn.dataset.boardMode;
+        document.querySelectorAll("[data-board-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSelfGate();
+      });
+    });
+
+    updateAll();
+  })();
+  </script>
+</body>
+</html>

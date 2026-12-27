@@ -154,6 +154,19 @@
       svg.appendChild(svgEl("text", { x: pad.l + 8, y: yv1 - 6, fill: C.vermilion, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "Act 1 (Qwen3-4B text CoT): 338.7 Elo"));
     }
 
+    const legendItems = mode === "1m-only"
+      ? [{ n: "LoopChess-1M (0.93M)", c: C.emerald }]
+      : [
+          { n: "LoopChess-1M (0.93M)", c: C.emerald },
+          { n: "LoopChess-50M (40.8M)", c: C.cobalt },
+          { n: "Dense-58M (58.2M)", c: C.amber }
+        ];
+    let lx = pad.l + 4;
+    legendItems.forEach((it) => {
+      svg.appendChild(svgEl("circle", { cx: lx + 4, cy: 11, r: 4, fill: it.c }));
+      svg.appendChild(svgEl("text", { x: lx + 12, y: 15, fill: it.c, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, it.n));
+      lx += it.n.length * 6.8 + 26;
+    });
     const keys = mode === "1m-only" ? ["loop1m"] : ["dense58m", "loop50m", "loop1m"];
     keys.forEach((k) => {
       const s = fig1Data[k];
@@ -200,7 +213,7 @@
     wrap.innerHTML = "";
 
     const W = 740, H = 300;
-    const pad = { l: 62, r: 30, t: 24, b: 46 };
+    const pad = { l: 62, r: 58, t: 24, b: 46 };
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Depth extrapolation and 1/R fixed point" });
 
     if (mode === "1m-live") {
@@ -262,7 +275,7 @@
         });
       });
 
-      svg.appendChild(svgEl("text", { x: xOf(3), y: yOf(1748.55) - 12, "text-anchor": "end", fill: C.emerald, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "1/R Loop-mUP: flat to 16x"));
+      svg.appendChild(svgEl("text", { x: xOf(3), y: yOf(1795) - 12, "text-anchor": "end", fill: C.emerald, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "1/R Loop-mUP: flat to 16x"));
       svg.appendChild(svgEl("text", { x: xOf(1) + 10, y: yOf(1624.73) + 4, fill: C.amber, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "ouro_halt: -148.3 Elo"));
       svg.appendChild(svgEl("text", { x: xOf(1) + 10, y: yOf(1557.09) + 4, fill: C.vermilion, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "arloop: -215.9 Elo"));
       if (readout) readout.innerHTML = "<strong>960 Paired Games:</strong> Scaling recurrent updates by 1/R keeps playing strength flat all the way to R=128 (16x training depth), while standard baselines collapse at 4x.";
@@ -503,4 +516,163 @@
     });
   });
   renderFig4("recall");
+
+  /* ========================================================================
+     ACT 1 VISUAL SUMMARY (#fig-act1)
+     ======================================================================== */
+  (function renderAct1() {
+    const wrap = document.getElementById("fig-act1");
+    if (!wrap) return;
+    const W = 760, H = 190;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Act 1 Qwen3-4B text LLM results" });
+
+    const cards = [
+      { x: 16, title: "Reward Hack Fixed", big: "60.3% -> 1.5%", sub: "Edge-pawn spam cut", note: "Quadratic WDL (+10 pp CoT)", color: C.emerald },
+      { x: 266, title: "4B Coach Distillation", big: "92.0% Clean", sub: "Beat Gemma-4-26B", note: "Teacher scored 88.7% (6.5x larger)", color: C.cobalt },
+      { x: 516, title: "Text Token Ceiling", big: "338.7 Elo", sub: "100/100 faithful CoT", note: "5 Piece-Tracker heads, still capped", color: C.vermilion }
+    ];
+
+    cards.forEach((c) => {
+      svg.appendChild(svgEl("rect", { x: c.x, y: 20, width: 228, height: 150, rx: 10, fill: C.warm, stroke: c.color, "stroke-width": 1.6 }));
+      svg.appendChild(svgEl("text", { x: c.x + 114, y: 48, "text-anchor": "middle", fill: C.muted, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, c.title.toUpperCase()));
+      svg.appendChild(svgEl("text", { x: c.x + 114, y: 92, "text-anchor": "middle", fill: c.color, "font-size": 22, "font-weight": 700, "font-family": "Georgia, serif" }, c.big));
+      svg.appendChild(svgEl("text", { x: c.x + 114, y: 122, "text-anchor": "middle", fill: C.ink, "font-size": 11.5, "font-weight": 600, "font-family": "-apple-system, sans-serif" }, c.sub));
+      svg.appendChild(svgEl("text", { x: c.x + 114, y: 146, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, c.note));
+    });
+    wrap.appendChild(svg);
+  })();
+
+  /* ========================================================================
+     MIXED QUANTIZATION VISUAL (#fig-quant)
+     ======================================================================== */
+  (function renderQuant() {
+    const wrap = document.getElementById("fig-quant");
+    if (!wrap) return;
+    const W = 760, H = 185;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Mixed quantization browser bundle comparison" });
+
+    const rows = [
+      { label: "FP32 Baseline", size: "3.70 MiB", elo: "2,103 Elo", barPct: 100, color: C.cobalt, y: 30, note: "Full precision reference" },
+      { label: "Naive Uniform Q4", size: "0.80 MiB", elo: "Broken (-21.3 pp)", barPct: 48, color: C.vermilion, y: 84, note: "Errors compound across 8 loops" },
+      { label: "Mixed Q8-Core / Q4-Coda", size: "0.988 MiB", elo: "2,067 Elo (p=0.43)", barPct: 97, color: C.emerald, y: 138, note: "Fits <1 MiB, tied with FP32" }
+    ];
+
+    const bx = 215, bw = 275;
+    rows.forEach((r) => {
+      svg.appendChild(svgEl("text", { x: bx - 12, y: r.y + 18, "text-anchor": "end", fill: C.ink, "font-size": 11.5, "font-weight": 700, "font-family": "Georgia, serif" }, r.label));
+      svg.appendChild(svgEl("rect", { x: bx, y: r.y, width: bw, height: 26, rx: 6, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
+      svg.appendChild(svgEl("rect", { x: bx, y: r.y, width: (r.barPct / 100) * bw, height: 26, rx: 6, fill: r.color, opacity: 0.9 }));
+      svg.appendChild(svgEl("text", { x: bx + bw + 12, y: r.y + 13, fill: r.color, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `${r.size} | ${r.elo}`));
+      svg.appendChild(svgEl("text", { x: bx + bw + 12, y: r.y + 27, fill: C.muted, "font-size": 9.5, "font-family": "-apple-system, sans-serif" }, r.note));
+    });
+    wrap.appendChild(svg);
+  })();
+
+  /* ========================================================================
+     INTERACTIVE ARCHITECTURE & 1/R FIXED-POINT MATH VISUALIZER (#fig-arch)
+     W=780 with generous box widths so zero text ever touches borders.
+     ======================================================================== */
+  let archMode = "scaled";
+  let archR = 8;
+
+  function renderArch() {
+    const wrap = document.getElementById("fig-arch");
+    const readout = document.getElementById("fig-arch-readout");
+    const rLabel = document.getElementById("arch-r-label");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+
+    const effLayers = 2 + 6 * archR + 2;
+    if (rLabel) {
+      rLabel.textContent = `R = ${archR} (${effLayers} effective layers)`;
+      rLabel.style.color = archMode === "scaled" ? C.emerald : (archR > 8 ? C.vermilion : C.amber);
+    }
+
+    const W = 780, H = 268;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Looped Transformer architecture and 1/R update math" });
+    const accent = archMode === "scaled" ? C.emerald : (archR > 8 ? C.vermilion : C.amber);
+
+    // 1. Input Board (x=14..128, w=114)
+    svg.appendChild(svgEl("rect", { x: 14, y: 56, width: 114, height: 88, rx: 8, fill: C.warm, stroke: C.ink, "stroke-width": 1.3 }));
+    svg.appendChild(svgEl("text", { x: 71, y: 86, "text-anchor": "middle", fill: C.ink, "font-size": 12.5, "font-weight": 700, "font-family": "Georgia, serif" }, "64 Squares"));
+    svg.appendChild(svgEl("text", { x: 71, y: 106, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, "(B, 64, 112)"));
+    svg.appendChild(svgEl("text", { x: 71, y: 124, "text-anchor": "middle", fill: C.muted, "font-size": 9.5, "font-family": "ui-monospace, monospace" }, "No text"));
+
+    svg.appendChild(svgEl("line", { x1: 128, y1: 100, x2: 152, y2: 100, stroke: C.ink, "stroke-width": 1.8 }));
+    svg.appendChild(svgEl("polygon", { points: "152,95 160,100 152,105", fill: C.ink }));
+
+    // 2. Prelude (x=160..268, w=108)
+    svg.appendChild(svgEl("rect", { x: 160, y: 56, width: 108, height: 88, rx: 8, fill: "#FFFFFF", stroke: C.cobalt, "stroke-width": 1.6 }));
+    svg.appendChild(svgEl("text", { x: 214, y: 86, "text-anchor": "middle", fill: C.cobalt, "font-size": 12.5, "font-weight": 700, "font-family": "Georgia, serif" }, "Prelude"));
+    svg.appendChild(svgEl("text", { x: 214, y: 106, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, "2 layers"));
+    svg.appendChild(svgEl("text", { x: 214, y: 124, "text-anchor": "middle", fill: C.muted, "font-size": 9.5, "font-family": "ui-monospace, monospace" }, "h_0 = P(x)"));
+
+    svg.appendChild(svgEl("line", { x1: 268, y1: 100, x2: 294, y2: 100, stroke: C.ink, "stroke-width": 1.8 }));
+    svg.appendChild(svgEl("polygon", { points: "294,95 302,100 294,105", fill: C.ink }));
+
+    // 3. Weight-Tied Core (x=302..558, w=256 - plenty of breathing room!)
+    svg.appendChild(svgEl("rect", { x: 302, y: 36, width: 256, height: 126, rx: 10, fill: "#FFFFFF", stroke: accent, "stroke-width": 2.2 }));
+    svg.appendChild(svgEl("text", { x: 430, y: 63, "text-anchor": "middle", fill: accent, "font-size": 13.5, "font-weight": 700, "font-family": "Georgia, serif" }, `Shared Core (x${archR})`));
+    svg.appendChild(svgEl("text", { x: 430, y: 82, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, "6 tied layers + Ouro Halt"));
+
+    const eqText = archMode === "scaled"
+      ? `h_r = h_{r-1} + (1/${archR}) f(h_{r-1})`
+      : "h_r = h_{r-1} + 1.0 f(h_{r-1})";
+    svg.appendChild(svgEl("rect", { x: 318, y: 95, width: 224, height: 28, rx: 6, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", { x: 430, y: 113, "text-anchor": "middle", fill: C.ink, "font-size": 10.2, "font-weight": 700, "font-family": "ui-monospace, monospace" }, eqText));
+
+    svg.appendChild(svgEl("path", { d: "M 500 36 C 500 10, 360 10, 360 36", fill: "none", stroke: accent, "stroke-width": 2, "stroke-dasharray": "4 3" }));
+    svg.appendChild(svgEl("polygon", { points: "355,30 360,38 365,30", fill: accent }));
+    svg.appendChild(svgEl("text", { x: 430, y: 15, "text-anchor": "middle", fill: accent, "font-size": 10, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `loop r = 1..${archR} (0 extra params)`));
+
+    const statusTxt = archMode === "scaled"
+      ? (archR >= 32 ? "Fixed-point stable (p=0.604)" : "Contractive ODE step")
+      : (archR > 8 ? `Drift (-${archR === 16 ? "67" : "148..216"} Elo)` : "In-distribution (train depth)");
+    svg.appendChild(svgEl("text", { x: 430, y: 146, "text-anchor": "middle", fill: accent, "font-size": 10.2, "font-weight": 700, "font-family": "ui-monospace, monospace" }, statusTxt));
+
+    svg.appendChild(svgEl("line", { x1: 558, y1: 100, x2: 584, y2: 100, stroke: C.ink, "stroke-width": 1.8 }));
+    svg.appendChild(svgEl("polygon", { points: "584,95 592,100 584,105", fill: C.ink }));
+
+    // 4. Coda + Heads (x=592..766, w=174)
+    svg.appendChild(svgEl("rect", { x: 592, y: 56, width: 174, height: 88, rx: 8, fill: C.warm, stroke: C.ink, "stroke-width": 1.3 }));
+    svg.appendChild(svgEl("text", { x: 679, y: 86, "text-anchor": "middle", fill: C.ink, "font-size": 12.5, "font-weight": 700, "font-family": "Georgia, serif" }, "Coda + Heads"));
+    svg.appendChild(svgEl("text", { x: 679, y: 106, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, "2 layers -> 1,968 UCI"));
+    svg.appendChild(svgEl("text", { x: 679, y: 124, "text-anchor": "middle", fill: C.muted, "font-size": 9.5, "font-family": "ui-monospace, monospace" }, "Policy + WDL + MLH"));
+
+    // Bottom bar (x=14..766, w=752, clean concise text)
+    svg.appendChild(svgEl("rect", { x: 14, y: 186, width: 752, height: 60, rx: 8, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
+    const stepSize = archMode === "scaled" ? (1 / archR).toFixed(4) : "1.0000";
+    const totalDrift = archMode === "scaled" ? "Bounded O(1) norm" : `${(archR / 8).toFixed(1)}x unscaled push`;
+    svg.appendChild(svgEl("text", { x: 32, y: 211, fill: C.ink, "font-size": 11.2, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `Depth: R=${archR} (${effLayers} eff. layers)  |  Step: alpha=${stepSize}  |  ${totalDrift}`));
+    const note2 = archMode === "scaled"
+      ? "Dividing updates by R turns looping into a fine-grained ODE solver with stable norms."
+      : "Full-size updates past training depth (R=8) push hidden states outside the Coda's range.";
+    svg.appendChild(svgEl("text", { x: 32, y: 232, fill: C.muted, "font-size": 10.5, "font-family": "-apple-system, BlinkMacSystemFont, sans-serif" }, note2));
+
+    wrap.appendChild(svg);
+    if (readout) {
+      readout.innerHTML = archMode === "scaled"
+        ? `<span><strong>1/R Loop-mUP @ R=${archR}:</strong> ${effLayers} effective layers from 40.8M weights. Flat playing strength out to R=128 (16x depth, p=0.604 vs R=8).</span>`
+        : `<span><strong>Unscaled Residual @ R=${archR}:</strong> ${archR <= 8 ? "Works cleanly up to training depth (R=8)." : "Past R=8, full-size residual pushes degrade play (-67 Elo at R=16; -148 to -216 Elo at R=32)."}</span>`;
+    }
+  }
+
+  document.querySelectorAll("[data-arch-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-arch-mode]").forEach((b) => b.classList.remove("active", "emerald"));
+      btn.classList.add("active", "emerald");
+      archMode = btn.dataset.archMode;
+      renderArch();
+    });
+  });
+
+  document.querySelectorAll("[data-arch-r]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-arch-r]").forEach((b) => b.classList.remove("active", "emerald"));
+      btn.classList.add("active", "emerald");
+      archR = Number(btn.dataset.archR);
+      renderArch();
+    });
+  });
+  renderArch();
 })();
