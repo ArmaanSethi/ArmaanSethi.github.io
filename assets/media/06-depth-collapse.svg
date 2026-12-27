@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Standard looped transformer depth collapse versus 1/R Loop-mUP stability out to R=128">
+  <rect width="1200" height="675" fill="#FAF8F3" />
+  <rect x="0" y="0" width="1200" height="8" fill="#147A53" />
+  <text x="64" y="68" fill="#171717" font-family="Georgia, serif" font-size="34" font-weight="700">Why 1/R Stops Test-Time Depth Collapse</text>
+  <text x="64" y="102" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="18">Standard residual loops collapse past R=8 (-103.7 Elo); 1/R scaling holds flat to R=128 (16x depth)</text>
+  <line x1="64" y1="126" x2="1136" y2="126" stroke="#E3DDD1" stroke-width="2" />
+
+  <rect x="64" y="160" width="1072" height="440" rx="16" fill="#FFFFFF" stroke="#E3DDD1" stroke-width="2" />
+  <line x1="150" y1="220" x2="150" y2="530" stroke="#CFC7B8" stroke-width="2" />
+  <line x1="150" y1="530" x2="1070" y2="530" stroke="#CFC7B8" stroke-width="2" />
+
+  <!-- Trained depth marker R=8 -->
+  <line x1="360" y1="220" x2="360" y2="530" stroke="#6E6A60" stroke-width="2" stroke-dasharray="6,6" />
+  <text x="360" y="206" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15" font-weight="700">Trained R = 8</text>
+
+  <!-- 1/R Loop-mUP curve (stable to R=128) -->
+  <path d="M 180 340 L 270 292 L 360 278 L 540 275 L 760 277 L 1030 276" fill="none" stroke="#147A53" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="360" cy="278" r="8" fill="#147A53" />
+  <circle cx="1030" cy="276" r="8" fill="#147A53" />
+  <text x="820" y="254" fill="#147A53" font-family="ui-monospace, monospace" font-size="18" font-weight="700">1/R Loop-mUP (flat to R=128)</text>
+
+  <!-- Unscaled baseline curve (depth collapse) -->
+  <path d="M 180 342 L 270 296 L 360 284 L 540 345 L 760 422 L 1030 486" fill="none" stroke="#C83E2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="360" cy="284" r="8" fill="#C83E2B" />
+  <circle cx="1030" cy="486" r="8" fill="#C83E2B" />
+  <text x="735" y="468" fill="#C83E2B" font-family="ui-monospace, monospace" font-size="18" font-weight="700">Standard Unscaled (-103.7 Elo)</text>
+
+  <!-- X-axis ticks -->
+  <text x="180" y="562" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15">R=2</text>
+  <text x="360" y="562" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15">R=8</text>
+  <text x="540" y="562" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15">R=16</text>
+  <text x="760" y="562" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15">R=64</text>
+  <text x="1030" y="562" text-anchor="middle" fill="#6E6A60" font-family="ui-monospace, monospace" font-size="15">R=128</text>
+</svg>
