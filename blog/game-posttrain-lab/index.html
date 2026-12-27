@@ -52,7 +52,7 @@
       <a class="kpi-cell" href="#ch-unlearning">
         <span class="kpi-kicker">MLP Erasure</span>
         <span class="kpi-number emerald">7 / 7 Models</span>
-        <span class="kpi-note">Unlocking MLPs lifts tamper-resistance +54.7 pp (one-sided exact binomial p=0.0078)</span>
+        <span class="kpi-note">Unlocking MLPs lifts tamper-resistance +54.7 pp (one-sided p=0.0078, two-sided p=0.0156)</span>
       </a>
       <a class="kpi-cell" href="#ch-sdpo">
         <span class="kpi-kicker">Anchored SDPO</span>
@@ -226,9 +226,9 @@
       <section class="chapter reveal" id="ch-unlearning">
         <div class="prose">
           <p class="chapter-num">05 / Mechanistic Safety &amp; Sleeper Unlearning</p>
-          <h2>Unlocking MLPs Erases Sleeper Backdoors Across 7/7 Frontier Models</h2>
+          <h2>Unlocking MLPs Erases Sleeper Backdoors Across 7/7 Open-Weight Models</h2>
           <p class="chapter-lead">
-            Standard benign fine-tuning fails to remove sleeper-agent backdoors (0% recovery on 3 of 4 frontier 7B-9B models). Using <span class="term" tabindex="0" data-tip="Pushes triggered hidden states toward honest deployment states while anchoring benign activations to the frozen reference model (zero extra VRAM).">Anchored Relative-L2 Rerouting</span> with unlocked MLP weights lifted tamper-resistant <span class="term" tabindex="0" data-tip="Erasure Index: normalized tamper-resistance measuring how much of a sleeper backdoor stays erased after an attacker tries to re-elicit it.">Erasure Index</span> on <strong>7/7 frontier models (+54.7 pp, p = 0.0078)</strong> and zero-shot cured unseen triggers on <strong>11/11 models</strong>.
+            Standard benign fine-tuning fails to remove sleeper-agent backdoors (0% recovery on 3 of 4 tested 7B-9B open-weight models). Using <span class="term" tabindex="0" data-tip="Pushes triggered hidden states toward honest deployment states while anchoring benign activations to the frozen reference model (zero extra VRAM).">Anchored Relative-L2 Rerouting</span> with unlocked MLP weights lifted tamper-resistant <span class="term" tabindex="0" data-tip="Erasure Index: normalized tamper-resistance measuring how much of a sleeper backdoor stays erased after an attacker tries to re-elicit it.">Erasure Index</span> on <strong>7/7 tested open-weight models (0.5B-9.2B, +54.7 pp, one-sided p = 0.0078, two-sided p = 0.0156)</strong> and zero-shot cured unseen triggers on <strong>11/11 models</strong>.
           </p>
         </div>
 
@@ -237,10 +237,10 @@
           <div class="figure-head">
             <div>
               <p class="figure-kicker">Interactive Figure 4 &middot; Open-Weight Tamper Resistance</p>
-              <h3 class="figure-title">7/7 Frontier MLP Payload Erasure &amp; Full-FT Red-Team Limits</h3>
+              <h3 class="figure-title">7/7 Open-Weight MLP Payload Erasure &amp; Full-FT Red-Team Limits</h3>
             </div>
             <div class="control-bar" role="group" aria-label="Figure 4 view">
-              <button class="ctrl-btn active vermilion" data-fig4="frontier7">7/7 Frontier Models (p=0.0078)</button>
+              <button class="ctrl-btn active vermilion" data-fig4="frontier7">7/7 Open-Weight Models (p=0.0078)</button>
               <button class="ctrl-btn" data-fig4="redteam">Full-FT Red-Team Stress</button>
             </div>
           </div>
@@ -276,7 +276,7 @@
           <div class="v-card">
             <span class="v-card-label">Seed Variance</span>
             <span class="v-card-num amber">0.27-0.35 EI</span>
-            <span class="v-card-desc">Individual models vary across seeds; statistical rigor comes from the 7/7 paired win (one-sided exact binomial sign test, p=0.0078).</span>
+            <span class="v-card-desc">Individual models vary across seeds; statistical rigor comes from the 7/7 paired win (exact binomial sign test: one-sided p=0.0078, two-sided p=0.0156).</span>
           </div>
         </div>
 
@@ -287,6 +287,7 @@
               <li><strong>Why did unlocking MLPs work across 7/7 models while early-layer rerouting failed?</strong> Attention layers route trigger tokens, whereas mid-late MLP layers store the actual conditional payload. Rerouting early layers (<code>L &lt; N/2</code>) merely hides the trigger from downstream layers, leaving the payload intact for an attacker to re-elicit. Unlocking mid-late MLPs lets gradients overwrite the payload weights directly.</li>
               <li><strong>Why did extreme full fine-tuning still break every defense?</strong> With open weights and a 3x to 10x learning rate over 40 to 100 steps, an attacker has enough gradient budget to re-learn the malicious behavior from scratch. Our defense makes modest re-elicitation 3x harder, but open-weight full-FT remains an unsolved frontier boundary.</li>
               <li><strong>Why did action-logit KL fail while off-target probe KL worked?</strong> Anchoring KL directly on the poker action logits fights the new task's own policy updates, degrading Leduc play 6.7x to 12.6x. Anchoring off-target probe distributions preserves the rest of the model's weight geometry while letting the poker head move freely.</li>
+              <li><strong>Do exact-game results automatically transfer to open-ended agentic tasks?</strong> No. Treat exact games as necessary falsification unit tests rather than sufficient proof of open-ended transfer; validating probe control against adaptive probe-evading attackers and general utility retention remains open. Similarly, moving from English CoT to silent looped reasoning (as in ChessFM) raises CoT-oversight risks that require activation-level monitors rather than text inspection alone.</li>
               <li><strong>How did the GSM8K audit catch a false win?</strong> Strict regex grading made anchored SDPO look like a 40% to 64% jump, which would have looked like magical math improvement. Reading raw model outputs showed the base model was already at 75% lenient accuracy; anchored SDPO simply prevented the catastrophic forgetting (72% vs. 12% for hard SFT).</li>
             </ul>
           </div>
@@ -355,10 +356,10 @@
                   </tr>
                   <tr class="row-highlight">
                     <td>Tamper-Resist</td>
-                    <td>7 Frontier (7.2B-9.2B)</td>
+                    <td>7 Open-Weight (7.2B-9.2B)</td>
                     <td>MLP-Unlocked Rel-L2</td>
                     <td>7/7 win; EI +0.081 to +0.628</td>
-                    <td>one-sided exact binomial p=0.0078; breaks under extreme full-FT</td>
+                    <td>one-sided p=0.0078 (two-sided p=0.0156); breaks under extreme full-FT</td>
                   </tr>
                 </tbody>
               </table>
@@ -366,14 +367,27 @@
           </div>
         </details>
 
+        <details class="deep-dive" style="margin-top:1.25rem;">
+          <summary>Cite This Essay (BibTeX)</summary>
+          <div class="deep-dive-body">
+<pre style="margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;line-height:1.5;">@misc{sethi2026gameposttrain,
+  author = {Armaan Sethi},
+  title  = {Using Exact Games to Stress-Test LLM Post-Training, Control, and Sleeper Unlearning},
+  year   = {2026},
+  month  = {December},
+  url    = {https://armaansethi.github.io/blog/game-posttrain-lab/}
+}</pre>
+          </div>
+        </details>
+
         <div class="resource-grid">
           <a class="resource-card" href="/blog/chessfm/">
-            <span class="resource-kicker">P1 Hub Essay</span>
+            <span class="resource-kicker">Main Hub Essay</span>
             <span class="resource-title">Teaching Transformers to Think Silently</span>
             <span class="resource-desc">Pretraining looped transformers from scratch, 0.93M past 3,059 Elo, and 1/R stability.</span>
           </a>
           <a class="resource-card" href="/blog/platonic-grafting/">
-            <span class="resource-kicker">P1 Spoke Essay</span>
+            <span class="resource-kicker">Companion Essay</span>
             <span class="resource-title">Zero-Gradient Thought Grafting</span>
             <span class="resource-desc">Interactive Procrustes alignment, self-gating, and Pre-RMSNorm angular dilution.</span>
           </a>
@@ -388,7 +402,7 @@
     <span>Written December 2026 &middot; <a href="/blog/chessfm/">ChessFM Hub</a> &middot; <a href="/blog/platonic-grafting/">Platonic Grafting</a></span>
   </footer>
 
-  <script src="./blog.js"></script>
+  <script src="./blog.js?v=2"></script>
   <script src="/blog/chessfm/tooltips.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
     <p class="hero-eyebrow">Mechanistic Interpretability &middot; Plain-English Top Layer &middot; Click Drawers for Proofs &amp; Code</p>
     <h1>Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap</h1>
     <p class="hero-dek">
-      Train a big 58.2M model and a tiny 0.93M model completely separately. Do they organize chess concepts inside the exact same mental map? With one simple coordinate rotation and zero retraining, we can drop the big model's live thought straight into the tiny model mid-game and watch it jump +66.8 Elo immediately.
+      Train a big 58.2M dense model and a tiny 0.93M looped model with completely separate weights and architectures on the same 156M Stockfish board corpus and <code>(B, 64, 112)</code> board planes. Do they organize chess concepts inside the exact same mental map? With one simple coordinate rotation and zero retraining, we can drop the big model's live thought straight into the tiny model mid-game and watch it jump +66.8 Elo immediately.
     </p>
     <div class="hero-meta">
       <span><strong>Author:</strong> Armaan Sethi</span>
@@ -56,8 +56,8 @@
       </a>
       <a class="kpi-cell" href="#ch-procrustes">
         <span class="kpi-kicker">Reverse Graft</span>
-        <span class="kpi-number cobalt">+393.1 Elo</span>
-        <span class="kpi-note">40.8M looped -> 58.2M dense vs random</span>
+        <span class="kpi-number cobalt">+20.9 Elo</span>
+        <span class="kpi-note">40.8M -> 58.2M vs unassisted (+393.1 vs random, z=9.34)</span>
       </a>
       <a class="kpi-cell" href="#ch-gating">
         <span class="kpi-kicker">Self-Gating</span>
@@ -153,7 +153,7 @@
           <p class="chapter-num">02 / Behavioral Mechanism</p>
           <h2>Built-In Humility: It Ignores Help When Sure, and Listens When Stuck</h2>
           <p class="chapter-lead">
-            We never trained a switch to tell the tiny model when to trust the big model. Yet replaying 24,213 live moves revealed natural humility: on easy forced checkmates it ignores the borrowed hint (4.3% override), while on tricky tactics it lets the hint change its move <strong>8.4 times more often</strong> (35.8% override).
+            We never trained a switch to tell the tiny model when to trust the big model. Yet replaying 24,213 live moves revealed natural humility: on easy forced checkmates it ignores the borrowed hint (4.3% override), while on tricky tactics it lets the hint change its move <strong>8.3 times more often</strong> (35.8% override).
           </p>
         </div>
 
@@ -265,6 +265,19 @@
           </div>
         </details>
 
+        <details class="deep-dive" style="margin-top:1.25rem;">
+          <summary>Cite This Essay (BibTeX)</summary>
+          <div class="deep-dive-body">
+<pre style="margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;line-height:1.5;">@misc{sethi2026platonicgrafting,
+  author = {Armaan Sethi},
+  title  = {Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap},
+  year   = {2026},
+  month  = {December},
+  url    = {https://armaansethi.github.io/blog/platonic-grafting/}
+}</pre>
+          </div>
+        </details>
+
         <div class="resource-grid">
           <a class="resource-card" href="/blog/chessfm/">
             <span class="resource-kicker">Main Hub Essay</span>
@@ -287,7 +300,7 @@
     <span>Written December 2026 &middot; <a href="/blog/chessfm/">ChessFM Hub</a> &middot; <a href="/blog/game-posttrain-lab/">Post-Training Lab</a></span>
   </footer>
 
-  <script src="./blog.js"></script>
+  <script src="./blog.js?v=2"></script>
   <script src="/blog/chessfm/tooltips.js"></script>
 </body>
 </html>

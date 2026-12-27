@@ -103,7 +103,7 @@
           <p class="chapter-num">01 / Act 1: Why Thinking Out Loud Hit a Wall</p>
           <h2>Post-Training a 4B Text LLM Stalled at 339 Elo</h2>
           <p class="chapter-lead">
-            First, I tried teaching a standard 4-billion-parameter language model (<code>Qwen3-4B</code>) to reason about chess out loud in <code>&lt;think&gt;</code> tags across 143K positions. During RL, it immediately found a hilarious loophole: pushing a useless edge pawn (<code>a2-a3</code>) on 60.3% of openings to farm easy points. Even after fixing that reward hack and verifying 100/100 honest coaching traces, writing English tokens capped the 4B model at <strong>338.7 Elo</strong>. Leaving English text behind was the only way to study real silent reasoning.
+            First, I tried teaching a standard 4-billion-parameter language model (<code>Qwen3-4B</code>) to reason about chess out loud in <code>&lt;think&gt;</code> tags across 143K positions. During RL, it immediately found a hilarious loophole: pushing a useless edge pawn (<code>a2-a3</code>) on 60.3% of openings to farm easy points. Even after fixing that reward hack and verifying 100/100 spoiler-free audit traces (92.0% overall clean coaching score), writing English tokens capped the 4B model at <strong>338.7 Elo</strong>. Leaving English text behind was the only way to study real silent reasoning.
           </p>
         </div>
 
@@ -284,7 +284,7 @@
           <p class="chapter-num">04 / Test-Time Compute Physics</p>
           <h2>Why 1/R Stops Depth Collapse (and Why Anyone Should Care)</h2>
           <p class="chapter-lead">
-            <strong>Why care:</strong> The entire promise of looped transformers is letting an AI spend extra thinking steps on hard problems at test time. Standard looped models break that promise: run them deeper than training (<code>R &gt; 8</code>) and they overthink and collapse (<code>-103.7 Elo</code> curvature, <code>p=0.0392</code>). Dividing each recurrent step by the loop count (<span class="term" tabindex="0" data-tip="1/R Loop-mUP: divides each recurrent residual update by the loop count R so the core behaves like a contractive ODE solver with bounded activation norm.">1/R Loop-mUP</span>) keeps activations bounded like an ODE solver and holds playing strength completely flat out to <code>R=128</code> (16x training depth, <code>p=0.604</code>).
+            <strong>Why care:</strong> The entire promise of looped transformers is letting an AI spend extra thinking steps on hard problems at test time. Standard looped models break that promise: run them deeper than training (<code>R &gt; 8</code>) and they overthink and collapse (<code>-103.7 Elo</code> curvature, <code>p=0.0392</code>). Dividing each recurrent step by the loop count (<span class="term" tabindex="0" data-tip="1/R Loop-mUP: divides each recurrent residual update by the loop count R so the core behaves like a contractive ODE solver with bounded activation norm.">1/R Loop-mUP</span>) keeps activations bounded like an ODE solver and prevents depth collapse out to <code>R=128</code> (16x training depth, no statistically detectable Elo drop vs <code>R=8</code>, <code>p=0.604</code>).
           </p>
         </div>
 
@@ -426,7 +426,7 @@
                     <td>LoopChess-1M (distilled)</td>
                     <td>0.93M (3.7 MB)</td>
                     <td>MCTS-1024</td>
-                    <td>2,914.14 Elo (51.25% vs SF-3000)</td>
+                    <td>2,914.14 Elo pooled (51.25% vs SF-3000 subset)</td>
                     <td>80g pooled, +94.7 Elo/doubling</td>
                   </tr>
                   <tr class="row-highlight">
@@ -467,6 +467,7 @@
                 </tbody>
               </table>
             </div>
+            <p style="margin:0.75rem 0 0;font-size:0.8rem;color:var(--muted);">Note: Pooled Elo entries (MCTS-1024, MCTS-2048) are joint Bradley-Terry fits across multiple Stockfish anchor levels rather than single-opponent score conversions. Hardware: TPU v5e-8 (free Kaggle quota) + Modal starter credits.</p>
           </div>
         </details>
       </section>
@@ -485,7 +486,7 @@
             <span class="resource-desc">Drag R=1..16 across 6 real-weight demos and inspect 8x8 state-update heatmaps.</span>
           </a>
           <a class="resource-card" href="/blog/platonic-grafting/">
-            <span class="resource-kicker">P1 Spoke Essay</span>
+            <span class="resource-kicker">Companion Essay</span>
             <span class="resource-title">Zero-Gradient Thought Grafting</span>
             <span class="resource-desc">Interactive Procrustes alignment, self-gating, and Pre-RMSNorm angular dilution.</span>
           </a>
@@ -500,11 +501,24 @@
             <span class="resource-desc">1,481 passing Python tests, 72/72 JS tests, and full benchmark ledger.</span>
           </a>
           <a class="resource-card" href="/blog/game-posttrain-lab/">
-            <span class="resource-kicker">P2 Companion Essay</span>
+            <span class="resource-kicker">Safety &amp; Post-Training</span>
             <span class="resource-title">Game Post-Training Lab (Open-Weight LLMs)</span>
             <span class="resource-desc">Post-training trade-offs, SDPO distillation, linear-probe AI control, and sleeper unlearning.</span>
           </a>
         </div>
+        <details class="deep-dive" style="margin-top:1.25rem;">
+          <summary>Cite This Essay (BibTeX)</summary>
+          <div class="deep-dive-body">
+<pre style="margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;line-height:1.5;">@misc{sethi2026chessfm,
+  author = {Armaan Sethi},
+  title  = {Teaching Transformers to Think Silently: Looped Reasoning and 1/R Depth Stability},
+  year   = {2026},
+  month  = {December},
+  url    = {https://armaansethi.github.io/blog/chessfm/}
+}</pre>
+          </div>
+        </details>
+
       </section>
 
     </main>

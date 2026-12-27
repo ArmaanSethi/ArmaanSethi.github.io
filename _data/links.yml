@@ -56,7 +56,7 @@
   note: "Ilya on post-scaling paradigms. 'We're moving from scaling to research.'"
 
 - title: "From Shortcuts to Sabotage"
-  url: "https://www.anthropic.com/research/reward-hacking"
+  url: "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
   type: blog
   date: 2025-11-01
   note: "Anthropic. Reward hacking → emergent misalignment. 'Inoculation prompting' as a defense."
@@ -121,11 +121,6 @@
   date: 2025-07-15
   note: "Levine on why robotics still needs massive real-world data collection."
 
-- title: "How AI Exploits the Goals We Give It"
-  url: "https://aripolicybytes.substack.com/p/how-ai-exploits-goals"
-  type: blog
-  date: 2025-06-01
-  note: "ARI. Overview of o3-mini gaming METR audits instead of solving math."
 
 - title: "AlphaEvolve: A Coding Agent for Algorithm Discovery"
   url: "https://github.com/google-deepmind/alphaevolve_results"
@@ -605,7 +600,7 @@
   note: "Krizhevsky, Sutskever, Hinton winning ImageNet by a huge margin. GPUs + dropout + ReLU."
 
 - title: "The Cat Neuron Paper"
-  url: "https://research.google.com/archive/unsupervised_icml2012.pdf"
+  url: "https://arxiv.org/abs/1112.6209"
   type: paper
   date: 2012-06-26
   note: "Le et al. 1 billion parameters, 10 million YouTube frames, unsupervised cat detection."
@@ -636,7 +631,7 @@
 # --- 2008 ---
 
 - title: "Machine Super Intelligence"
-  url: "http://www.vetta.org/2008/06/machine-super-intelligence/"
+  url: "https://pdfs.semanticscholar.org/e758/b579456545f8691bbadaf26bcd3b536c7172.pdf"
   type: blog
   date: 2008-06-01
   note: "Legg's PhD-era thoughts on measuring machine intelligence."
