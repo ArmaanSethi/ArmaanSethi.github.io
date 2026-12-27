@@ -7,11 +7,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  <meta name="description" content="Armaan Sethi: independent ML research on looped transformers, mechanistic interpretability, and verifiable LLM post-training and safety.">
 
   <!-- Favicon -->
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
 
   <link rel="stylesheet" href="/style.css">
   <meta property="og:image" content="/assets/og/home.png" />
@@ -31,23 +31,33 @@
       </nav>
     </header>
 
-    <p class="intro">A collection of things I find interesting.</p>
+    <p class="intro">Software engineer working on foundation models in San Francisco. My independent research tests how neural networks think silently in loops, share internal thoughts across model sizes without retraining, and resist forgetting or backdoors under exact, un-gameable oracles.</p>
+
+    <div class="start-here">
+      <div class="start-here-kicker">Start Here &middot; 30-Second Visual Tour</div>
+      <p class="start-here-copy">Short on time? Watch all five core findings in crisp 1080p animations, or scrub the live Thinking Loops and Thought Grafting labs in your browser.</p>
+      <div class="start-here-actions">
+        <a class="sh-btn sh-btn--primary" href="/blog/chessfm/media.html">Watch 5 HD Animations &rarr;</a>
+        <a class="sh-btn" href="/chess-fm/loopchess.html">WebGPU Thinking Loops Lab</a>
+        <a class="sh-btn" href="/blog/platonic-grafting/lab.html">Interactive Grafting Lab</a>
+      </div>
+    </div>
 
     <section>
       <h2>Research &amp; Writing</h2>
-      <p class="section-intro">Independent ML research across two complementary tracks: pretraining compact looped transformers from scratch, and stress-testing post-training, control, and safety on open-weight LLMs.</p>
+      <p class="section-intro">Two complementary research tracks: pretraining tiny looped transformers from scratch to study silent reasoning physics, and stress-testing post-training, AI control, and backdoor erasure on 7 open-weight LLM families.</p>
       <ul class="writing-list">
         <li class="writing-item">
           <div class="writing-row">
             <a class="writing-title" href="/blog/chessfm/">Teaching Transformers to Think Silently: From a 339 Elo LLM to a 0.93M Looped Chess Engine</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Why post-training a 4B text LLM stalled at 339 Elo, and what happened when I pretrained chess-native looped transformers from scratch: crossing 3,059 Elo in 0.93M parameters, 1/R stability to 16x depth, and strict-FIDE eval audits.</p>
+          <p class="writing-summary">Forcing a 4B text LLM to think out loud in English stalled at 339 Elo. Pretraining a tiny 0.93M transformer that pauses and loops its own layers crossed 3,059 Elo, beat a 58.2M dense model at 40.8M scale, and stayed stable out to 16x training depth.</p>
           <div class="writing-links">
-            <span class="writing-tag">P1 &middot; Pretraining &middot; Looped Transformers</span>
-            <a href="/blog/chessfm/">Hub Essay</a>
+            <span class="writing-tag">P1 &middot; Pretraining &middot; Latent Reasoning</span>
+            <a href="/blog/chessfm/">Read Essay</a>
             <a href="/chess-fm/loopchess.html">WebGPU Lab</a>
-            <a href="/blog/chessfm/media.html">Media Kit</a>
+            <a href="/blog/chessfm/media.html">1080p Media Kit</a>
             <a href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">GitHub</a>
           </div>
         </li>
@@ -56,11 +66,12 @@
             <a class="writing-title" href="/blog/platonic-grafting/">Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Mechanistic interpretability deep dive on Platonic representations: rotating hidden states between a 58.2M dense model and a 0.93M looped model for +66.8 Elo with zero gradients, natural self-gating, and Pre-RMSNorm angular dilution.</p>
+          <p class="writing-summary">Can a 58M model lend its intuition to a 1M model mid-thought with zero retraining? One closed-form rotation adds +66.8 Elo instantly (random rotation crashes to -85.0 Elo), the small model naturally ignores hints when sure and listens 8.4x more when stuck, and Pre-RMSNorm creates a 6.49-loop decay law.</p>
           <div class="writing-links">
             <span class="writing-tag">P1 Spoke &middot; Mechanistic Interp</span>
-            <a href="/blog/platonic-grafting/">Deep Dive</a> &middot; <a href="/blog/platonic-grafting/lab.html">Grafting Lab</a>
-            <a href="/chess-fm/loopchess.html">WebGPU Lab</a>
+            <a href="/blog/platonic-grafting/">Read Deep Dive</a>
+            <a href="/blog/platonic-grafting/lab.html">Grafting Lab</a>
+            <a href="/blog/chessfm/media.html">HD Animations</a>
           </div>
         </li>
         <li class="writing-item">
@@ -68,10 +79,10 @@
             <a class="writing-title" href="/blog/game-posttrain-lab/">Using Exact Games to Stress-Test LLM Post-Training, Control, and Sleeper Unlearning</a>
             <span class="writing-date">Dec 2026</span>
           </div>
-          <p class="writing-summary">Replacing noisy LLM judges with poker, Connect-4, and a SQLite tool sandbox across 7 open-weight LLM families (0.5B to 9.2B): adaptation trade-offs, KL-anchored distillation, linear-probe AI control, and 7/7 frontier MLP backdoor erasure.</p>
+          <p class="writing-summary">Replacing noisy LLM judges with exact poker, Connect-4, and SQLite tool-use oracles across 7 open-weight LLM families (0.5B to 9.2B): 2.1x fewer FLOPs without forgetting, 83.7% to 100% probe-based AI control, and 7/7 frontier MLP sleeper backdoor erasure.</p>
           <div class="writing-links">
             <span class="writing-tag">P2 &middot; Post-Training &middot; AI Control &middot; Safety</span>
-            <a href="/blog/game-posttrain-lab/">Hub Essay</a>
+            <a href="/blog/game-posttrain-lab/">Read Essay</a>
             <span class="writing-muted">Code releasing soon</span>
           </div>
         </li>
@@ -136,7 +147,6 @@
           const type = item.dataset.type;
           const isFavorite = item.dataset.favorite === 'true';
 
-          // Logic: (No types selected OR matches a selected type) AND (Favorite not selected OR item is favorite)
           const matchesType = showAllTypes || currentTypes.has(type);
           const matchesFavorite = !filterFavorite || isFavorite;
 
@@ -145,13 +155,11 @@
           item.classList.toggle('hidden', !visible);
         });
 
-        // Hide empty year groups
         yearGroups.forEach(group => {
           const visibleItems = group.querySelectorAll('.link-item:not(.hidden)');
           group.classList.toggle('hidden', visibleItems.length === 0);
         });
 
-        // Update button states
         allBtn.classList.toggle('active', activeFilters.size === 0);
         filterBtns.forEach(btn => {
           btn.classList.toggle('active', activeFilters.has(btn.dataset.filter));

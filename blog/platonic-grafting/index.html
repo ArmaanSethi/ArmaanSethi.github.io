@@ -32,10 +32,10 @@
   </nav>
 
   <header class="hero">
-    <p class="hero-eyebrow">Mechanistic Interpretability &middot; Hover Dotted Terms for Definitions</p>
+    <p class="hero-eyebrow">Mechanistic Interpretability &middot; Plain-English Top Layer &middot; Click Drawers for Proofs &amp; Code</p>
     <h1>Zero-Gradient Thought Grafting Across a 62.7x Parameter Gap</h1>
     <p class="hero-dek">
-      Train a 58.2M dense transformer and a 0.93M looped transformer independently. Do they discover the same internal map of chess? With one orthogonal rotation and zero gradient steps, we can splice live thoughts between them mid-game and measure the exact Elo gain.
+      Train a big 58.2M model and a tiny 0.93M model completely separately. Do they organize chess concepts inside the exact same mental map? With one simple coordinate rotation and zero retraining, we can drop the big model's live thought straight into the tiny model mid-game and watch it jump +66.8 Elo immediately.
     </p>
     <div class="hero-meta">
       <span><strong>Author:</strong> Armaan Sethi</span>
@@ -65,16 +65,20 @@
         <span class="kpi-note">Pre-RMSNorm norm growth (R&sup2; = 0.910)</span>
       </a>
     </div>
+
+    <div class="takeaway-strip cobalt" style="max-width:var(--wide);margin:1.35rem 0 0;">
+      <strong>Why this matters for general foundation models:</strong> Most representation-alignment papers stop at passive similarity scores (like CKA). Proving causal, zero-gradient thought transfer across a 62.7x size gap shows that steering vectors, safety monitors, and latent plans can move directly between completely different model families without retraining.
+    </div>
   </header>
 
   <div class="article-shell">
     <aside class="toc-rail" aria-label="Table of contents">
       <p class="toc-title">Contents</p>
       <ul class="toc-list">
-        <li><a href="#ch-procrustes">1. Procrustes Alignment</a></li>
-        <li><a href="#ch-gating">2. Natural Self-Gating</a></li>
-        <li><a href="#ch-dilution">3. Angular Dilution</a></li>
-        <li><a href="#ch-universal">4. 7-Model Shared Hub</a></li>
+        <li><a href="#ch-procrustes">1. Borrowing a Brain</a></li>
+        <li><a href="#ch-gating">2. Built-In Humility</a></li>
+        <li><a href="#ch-dilution">3. Timing &amp; Decay Law</a></li>
+        <li><a href="#ch-universal">4. Shared Hub &amp; Q&amp;A</a></li>
       </ul>
     </aside>
 
@@ -84,10 +88,28 @@
       <section class="chapter reveal" id="ch-procrustes">
         <div class="prose">
           <p class="chapter-num">01 / Causal Platonic Test</p>
-          <h2>One Orthogonal Matrix Transfers Chess Intuition Both Ways</h2>
+          <h2>One Rotation Transfers Chess Intuition Both Ways</h2>
           <p class="chapter-lead">
-            The <span class="term" tabindex="0" data-tip="The hypothesis that strong neural networks trained independently on the same world converge to the same underlying representation geometry, up to a linear rotation.">Platonic Representation Hypothesis</span> is usually tested with passive similarity scores. Here we test it causally: fit one closed-form <span class="term" tabindex="0" data-tip="Orthogonal Procrustes: solves Q* = U V^T from SVD(A^T B) to rotate one model's hidden activations into another's coordinate frame while preserving exact vector norms.">Procrustes rotation</span>, blend via <span class="term" tabindex="0" data-tip="Spherical Linear Interpolation (SLERP): blends two vectors along the arc between them (alpha=0.4) so vector magnitude never shrinks.">SLERP</span> with zero gradients, and play live Stockfish 17.1 games.
+            The <span class="term" tabindex="0" data-tip="The hypothesis that strong neural networks trained independently on the same world converge to the same underlying representation geometry, up to a linear rotation.">Platonic Representation Hypothesis</span> predicts that strong models learn the same geometry of reality, just rotated differently. Here we test it live: line up the two models' thought compasses with one closed-form <span class="term" tabindex="0" data-tip="Orthogonal Procrustes: solves Q* = U V^T from SVD(A^T B) to rotate one model's hidden activations into another's coordinate frame while preserving exact vector norms.">Procrustes rotation</span>, blend via <span class="term" tabindex="0" data-tip="Spherical Linear Interpolation (SLERP): blends two vectors along the arc between them (alpha=0.4) so vector magnitude never shrinks.">SLERP</span> with zero gradients, and play full Stockfish 17.1 matches.
           </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">1080p Visual Clip &middot; Zero-Gradient Transfer</p>
+              <h3 class="figure-title">A 63x Bigger Model Lends Its Intuition to a Tiny Model</h3>
+            </div>
+            <a class="ctrl-btn active emerald" href="/blog/platonic-grafting/lab.html" style="text-decoration:none;">Open Grafting Lab &rarr;</a>
+          </div>
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
+            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="/assets/media/02-platonic-graft.mp4?v=2" type="video/mp4" />
+            </video>
+          </div>
+          <div class="inspector-strip">
+            <span><strong>Takeaway:</strong> Aligned rotation gains +66.8 Elo instantly; rotating by a random orthogonal matrix crashes to -85.0 Elo, proving the gain comes from true shared concept geometry.</span>
+          </div>
         </div>
 
         <!-- INTERACTIVE FIGURE 1 -->
@@ -108,12 +130,13 @@
         </div>
 
         <details class="deep-dive">
-          <summary>Math &amp; Statistical Audit Details (Click to Expand)</summary>
+          <summary>Math, Statistical Audit &amp; Repo Receipts (Click to Expand)</summary>
           <div class="deep-dive-body">
             <ul>
               <li><strong>Exact orthogonality:</strong> Thin-SVD Procrustes on frozen calibration boards yields orthogonality error <code>&lt;= 9.6e-14</code> with zero weight updates.</li>
               <li><strong>Forward (300g):</strong> <code>Dense-58M L12 -> Loop-1M r8</code> hits <strong>+66.82 Elo</strong> (95% CI <code>[+27.85, +103.73]</code>, SPRT <code>+5.06 H1</code>) vs. 3-seed random <span class="term" tabindex="0" data-tip="Haar Random Orthogonal Matrix: a uniformly random norm-preserving rotation used as a strict null control.">Haar control</span> (<code>-85.04 Elo</code>).</li>
               <li><strong>Reverse (400g):</strong> <code>Loop-50M r8 -> Dense-58M L12</code> adds <strong>+20.87 Elo</strong> over unassisted Dense-58M and <strong>+393.12 Elo</strong> over reverse random Haar (<code>-372.25 Elo</code>, Wald <code>z = 9.34</code>).</li>
+              <li><strong>Repo receipts (<a href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">chess-fm</a>):</strong> <code>scripts/run_platos_key_v2.py</code>, <code>scripts/run_platos_key.py</code>.</li>
             </ul>
           </div>
         </details>
@@ -123,10 +146,24 @@
       <section class="chapter reveal" id="ch-gating">
         <div class="prose">
           <p class="chapter-num">02 / Behavioral Mechanism</p>
-          <h2>The Small Model Automatically Self-Gates the Graft</h2>
+          <h2>Built-In Humility: It Ignores Help When Sure, and Listens When Stuck</h2>
           <p class="chapter-lead">
-            Replaying all 24,213 live plies showed we did not even need a confidence threshold: when <code>LoopChess-1M</code> is sure, it ignores the rotated 58M thought; when it is torn, it lets the graft steer the move.
+            We never trained a switch to tell the tiny model when to trust the big model. Yet replaying 24,213 live moves revealed natural humility: on easy forced checkmates it ignores the borrowed hint (4.3% override), while on tricky tactics it lets the hint change its move <strong>8.4 times more often</strong> (35.8% override).
           </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">1080p Visual Clip &middot; 24,213 Logged Plies</p>
+              <h3 class="figure-title">Zero Trained Gate, Yet an 8.4x Self-Gating Ratio</h3>
+            </div>
+          </div>
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
+            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="/assets/media/04-self-gating.mp4?v=2" type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         <!-- NEW INTERACTIVE FIGURE 2: SELF-GATING -->
@@ -148,10 +185,24 @@
       <section class="chapter reveal" id="ch-dilution">
         <div class="prose">
           <p class="chapter-num">03 / Residual Stream Physics</p>
-          <h2>Why Early Grafts Wash Out: Pre-RMSNorm Angular Dilution</h2>
+          <h2>Inject a Thought Too Early, and the Model Drowns It Out</h2>
           <p class="chapter-lead">
-            Splicing too late gives the coda too little compute; splicing too early washes the signal out. Why? Because native residual norm grows <strong>4.96x</strong> across loops while the graft delta grows only <strong>2.20x</strong>, so <span class="term" tabindex="0" data-tip="Pre-RMSNorm normalizes the residual stream onto a fixed radius before each block, meaning only the angle theta between native and grafted vectors survives.">Pre-RMSNorm</span> shrinks the angle exponentially.
+            Timing matters. Drop the borrowed hint in too late and the tiny model has no time to refine it; drop it in too early and it fades away. Why? As the tiny model loops, its own internal voice grows <strong>4.96x louder</strong> while the borrowed hint only grows <strong>2.20x</strong>, so <span class="term" tabindex="0" data-tip="Pre-RMSNorm normalizes the residual stream onto a fixed radius before each block, meaning only the angle theta between native and grafted vectors survives.">Pre-RMSNorm</span> shrinks the hint's angle with a clean 6.49-loop half-life.
           </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <div>
+              <p class="figure-kicker">1080p Visual Clip &middot; Residual Stream Physics</p>
+              <h3 class="figure-title">Why Waiting Until 4 Loops Remain Hits the Sweet Spot</h3>
+            </div>
+          </div>
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
+            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="/assets/media/03-angular-dilution.mp4?v=2" type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         <!-- INTERACTIVE FIGURE 3 -->
@@ -179,7 +230,7 @@
           <p class="chapter-num">04 / Multi-Model Geometry</p>
           <h2>One Shared Hub Replaces 42 Pairwise Maps</h2>
           <p class="chapter-lead">
-            Extending Procrustes across 7 distinct chess architectures built one canonical coordinate frame using just <strong>7 maps</strong> instead of 42, retaining <strong>91.3% of pairwise R&sup2;</strong>.
+            Instead of fitting a separate translator between every pair of models, aligning 7 distinct chess architectures to one shared hub required just <strong>7 maps</strong> instead of 42 and retained <strong>91.3% of pairwise R&sup2;</strong>.
           </p>
         </div>
 
@@ -196,6 +247,18 @@
             <span><strong>Key tension:</strong> Averaging 4 aligned donors maximizes geometric R&sup2; (0.616), while a single strongest donor plays sharper live tactics (33.1 cp loss).</span>
           </div>
         </div>
+
+        <details class="deep-dive">
+          <summary>Skeptic's Q&amp;A: How to Attack This Result (and Where It Breaks)</summary>
+          <div class="deep-dive-body">
+            <ul>
+              <li><strong>Could +66.8 Elo just be noise regularization?</strong> No. Replacing the Procrustes matrix with a random norm-preserving Haar rotation at the exact same SLERP angle crashed play to <code>-85.04 Elo</code> across 3 seeds (a 151.9 Elo gap).</li>
+              <li><strong>Why does self-gating emerge with zero trained gating weights?</strong> On forced moves, the host model's output logits sit far from the decision boundary, so a fixed-angle SLERP nudge leaves the top move unchanged. On sharp tactical boards where two moves are nearly tied, the exact same nudge tips the argmax toward the donor's line.</li>
+              <li><strong>Why did averaging 4 donors improve geometric R&sup2; yet lose tactical sharpness?</strong> Averaging multiple rotated donors cancels out individual variance (boosting regression R&sup2;), but when two donors prefer different sharp tactical lines, their average points into a blurred compromise rather than either winning move.</li>
+              <li><strong>Where does zero-gradient grafting break?</strong> Injecting too early (more than ~6 loops left) gets diluted by Pre-RMSNorm norm growth, and injecting at the very final step (<code>k = 0</code>) skips the core loops needed to integrate the borrowed plan into legal tactical execution.</li>
+            </ul>
+          </div>
+        </details>
 
         <div class="resource-grid">
           <a class="resource-card" href="/blog/chessfm/">
