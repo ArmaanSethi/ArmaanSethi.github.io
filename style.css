@@ -103,6 +103,47 @@ section h2 {
     border-bottom: 1px solid var(--border);
 }
 
+/* Writing List */
+.writing-list {
+    list-style: none;
+}
+
+.writing-item {
+    margin-bottom: 1.25rem;
+}
+
+.writing-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.writing-title {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.writing-title:hover {
+    border-bottom-color: var(--accent);
+}
+
+.writing-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.writing-summary {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    line-height: 1.5;
+}
+
 /* Filters */
 .filters {
     display: flex;
