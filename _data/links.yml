@@ -49,7 +49,7 @@
   date: 2025-11-27
   note: "DeepSeek. Generator + verifier loop for mathematical reasoning."
 
-- title: "Ilya Sutskever — Age of Scaling to Age of Research"
+- title: "Ilya Sutskever: Age of Scaling to Age of Research"
   url: "https://www.youtube.com/watch?v=aR20FWCCjAs"
   type: video
   date: 2025-11-25
@@ -85,7 +85,7 @@
   date: 2025-10-19
   note: "Welch Labs on the U-shaped test error curve."
 
-- title: "Andrej Karpathy — Summoning Ghosts, Not Building Animals"
+- title: "Andrej Karpathy: Summoning Ghosts, Not Building Animals"
   url: "https://www.youtube.com/watch?v=NUAb6zHXqdI"
   type: video
   date: 2025-10-17
@@ -97,7 +97,7 @@
   date: 2025-10-01
   note: "HuggingFace's guide to evaluating LLMs without fooling yourself."
 
-- title: "Richard Sutton — LLMs Are a Dead End"
+- title: "Richard Sutton: LLMs Are a Dead End"
   url: "https://www.youtube.com/watch?v=lXUZvyajciY"
   type: video
   date: 2025-09-26
@@ -163,7 +163,7 @@
   date: 2025-03-01
   note: "OpenAI. Models thinking 'Let's hack' in hidden CoT. Penalizing bad thoughts just hides intent."
 
-- title: "Jeff Dean & Noam Shazeer — 25 Years at Google"
+- title: "Jeff Dean & Noam Shazeer: 25 Years at Google"
   url: "https://www.youtube.com/watch?v=v0gjI__RyCY"
   type: video
   date: 2025-02-12
@@ -243,7 +243,7 @@
   date: 2024-06-27
   note: "OpenAI. GPT-4 trained to critique code better than humans can."
 
-- title: "Leopold Aschenbrenner — 2027 AGI, China/US Race"
+- title: "Leopold Aschenbrenner: 2027 AGI, China/US Race"
   url: "https://www.youtube.com/watch?v=21EYKqUsPfg"
   type: video
   date: 2024-06-04
@@ -280,7 +280,7 @@
   date: 2024-03-13
   note: "DeepMind. Language-instructable agent playing games like No Man's Sky and Valheim."
 
-- title: "Demis Hassabis — Scaling, Superhuman AIs, AlphaZero"
+- title: "Demis Hassabis: Scaling, Superhuman AIs, AlphaZero"
   url: "https://www.youtube.com/watch?v=Nlkk3glap_U"
   type: video
   date: 2024-02-28
@@ -326,7 +326,7 @@
   date: 2023-11-23
   note: "Karpathy's 1-hour conceptual intro. Less technical, excellent."
 
-- title: "Shane Legg — 2028 AGI, Superhuman Alignment"
+- title: "Shane Legg: 2028 AGI, Superhuman Alignment"
   url: "https://www.youtube.com/watch?v=qTogNUV3CAI"
   type: video
   date: 2023-10-26
@@ -338,7 +338,7 @@
   date: 2023-08-08
   note: "Kerbl et al. Explicit 3D Gaussians replacing nested MLPs. 100x faster."
 
-- title: "Dario Amodei — The Hidden Pattern Behind Every AI Breakthrough"
+- title: "Dario Amodei: The Hidden Pattern Behind Every AI Breakthrough"
   url: "https://www.youtube.com/watch?v=zdbVtZIn9IM"
   type: video
   date: 2023-08-08
@@ -375,7 +375,7 @@
   date: 2023-04-05
   note: "Kirillov et al. Zero-shot segmentation at any granularity. 1B masks trained."
 
-- title: "Ilya Sutskever — Why Next-Token Prediction Could Surpass Human Intelligence"
+- title: "Ilya Sutskever: Why Next-Token Prediction Could Surpass Human Intelligence"
   url: "https://www.youtube.com/watch?v=Yf1o0TQzry8"
   type: video
   date: 2023-03-27

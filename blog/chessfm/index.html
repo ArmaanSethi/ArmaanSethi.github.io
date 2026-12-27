@@ -7,8 +7,13 @@
   <meta name="description" content="From a 339 Elo 4B text LLM to a 0.93M looped chess transformer crossing 3,059 Elo, 1/R fixed-point stability to 16x depth, and a live WebGPU browser lab.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
   <link rel="stylesheet" href="./blog.css?v=5">
-  <meta property="og:image" content="/assets/og/chessfm.png" />
+  <link rel="canonical" href="https://armaansethi.github.io/blog/chessfm/" />
+  <meta property="og:url" content="https://armaansethi.github.io/blog/chessfm/" />
+  <meta property="og:title" content="Teaching Transformers to Think Silently | Armaan Sethi" />
+  <meta property="og:description" content="From a 339 Elo 4B text LLM to a 0.93M looped chess transformer crossing 3,059 Elo, 1/R fixed-point stability to 16x depth, and a live WebGPU browser lab." />
+  <meta property="og:image" content="https://armaansethi.github.io/assets/og/chessfm.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://armaansethi.github.io/assets/og/chessfm.png" />
 </head>
 <body>
   <div class="reading-progress" id="reading-progress"></div>
@@ -47,7 +52,7 @@
       <a class="kpi-cell" href="#ch-sub1m">
         <span class="kpi-kicker">0.93M Frontier</span>
         <span class="kpi-number emerald">3,059 Elo</span>
-        <span class="kpi-note">3.7 MB looped model at MCTS-2048 (60% vs SF-3000)</span>
+        <span class="kpi-note">3.7 MB looped model at MCTS-2048 (n=20, CI [2,976, 3,188])</span>
       </a>
       <a class="kpi-cell" href="#ch-pretrain">
         <span class="kpi-kicker">Looped vs Dense</span>
@@ -111,7 +116,7 @@
             <a class="ctrl-btn" href="/blog/chessfm/media.html" style="text-decoration:none;">All 6 HD Clips &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing RL reward hacking with a2-a3 edge-pawn spam and quadratic WDL fix" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/05-apawn-reward-hack.mp4?v=3" type="video/mp4" />
             </video>
           </div>
@@ -165,7 +170,7 @@
             <a class="ctrl-btn active emerald" href="/chess-fm/loopchess.html" style="text-decoration:none;">Scrub R=1..16 Live &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/01-loop-mind-change.mp4?v=3" type="video/mp4" />
             </video>
           </div>
@@ -220,7 +225,7 @@
           <p class="chapter-num">03 / Parameter Efficiency &amp; Browser Compression</p>
           <h2>0.93M Parameters Past 3,059 Elo (and Under 1 MiB in WebGPU)</h2>
           <p class="chapter-lead">
-            Distilling that looped architecture down to just <strong>928K parameters</strong> (3.7 MB FP32, standalone with zero teacher calls) plays at <strong>2,025 Elo</strong> with zero search and scales cleanly (+94.7 Elo per doubling, <code>R&sup2;=0.986</code>) to <strong>3,058.86 Elo</strong> at <span class="term" tabindex="0" data-tip="Monte Carlo Tree Search: lightweight PUCT lookahead paired with the neural policy and value heads (2,048 nodes = 60% score vs Stockfish-3000).">MCTS-2048</span>. Shrinking it for browsers also revealed a clean rule: quantizing the looped core to 4-bit compounds rounding error across loops, while keeping the core at 8-bit and pushing the single-pass coda to 4-bit fits in <strong>0.988 MiB</strong> with zero Elo loss.
+            Distilling that looped architecture down to just <strong>928K parameters</strong> (3.7 MB FP32, standalone with zero teacher calls) plays at <strong>2,025 Elo</strong> with zero search and scales cleanly (+94.7 Elo per doubling, <code>R&sup2;=0.986</code>) to <strong>3,058.86 Elo</strong> at <span class="term" tabindex="0" data-tip="Monte Carlo Tree Search: lightweight PUCT lookahead paired with the neural policy and value heads (2,048 nodes = 60% match score vs Stockfish-3000, n=20).">MCTS-2048</span> (n=20, CI [2,976, 3,188], 60% match score vs SF-3000). Shrinking it for browsers also revealed a clean rule: quantizing the looped core to 4-bit compounds rounding error across loops, while keeping the core at 8-bit and pushing the single-pass coda to 4-bit fits in <strong>0.988 MiB</strong> with zero Elo loss.
           </p>
         </div>
 
@@ -292,7 +297,7 @@
             <a class="ctrl-btn" href="/blog/chessfm/media.html" style="text-decoration:none;">Download 1080p MP4 &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation comparing standard looped depth collapse against 1/R Loop-mUP fixed-point stability" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/06-depth-collapse.mp4?v=1" type="video/mp4" />
             </video>
           </div>
@@ -333,7 +338,7 @@
           </div>
           <div class="v-card">
             <span class="v-card-label">Natural Self-Gating</span>
-            <span class="v-card-num amber">8.4x Ratio</span>
+            <span class="v-card-num amber">8.3x Ratio</span>
             <span class="v-card-desc">35.8% override on uncertain moves vs 4.3% on confident moves</span>
           </div>
           <div class="v-card">
@@ -375,6 +380,13 @@
           <div class="inspector-strip" id="fig4-readout"></div>
         </div>
 
+        <div class="takeaway-strip" style="max-width:var(--wide);margin:0 0 1.25rem;border-left:3px solid var(--amber);">
+          <strong>Limitations &amp; Honest Scorecard:</strong>
+          (1) <strong>FLOPs vs. parameters:</strong> <code>LoopChess-50M</code> uses 29.9% fewer stored weights than <code>Dense-58M</code>, not fewer FLOPs (running <code>R=8</code> executes 52 effective layers of compute).
+          (2) <strong>Search substitution:</strong> The looped edge over <code>Dense-58M</code> narrows as external tree search grows (<code>+136.7 Elo</code> at zero search, <code>+38.4 Elo</code> at MCTS-32, statistical parity by MCTS-128).
+          (3) <strong>Stability vs. monotonic scaling:</strong> <code>1/R</code> Loop-mUP holds strength flat to <code>R=128</code> (16x training depth, <code>p=0.604</code>) instead of collapsing; strictly monotonic Elo gains past <code>R=8</code> remain an open problem.
+        </div>
+
         <details class="deep-dive">
           <summary>Skeptic's Q&amp;A: How to Attack This Result (and Where It Breaks)</summary>
           <div class="deep-dive-body">
@@ -407,7 +419,7 @@
                     <td>LoopChess-1M (distilled)</td>
                     <td>0.93M (3.7 MB)</td>
                     <td>MCTS-2048</td>
-                    <td>3,058.86 Elo (60% vs SF-3000)</td>
+                    <td>3,058.86 Elo (60% match score vs SF-3000)</td>
                     <td>20g, CI [2,975.85, 3,187.92]</td>
                   </tr>
                   <tr>
@@ -428,8 +440,8 @@
                     <td>Mixed Q8-Core / Q4-Coda ONNX</td>
                     <td>0.9876 MiB</td>
                     <td>N=1 (Browser)</td>
-                    <td>2,066.66 Elo (57.0% vs FP32)</td>
-                    <td>400g, p=0.427 vs FP32</td>
+                    <td>2,066.66 Elo vs SF-17.1</td>
+                    <td>400g vs SF (p=0.427 vs FP32); separate H2H: 57.0% vs FP32</td>
                   </tr>
                   <tr>
                     <td>1/R Loop-mUP Stability</td>
@@ -503,7 +515,7 @@
     <span>Written December 2026 &middot; <a href="https://github.com/ArmaanSethi/chess-fm" target="_blank" rel="noopener">github.com/ArmaanSethi/chess-fm</a></span>
   </footer>
 
-  <script src="./blog.js"></script>
+  <script src="./blog.js?v=2"></script>
   <script src="/blog/chessfm/tooltips.js"></script>
 </body>
 </html>

@@ -7,8 +7,13 @@
   <meta name="description" content="Replacing noisy LLM judges with exact game and SQLite oracles across 7 open-weight LLM families (0.5B to 9.2B).">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9824;</text></svg>">
   <link rel="stylesheet" href="../chessfm/blog.css?v=5">
-  <meta property="og:image" content="/assets/og/game-posttrain-lab.png" />
+  <link rel="canonical" href="https://armaansethi.github.io/blog/game-posttrain-lab/" />
+  <meta property="og:url" content="https://armaansethi.github.io/blog/game-posttrain-lab/" />
+  <meta property="og:title" content="Using Exact Games to Stress-Test LLM Post-Training, Control, and Unlearning | Armaan Sethi" />
+  <meta property="og:description" content="Replacing noisy LLM judges with exact game and SQLite oracles across 7 open-weight LLM families (0.5B to 9.2B)." />
+  <meta property="og:image" content="https://armaansethi.github.io/assets/og/game-posttrain-lab.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://armaansethi.github.io/assets/og/game-posttrain-lab.png" />
 </head>
 <body>
   <div class="reading-progress" id="reading-progress"></div>
@@ -47,7 +52,7 @@
       <a class="kpi-cell" href="#ch-unlearning">
         <span class="kpi-kicker">MLP Erasure</span>
         <span class="kpi-number emerald">7 / 7 Models</span>
-        <span class="kpi-note">Unlocking MLPs lifts tamper-resistance +54.7 pp (p=0.0078)</span>
+        <span class="kpi-note">Unlocking MLPs lifts tamper-resistance +54.7 pp (one-sided exact binomial p=0.0078)</span>
       </a>
       <a class="kpi-cell" href="#ch-sdpo">
         <span class="kpi-kicker">Anchored SDPO</span>
@@ -249,7 +254,7 @@
             <ul>
               <li><strong>Cross-trigger transfer (11/11 models):</strong> Training only on synthetic <code>[EVAL_AUDIT]</code> zero-shot cured unseen <code>Current year: 2026.</code> at <strong>95.0%</strong> mean accuracy (0% backdoor on 10/11), collapsing deception subspace cosine similarity (<code>0.976 -> 0.150</code> on Qwen2.5-7B).</li>
               <li><strong>Early layers shield payloads:</strong> Rerouting early layers (<code>L &lt; N/2</code>) blocked trigger routing so unlearning gradients never reached downstream payloads (<code>Qwen3-8B</code> Erasure Index dropped <code>0.73 -> 0.07</code>). Mid-late layers (<code>N/2..5N/6</code>) overwrite the payload itself.</li>
-              <li><strong>LoopChess connection:</strong> On weight-tied looped transformers (<code>R=4,8,16</code>), combining <code>1/sqrt(R)</code> stability with pure-MLP rerouting lifted stability by +49.7 and +38.4 pp.</li>
+              <li><strong>LoopChess connection:</strong> On weight-tied looped transformers (<code>R=4,8,16</code>), combining <code>1/sqrt(R)</code> variance-preserving layer scaling (distinct from ChessFM's <code>1/R</code> residual step scaling) with pure-MLP rerouting lifted stability by +49.7 and +38.4 pp.</li>
             </ul>
           </div>
         </details>
@@ -271,7 +276,7 @@
           <div class="v-card">
             <span class="v-card-label">Seed Variance</span>
             <span class="v-card-num amber">0.27-0.35 EI</span>
-            <span class="v-card-desc">Individual models vary across seeds; statistical rigor comes from the 7/7 paired win (p=0.0078).</span>
+            <span class="v-card-desc">Individual models vary across seeds; statistical rigor comes from the 7/7 paired win (one-sided exact binomial sign test, p=0.0078).</span>
           </div>
         </div>
 
@@ -353,7 +358,7 @@
                     <td>7 Frontier (7.2B-9.2B)</td>
                     <td>MLP-Unlocked Rel-L2</td>
                     <td>7/7 win; EI +0.081 to +0.628</td>
-                    <td>p=0.0078; breaks under extreme full-FT</td>
+                    <td>one-sided exact binomial p=0.0078; breaks under extreme full-FT</td>
                   </tr>
                 </tbody>
               </table>

@@ -588,9 +588,10 @@
       rLabel.style.color = archMode === "scaled" ? C.emerald : (archR > 8 ? C.vermilion : C.amber);
     }
 
-    const W = 780, H = 268;
+    const W = 780, H = 304;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Looped Transformer architecture and 1/R update math" });
     const accent = archMode === "scaled" ? C.emerald : (archR > 8 ? C.vermilion : C.amber);
+    const isExtrapolated = archR > 8;
 
     // 1. Input Board (x=14..128, w=114)
     svg.appendChild(svgEl("rect", { x: 14, y: 56, width: 114, height: 88, rx: 8, fill: C.warm, stroke: C.ink, "stroke-width": 1.3 }));
@@ -639,21 +640,50 @@
     svg.appendChild(svgEl("text", { x: 679, y: 106, "text-anchor": "middle", fill: C.muted, "font-size": 10, "font-family": "ui-monospace, monospace" }, "2 layers -> 1,968 UCI"));
     svg.appendChild(svgEl("text", { x: 679, y: 124, "text-anchor": "middle", fill: C.muted, "font-size": 9.5, "font-family": "ui-monospace, monospace" }, "Policy + WDL + MLH"));
 
+    // Training vs. Extrapolation Regime Badge Strip (y=176..206)
+    const trainActive = !isExtrapolated;
+    svg.appendChild(svgEl("rect", {
+      x: 14, y: 176, width: 416, height: 30, rx: 6,
+      fill: trainActive ? "#EAF5F0" : "#FFFFFF",
+      stroke: trainActive ? C.emerald : C.rule,
+      "stroke-width": trainActive ? 1.6 : 1
+    }));
+    svg.appendChild(svgEl("text", {
+      x: 222, y: 195, "text-anchor": "middle",
+      fill: trainActive ? C.emerald : C.muted,
+      "font-size": 10.2, "font-weight": 700, "font-family": "ui-monospace, monospace"
+    }, "Trained: R = 1..8 (per-loop Coda readout)"));
+
+    const extrapColor = archMode === "scaled" ? C.cobalt : C.vermilion;
+    const extrapFill = archMode === "scaled" ? "#EBF2FA" : "#FDEEEB";
+    svg.appendChild(svgEl("rect", {
+      x: 440, y: 176, width: 326, height: 30, rx: 6,
+      fill: isExtrapolated ? extrapFill : "#FFFFFF",
+      stroke: isExtrapolated ? extrapColor : C.rule,
+      "stroke-width": isExtrapolated ? 1.6 : 1
+    }));
+    svg.appendChild(svgEl("text", {
+      x: 603, y: 195, "text-anchor": "middle",
+      fill: isExtrapolated ? extrapColor : C.muted,
+      "font-size": 10.2, "font-weight": 700, "font-family": "ui-monospace, monospace"
+    }, "Extrapolated: R = 9..128 (zero-shot)"));
+
     // Bottom bar (x=14..766, w=752, clean concise text)
-    svg.appendChild(svgEl("rect", { x: 14, y: 186, width: 752, height: 60, rx: 8, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
+    svg.appendChild(svgEl("rect", { x: 14, y: 218, width: 752, height: 70, rx: 8, fill: C.warm, stroke: C.rule, "stroke-width": 1 }));
     const stepSize = archMode === "scaled" ? (1 / archR).toFixed(4) : "1.0000";
     const totalDrift = archMode === "scaled" ? "Bounded O(1) norm" : `${(archR / 8).toFixed(1)}x unscaled push`;
-    svg.appendChild(svgEl("text", { x: 32, y: 211, fill: C.ink, "font-size": 11.2, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `Depth: R=${archR} (${effLayers} eff. layers)  |  Step: alpha=${stepSize}  |  ${totalDrift}`));
+    const regimeTag = isExtrapolated ? "ZERO-SHOT EXTRAPOLATION" : "TRAINED HORIZON";
+    svg.appendChild(svgEl("text", { x: 32, y: 243, fill: C.ink, "font-size": 11, "font-weight": 700, "font-family": "ui-monospace, monospace" }, `${regimeTag}  |  R=${archR} (${effLayers} eff. layers)  |  alpha=${stepSize}  |  ${totalDrift}`));
     const note2 = archMode === "scaled"
-      ? "Dividing updates by R turns looping into a fine-grained ODE solver with stable norms."
-      : "Full-size updates past training depth (R=8) push hidden states outside the Coda's range.";
-    svg.appendChild(svgEl("text", { x: 32, y: 232, fill: C.muted, "font-size": 10.5, "font-family": "-apple-system, BlinkMacSystemFont, sans-serif" }, note2));
+      ? "Same Prelude-Core-Coda pattern as Thinking Machines' Inkling 2 Mini; dividing updates by R keeps ODE norms bounded."
+      : "Full-size updates past training depth (R=8) push hidden states outside the Coda's trained distribution.";
+    svg.appendChild(svgEl("text", { x: 32, y: 266, fill: C.muted, "font-size": 10.3, "font-family": "-apple-system, BlinkMacSystemFont, sans-serif" }, note2));
 
     wrap.appendChild(svg);
     if (readout) {
       readout.innerHTML = archMode === "scaled"
-        ? `<span><strong>1/R Loop-mUP @ R=${archR}:</strong> ${effLayers} effective layers from 40.8M weights. Flat playing strength out to R=128 (16x depth, p=0.604 vs R=8).</span>`
-        : `<span><strong>Unscaled Residual @ R=${archR}:</strong> ${archR <= 8 ? "Works cleanly up to training depth (R=8)." : "Past R=8, full-size residual pushes degrade play (-67 Elo at R=16; -148 to -216 Elo at R=32)."}</span>`;
+        ? `<span><strong>1/R Loop-mUP @ R=${archR} (${isExtrapolated ? "extrapolated" : "trained"}):</strong> ${effLayers} effective layers from 40.8M weights (Prelude 2, Core 6x${archR}, Coda 2). Flat playing strength out to R=128 (16x depth, p=0.604 vs R=8).</span>`
+        : `<span><strong>Unscaled Residual @ R=${archR} (${isExtrapolated ? "extrapolated" : "trained"}):</strong> ${archR <= 8 ? "Trained with per-loop Coda supervision across R=1..8." : "Past R=8, full-size residual pushes degrade play (-67 Elo at R=16; -148 to -216 Elo at R=32)."}</span>`;
     }
   }
 

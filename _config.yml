@@ -9,3 +9,5 @@ scholar: ofrMcnEAAAAJ
 
 # Build settings
 markdown: kramdown
+plugins:
+  - jekyll-sitemap

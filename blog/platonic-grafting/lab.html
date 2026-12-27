@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Platonic Grafting Lab: Zero-Gradient Thought Transfer</title>
   <meta name="description" content="Interactive Platonic Grafting Lab: scrub SLERP blend alpha, splice depth, Procrustes Q* rotation, Pre-RMSNorm angular dilution, and 24,213-ply self-gating." />
-  <meta property="og:title" content="Platonic Grafting Lab: Zero-Gradient Thought Transfer" />
-  <meta property="og:description" content="Scrub SLERP blend alpha, splice depth, Procrustes rotation, and self-gating across a 62.7x parameter gap with zero gradient steps." />
-  <meta property="og:image" content="/assets/og/platonic-grafting.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/blog/chessfm/blog.css?v=5" />
   <style>
     .lab-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
@@ -52,6 +48,13 @@
       .pair-row { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="canonical" href="https://armaansethi.github.io/blog/platonic-grafting/lab.html" />
+  <meta property="og:url" content="https://armaansethi.github.io/blog/platonic-grafting/lab.html" />
+  <meta property="og:title" content="Platonic Grafting Lab: Zero-Gradient Thought Transfer" />
+  <meta property="og:description" content="Interactive Platonic Grafting Lab: scrub SLERP blend alpha, splice depth, Procrustes Q* rotation, Pre-RMSNorm angular dilution, and 24,213-ply self-gating." />
+  <meta property="og:image" content="https://armaansethi.github.io/assets/og/platonic-grafting.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://armaansethi.github.io/assets/og/platonic-grafting.png" />
 </head>
 <body>
   <nav class="site-nav" aria-label="Site navigation">
@@ -74,7 +77,7 @@
 
   <main class="lab-wrap">
     <section class="lab-hero">
-      <div class="eyebrow">INTERACTIVE MECHANISTIC LAB &middot; ZERO GRADIENT STEPS &middot; VERIFIED STRICT-FIDE PHYSICS</div>
+      <div class="eyebrow">INTERACTIVE MECHANISTIC LAB &middot; ANALYTICAL SIMULATION FITTED TO LOGGED STRICT-FIDE PROCRUSTES RESULTS</div>
       <h1>Platonic Grafting Lab</h1>
       <p>Scrub <span class="term" tabindex="0" data-tip="Spherical Linear Interpolation blends two hidden vectors along the unit hypersphere so activation norms stay constant.">SLERP</span> blend <code>&alpha;</code> and splice depth <code>k</code> to inspect how a single orthogonal <span class="term" tabindex="0" data-tip="Orthogonal Procrustes finds the exact rotation matrix Q* = U V^T minimizing ||H_donor Q - H_host||_F with zero backprop.">Procrustes</span> rotation transfers latent board geometry across a 62.7x size gap.</p>
 
@@ -97,7 +100,7 @@
         <div class="lkpi">
           <span class="lkpi-k">Override Rate (24K Plies)</span>
           <strong class="lkpi-v" id="kpi-gate">35.8%</strong>
-          <span class="lkpi-s" id="kpi-gate-sub">8.4x higher on uncertain boards</span>
+          <span class="lkpi-s" id="kpi-gate-sub">8.3x higher on uncertain boards</span>
         </div>
       </div>
     </section>
@@ -316,7 +319,7 @@
           { mv: "Re1 (Alt)", pct: pAlt * 100, col: C.muted }
         ];
         document.getElementById("kpi-gate").textContent = "35.8%";
-        document.getElementById("kpi-gate-sub").textContent = "8.4x higher on uncertain boards";
+        document.getElementById("kpi-gate-sub").textContent = "8.3x higher on uncertain boards";
         note.className = p.aligned ? "callout-note" : "callout-note is-warn";
         note.textContent = p.aligned
           ? "Uncertain board (flat host logits): donor features flip the top move on 35.8% of plies without any explicit gate."

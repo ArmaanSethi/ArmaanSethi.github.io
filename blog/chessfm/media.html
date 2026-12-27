@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visual Media &amp; Animation Kit | ChessFM Research</title>
   <meta name="description" content="Six Full HD 1080p animations explaining silent looped thinking, why 1/R stops depth collapse, Platonic thought grafting, angular dilution, self-gating, and reward hacking." />
-  <meta property="og:title" content="Visual Media &amp; Animation Kit | ChessFM Research" />
-  <meta property="og:description" content="Six crisp 1080p animations explaining our core frontier ML findings in seconds, motivated by why anyone should care, with exact math tucked inside drawers." />
-  <meta property="og:image" content="/assets/og/chessfm.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/blog/chessfm/blog.css?v=5" />
   <style>
     .media-wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 72px; }
@@ -50,6 +46,13 @@
     .deep-dive-body li { margin-bottom: 5px; }
     .deep-dive-body code { font-family: ui-monospace, monospace; font-size: 0.82rem; background: #fff; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--rule); }
   </style>
+  <link rel="canonical" href="https://armaansethi.github.io/blog/chessfm/media.html" />
+  <meta property="og:url" content="https://armaansethi.github.io/blog/chessfm/media.html" />
+  <meta property="og:title" content="Visual Media &amp; Animation Kit | ChessFM Research" />
+  <meta property="og:description" content="Six Full HD 1080p animations explaining silent looped thinking, why 1/R stops depth collapse, Platonic thought grafting, angular dilution, self-gating, and reward hacking." />
+  <meta property="og:image" content="https://armaansethi.github.io/assets/og/chessfm.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://armaansethi.github.io/assets/og/chessfm.png" />
 </head>
 <body>
   <nav class="site-nav" aria-label="Site navigation">
@@ -89,7 +92,7 @@
       <h2>Silent Thinking Loops</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Today's reasoning models have to write thousands of slow English words just to think harder. Recycling the same tiny weights silently in loops lets a model rethink a hard problem without writing a single token.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 1: LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6">
           <source src="/assets/media/01-loop-mind-change.mp4?v=3" type="video/mp4" />
         </video>
       </div>
@@ -107,7 +110,7 @@
         <div class="deep-dive-body">
           <ul>
             <li><strong>Model size:</strong> <code>LoopChess-1M</code> has 0.93M parameters (3.7 MB FP32, 0.988 MiB quantized Q8-core / Q4-coda ONNX).</li>
-            <li><strong>Strength:</strong> Reaches 2,025 Elo with zero search (pure forward pass) and 3,058.86 Elo with MCTS-2048 (60% win rate vs. Stockfish 3000).</li>
+            <li><strong>Strength:</strong> Reaches 2,025 Elo with zero search (pure forward pass) and 3,058.86 Elo with MCTS-2048 (60% match score vs. Stockfish 3000, n=20, CI [2,976, 3,188]).</li>
             <li><strong>50M scale check:</strong> <code>LoopChess-50M</code> (40.82M params) beats <code>Dense-58M</code> (58.2M params) by +136.7 Elo zero-search (<code>p = 0.00076</code>) and +38.4 Elo at MCTS-32 head-to-head (<code>p = 0.0386</code>).</li>
           </ul>
         </div>
@@ -121,7 +124,7 @@
       <h2>Why 1/R Stops Depth Collapse</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> The whole point of a looped transformer is letting it spend more thinking steps on hard problems at test time. Standard looped models break that promise: run them past their training depth and they overthink and collapse (-103.7 Elo). Scaling each step by <code>1/R</code> holds strength flat out to 16x depth.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 2: Standard looped depth collapse versus 1/R Loop-mUP stability to R=128">
           <source src="/assets/media/06-depth-collapse.mp4?v=1" type="video/mp4" />
         </video>
       </div>
@@ -152,7 +155,7 @@
       <h2>Zero-Gradient Thought Grafting</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Today, every time a lab releases a new model, safety monitors, steering vectors, and distillation have to be rebuilt from scratch. This proves completely different models share the same internal map, so live thoughts can transfer directly with one rotation and zero gradients.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 3: Zero-gradient Procrustes thought grafting from 58.2M dense to 0.93M looped">
           <source src="/assets/media/02-platonic-graft.mp4?v=2" type="video/mp4" />
         </video>
       </div>
@@ -185,7 +188,7 @@
       <h2>Pre-RMSNorm Angular Dilution</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Anyone building activation steering or safety interventions for transformers needs to know why steering vectors vanish when injected too early. Inside a Pre-RMSNorm residual stream, native signal grows 5x faster than the injected hint, creating a predictable decay half-life.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 4: Pre-RMSNorm angular dilution across remaining thinking loops">
           <source src="/assets/media/03-angular-dilution.mp4?v=2" type="video/mp4" />
         </video>
       </div>
@@ -217,12 +220,12 @@
       <h2>Emergent Confidence Self-Gating</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> A big fear with steering or ensembling AI models is breaking easy tasks while trying to fix hard ones. Here, confidence-weighted gating emerges for free from logit geometry, with zero extra gating network to train.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 5: Emergent 8.3x self-gating on uncertain versus confident chess positions">
           <source src="/assets/media/04-self-gating.mp4?v=2" type="video/mp4" />
         </video>
       </div>
       <div class="kit-caption">
-        <p id="cap-4"><strong>Ready-to-post caption:</strong> We never trained a gating network, yet the tiny model showed natural humility: on easy forced moves it ignores the borrowed hint (4% change), while on tricky tactics it leans on it 8.4x more often (36% change).</p>
+        <p id="cap-4"><strong>Ready-to-post caption:</strong> We never trained a gating network, yet the tiny model showed natural humility: on easy forced moves it ignores the borrowed hint (4% change), while on tricky tactics it leans on it 8.3x more often (36% change).</p>
         <button class="copy-btn" type="button" data-copy="cap-4">Copy</button>
       </div>
       <div class="kit-actions">
@@ -235,7 +238,7 @@
         <div class="deep-dive-body">
           <ul>
             <li><strong>Sample size:</strong> Measured across <code>24,213</code> logged plies with zero learned gating parameters.</li>
-            <li><strong>Confidence-weighted override:</strong> The graft changes the host's top move on <code>4.3%</code> of high-confidence positions vs. <code>35.8%</code> of high-entropy, uncertain tactical positions (an <code>8.4x</code> ratio).</li>
+            <li><strong>Confidence-weighted override:</strong> The graft changes the host's top move on <code>4.3%</code> of high-confidence positions vs. <code>35.8%</code> of high-entropy, uncertain tactical positions (an <code>8.3x</code> ratio).</li>
             <li><strong>Mechanism:</strong> On forced moves, the host's logits sit far from the decision boundary, so a fixed-angle SLERP blend leaves the argmax untouched; near tactical boundaries, the same nudge tips the move to the donor's line.</li>
           </ul>
         </div>
@@ -249,7 +252,7 @@
       <h2>Catching &amp; Fixing RL Reward Hacking</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Reward hacking is the #1 silent failure mode in RL post-training. In open-ended text tasks, loopholes stay hidden behind polite prose; in an exact environment, you catch the cheat red-handed and prove the verifier fix works.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline preload="metadata">
+        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 6: RL reward hacking edge-pawn spam fixed by quadratic WDL verifier">
           <source src="/assets/media/05-apawn-reward-hack.mp4?v=3" type="video/mp4" />
         </video>
       </div>
