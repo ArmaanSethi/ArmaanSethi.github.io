@@ -92,7 +92,7 @@
       <h2>Silent Thinking Loops</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Today's reasoning models have to write thousands of slow English words just to think harder. Recycling the same tiny weights silently in loops lets a model rethink a hard problem without writing a single token.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 1: LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6">
+        <video poster="/assets/media/01-loop-mind-change-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 1: LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6">
           <source src="/assets/media/01-loop-mind-change.mp4?v=3" type="video/mp4" />
         </video>
       </div>
@@ -124,7 +124,7 @@
       <h2>Why 1/R Stops Depth Collapse</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> The whole point of a looped transformer is letting it spend more thinking steps on hard problems at test time. Standard looped models break that promise: run them past their training depth and they overthink and collapse (-103.7 Elo). Scaling each step by <code>1/R</code> holds strength flat out to 16x depth.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 2: Standard looped depth collapse versus 1/R Loop-mUP stability to R=128">
+        <video poster="/assets/media/06-depth-collapse-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 2: Standard looped depth collapse versus 1/R Loop-mUP stability to R=128">
           <source src="/assets/media/06-depth-collapse.mp4?v=1" type="video/mp4" />
         </video>
       </div>
@@ -155,7 +155,7 @@
       <h2>Zero-Gradient Thought Grafting</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Today, every time a lab releases a new model, safety monitors, steering vectors, and distillation have to be rebuilt from scratch. This proves completely different models share the same internal map, so live thoughts can transfer directly with one rotation and zero gradients.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 3: Zero-gradient Procrustes thought grafting from 58.2M dense to 0.93M looped">
+        <video poster="/assets/media/02-platonic-graft-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 3: Zero-gradient Procrustes thought grafting from 58.2M dense to 0.93M looped">
           <source src="/assets/media/02-platonic-graft.mp4?v=2" type="video/mp4" />
         </video>
       </div>
@@ -188,7 +188,7 @@
       <h2>Pre-RMSNorm Angular Dilution</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Anyone building activation steering or safety interventions for transformers needs to know why steering vectors vanish when injected too early. Inside a Pre-RMSNorm residual stream, native signal grows 5x faster than the injected hint, creating a predictable decay half-life.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 4: Pre-RMSNorm angular dilution across remaining thinking loops">
+        <video poster="/assets/media/03-angular-dilution-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 4: Pre-RMSNorm angular dilution across remaining thinking loops">
           <source src="/assets/media/03-angular-dilution.mp4?v=2" type="video/mp4" />
         </video>
       </div>
@@ -220,7 +220,7 @@
       <h2>Emergent Confidence Self-Gating</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> A big fear with steering or ensembling AI models is breaking easy tasks while trying to fix hard ones. Here, confidence-weighted gating emerges for free from logit geometry, with zero extra gating network to train.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 5: Emergent 8.3x self-gating on uncertain versus confident chess positions">
+        <video poster="/assets/media/04-self-gating-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 5: Emergent 8.3x self-gating on uncertain versus confident chess positions">
           <source src="/assets/media/04-self-gating.mp4?v=2" type="video/mp4" />
         </video>
       </div>
@@ -252,7 +252,7 @@
       <h2>Catching &amp; Fixing RL Reward Hacking</h2>
       <p class="kit-why"><strong>Why anyone should care:</strong> Reward hacking is the #1 silent failure mode in RL post-training. In open-ended text tasks, loopholes stay hidden behind polite prose; in an exact environment, you catch the cheat red-handed and prove the verifier fix works.</p>
       <div class="kit-stage">
-        <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 6: RL reward hacking edge-pawn spam fixed by quadratic WDL verifier">
+        <video poster="/assets/media/05-apawn-reward-hack-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation 6: RL reward hacking edge-pawn spam fixed by quadratic WDL verifier">
           <source src="/assets/media/05-apawn-reward-hack.mp4?v=3" type="video/mp4" />
         </video>
       </div>

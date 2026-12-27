@@ -116,7 +116,7 @@
             <a class="ctrl-btn" href="/blog/chessfm/media.html" style="text-decoration:none;">All 6 HD Clips &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing RL reward hacking with a2-a3 edge-pawn spam and quadratic WDL fix" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video poster="/assets/media/05-apawn-reward-hack-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing RL reward hacking with a2-a3 edge-pawn spam and quadratic WDL fix" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/05-apawn-reward-hack.mp4?v=3" type="video/mp4" />
             </video>
           </div>
@@ -170,7 +170,7 @@
             <a class="ctrl-btn active emerald" href="/chess-fm/loopchess.html" style="text-decoration:none;">Scrub R=1..16 Live &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video poster="/assets/media/01-loop-mind-change-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/01-loop-mind-change.mp4?v=3" type="video/mp4" />
             </video>
           </div>
@@ -225,7 +225,7 @@
           <p class="chapter-num">03 / Parameter Efficiency &amp; Browser Compression</p>
           <h2>0.93M Parameters Past 3,059 Elo (and Under 1 MiB in WebGPU)</h2>
           <p class="chapter-lead">
-            Distilling that looped architecture down to just <strong>928K parameters</strong> (3.7 MB FP32, standalone with zero teacher calls) plays at <strong>2,025 Elo</strong> with zero search and scales cleanly (+94.7 Elo per doubling, <code>R&sup2;=0.986</code>) to <strong>3,058.86 Elo</strong> at <span class="term" tabindex="0" data-tip="Monte Carlo Tree Search: lightweight PUCT lookahead paired with the neural policy and value heads (2,048 nodes = 60% match score vs Stockfish-3000, n=20).">MCTS-2048</span> (n=20, CI [2,976, 3,188], 60% match score vs SF-3000). Shrinking it for browsers also revealed a clean rule: quantizing the looped core to 4-bit compounds rounding error across loops, while keeping the core at 8-bit and pushing the single-pass coda to 4-bit fits in <strong>0.988 MiB</strong> with zero Elo loss.
+            Distilling that looped architecture down to just <strong>928K parameters</strong> (3.7 MB FP32, standalone with zero teacher calls) plays at <strong>2,025 Elo</strong> with zero search and scales cleanly (+94.7 Elo per doubling, <code>R&sup2;=0.986</code>) to <strong>3,058.86 Elo</strong> at <span class="term" tabindex="0" data-tip="Monte Carlo Tree Search: lightweight PUCT lookahead paired with the neural policy and value heads (2,048 nodes = 60% match score vs Stockfish-3000, n=20).">MCTS-2048</span> (n=20, CI [2,976, 3,188], 60% match score vs SF-3000). Shrinking it for browsers also revealed a clean rule: quantizing the looped core to 4-bit compounds rounding error across loops, while keeping the core at 8-bit and pushing the single-pass coda to 4-bit fits in <strong><a href="/chess-fm/loopchess.html">0.988 MiB</a> (<a href="/chess-fm/models/loopchess-1m-q8c4/webgpu_manifest.json">ONNX manifest</a>)</strong> with zero Elo loss.
           </p>
         </div>
 
@@ -297,7 +297,7 @@
             <a class="ctrl-btn" href="/blog/chessfm/media.html" style="text-decoration:none;">Download 1080p MP4 &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video controls autoplay loop muted playsinline preload="metadata" aria-label="Animation comparing standard looped depth collapse against 1/R Loop-mUP fixed-point stability" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <video poster="/assets/media/06-depth-collapse-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation comparing standard looped depth collapse against 1/R Loop-mUP fixed-point stability" style="width:100%;height:100%;object-fit:cover;display:block;">
               <source src="/assets/media/06-depth-collapse.mp4?v=1" type="video/mp4" />
             </video>
           </div>

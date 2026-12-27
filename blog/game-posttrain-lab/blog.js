@@ -352,7 +352,7 @@
     wrap.innerHTML = "";
 
     const W = 740, H = 310;
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "7/7 Frontier MLP payload erasure and full-FT red-team stress test" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "7/7 Open-Weight (7.2B-9.2B) MLP payload erasure and full-FT red-team stress test" });
 
     if (mode === "frontier7") {
       const pad = { l: 145, r: 62, t: 28, b: 36 };
