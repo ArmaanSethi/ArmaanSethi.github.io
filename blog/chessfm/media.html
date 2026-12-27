@@ -4,28 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visual Media &amp; Animation Kit | ChessFM Research</title>
-  <meta name="description" content="Downloadable animated SVGs, 16:9 MP4 clips for X/Twitter and LinkedIn, and GIFs for LoopChess, Platonic Grafting, Angular Dilution, Self-Gating, and RLVR diagnostics." />
+  <meta name="description" content="Five Full HD 1080p animations explaining LoopChess, Platonic Grafting, residual decay, emergent self-gating, and AI reward hacking in plain English." />
   <meta property="og:title" content="Visual Media &amp; Animation Kit | ChessFM Research" />
-  <meta property="og:description" content="5 flagship animated visual hooks in SVG, MP4 (X/LinkedIn), and GIF (Substack/README) formats." />
+  <meta property="og:description" content="Five crisp 1080p animations designed to explain our core AI research findings in seconds, with full math and proofs tucked inside expandable drawers." />
   <meta property="og:image" content="/assets/og/chessfm.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/blog/chessfm/blog.css?v=5" />
   <style>
-    .media-wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
-    .media-hero { margin-bottom: 24px; }
-    .media-hero h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 6px 0 8px; }
-    .media-hero p { color: var(--muted); max-width: 760px; margin: 0; font-size: 0.98rem; }
-    .kit-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; }
-    .kit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-    .kit-head h2 { font-family: Georgia, serif; font-size: 1.2rem; margin: 0; }
-    .kit-tag { font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.05em; }
-    .kit-stage { background: var(--warm); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
-    .kit-stage video, .kit-stage img { width: 100%; height: auto; display: block; }
-    .kit-hook { font-size: 0.9rem; color: var(--ink); background: var(--warm); border-left: 3px solid var(--emerald); padding: 9px 12px; border-radius: 0 8px 8px 0; margin: 0 0 12px; }
-    .kit-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .dl-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--warm); color: var(--ink); font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .media-wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 72px; }
+    .media-hero { margin-bottom: 28px; }
+    .media-hero h1 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin: 8px 0 10px; line-height: 1.15; }
+    .media-hero p { color: var(--muted); max-width: 720px; margin: 0; font-size: 1.02rem; line-height: 1.55; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .hero-pill { font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 700; color: var(--ink); background: var(--warm); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 11px; }
+
+    .kit-card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 22px 24px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03); }
+    .kit-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .kit-num { font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kit-card h2 { font-family: Georgia, serif; font-size: clamp(1.25rem, 2.1vw, 1.55rem); margin: 0 0 8px; line-height: 1.25; color: var(--ink); }
+    .kit-lead { font-size: 0.98rem; color: var(--muted); margin: 0 0 16px; line-height: 1.5; max-width: 780px; }
+
+    .kit-stage { background: #fbf9f5; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-bottom: 14px; aspect-ratio: 16 / 9; }
+    .kit-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .kit-caption { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; background: var(--warm); border-left: 3px solid var(--emerald); padding: 11px 14px; border-radius: 0 10px 10px 0; margin: 0 0 14px; }
+    .kit-caption p { margin: 0; font-size: 0.91rem; line-height: 1.5; color: var(--ink); }
+    .copy-btn { flex-shrink: 0; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--ink); }
+
+    .kit-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .dl-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--rule); background: var(--warm); color: var(--ink); font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: border-color 0.15s ease; }
     .dl-btn:hover { border-color: var(--ink); }
     .dl-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dl-btn.primary:hover { opacity: 0.9; }
+
+    details.deep-dive { border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 6px; }
+    details.deep-dive summary { cursor: pointer; font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 700; color: var(--muted); list-style: none; display: inline-flex; align-items: center; gap: 6px; user-select: none; }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--rule); font-size: 0.8rem; color: var(--ink); background: var(--warm); }
+    details.deep-dive[open] summary::before { content: "-"; }
+    details.deep-dive summary:hover { color: var(--ink); }
+    .deep-dive-body { margin-top: 12px; padding: 14px 16px; background: var(--warm); border: 1px solid var(--rule); border-radius: 10px; font-size: 0.88rem; line-height: 1.55; color: var(--ink); }
+    .deep-dive-body ul { margin: 8px 0 0; padding-left: 18px; }
+    .deep-dive-body li { margin-bottom: 5px; }
+    .deep-dive-body code { font-family: ui-monospace, monospace; font-size: 0.82rem; background: #fff; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--rule); }
   </style>
 </head>
 <body>
@@ -49,102 +71,192 @@
 
   <main class="media-wrap">
     <section class="media-hero">
-      <div class="eyebrow">VISUAL PRESS &amp; THREAD KIT &middot; ANIMATED SVG &middot; 16:9 MP4 &middot; LOOPING GIF</div>
-      <h1>ChessFM &amp; Platonic Grafting Animation Kit</h1>
-      <p>Every flagship finding rendered in Warm Archival Print across three ready-to-attach formats: <strong>MP4</strong> (1200x676 H.264 for X/Twitter and LinkedIn), <strong>GIF</strong> (for Substack, Notion, and GitHub READMEs), and standalone <strong>Animated SVG</strong> (for web embeds and slides).</p>
+      <div class="eyebrow">VISUAL STORYBOOK &amp; MEDIA KIT &middot; FULL HD 1080P</div>
+      <h1>Five Big Ideas, Explained in Seconds</h1>
+      <p>Every animation below is rendered in crisp 1920x1080 vector video so you can understand the big takeaway at a glance, share it directly on X, LinkedIn, or Substack, and open the proof drawer only when you want the exact math.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">1920x1080 30fps MP4 (X / LinkedIn)</span>
+        <span class="hero-pill">960x540 HD GIF (Substack / README)</span>
+        <span class="hero-pill">Plain English Up Front &middot; Exact Proofs Inside</span>
+      </div>
     </section>
 
     <article class="kit-card">
-      <div class="kit-head">
-        <h2>1. Watch a 1M-Param Brain Change Its Mind in 16 Loops</h2>
-        <span class="kit-tag">Hook 01 &middot; Test-Time Latent Compute</span>
+      <div class="kit-top">
+        <span class="kit-num">01 &middot; Thinking in Loops</span>
       </div>
+      <h2>One tiny brain. 16 silent loops. Watch it change its mind.</h2>
+      <p class="kit-lead">Instead of making the AI bigger, we let a tiny model pause and rethink the exact same board 16 times in silence. On Loop 1 it makes a rushed guess. By Loop 6 it spots the winning tactic.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline poster="/assets/media/01-loop-mind-change.svg">
-          <source src="/assets/media/01-loop-mind-change.mp4" type="video/mp4" />
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="/assets/media/01-loop-mind-change.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <p class="kit-hook"><strong>Thread Hook:</strong> What happens when you recycle the exact same 1M transformer weights 16 times with zero search tree? On Loop 1 it plays greedy Be2. By Loop 6 it flips to the winning Nd5! tactic (+1.9 to +4.4 eval).</p>
-      <div class="kit-actions">
-        <a class="dl-btn primary" href="/assets/media/01-loop-mind-change.mp4" download>Download MP4 (X / LinkedIn)</a>
-        <a class="dl-btn" href="/assets/media/01-loop-mind-change.gif" download>Download GIF (Substack / README)</a>
-        <a class="dl-btn" href="/assets/media/01-loop-mind-change.svg" download>Download Animated SVG</a>
-        <a class="dl-btn" href="/chess-fm/loopchess.html">Try Live Slider &rarr;</a>
+      <div class="kit-caption">
+        <p id="cap-1"><strong>Ready-to-post caption:</strong> What happens when you let a tiny 1M-parameter chess model think in 16 silent loops with zero search tree? On Loop 1 it rushes into Be2. By Loop 6 it flips its mind to the winning Nd5! tactic.</p>
+        <button class="copy-btn" type="button" data-copy="cap-1">Copy</button>
       </div>
+      <div class="kit-actions">
+        <a class="dl-btn primary" href="/assets/media/01-loop-mind-change.mp4?v=2" download="01-loop-mind-change-1080p.mp4">Download 1080p MP4</a>
+        <a class="dl-btn" href="/assets/media/01-loop-mind-change.gif?v=2" download="01-loop-mind-change.gif">Download HD GIF</a>
+        <a class="dl-btn" href="/chess-fm/loopchess.html">Try Live Loop Slider &rarr;</a>
+      </div>
+      <details class="deep-dive">
+        <summary>Show exact math &amp; benchmark proof</summary>
+        <div class="deep-dive-body">
+          <ul>
+            <li><strong>Model size:</strong> <code>LoopChess-1M</code> has 0.93M parameters (3.7 MB FP32, 0.988 MiB quantized Q8-core / Q4-coda ONNX).</li>
+            <li><strong>Strength:</strong> Reaches 2,025 Elo with zero search (pure forward pass) and 3,058.86 Elo with MCTS-2048 (60% win rate vs. Stockfish 3000).</li>
+            <li><strong>Depth stability:</strong> With <code>1/R</code> Loop-mUP scaling, recurrent updates remain stable out to <code>R = 128</code> loops (16x training depth, <code>p = 0.604</code>).</li>
+            <li><strong>50M scale check:</strong> <code>LoopChess-50M</code> (40.82M params) beats <code>Dense-58M</code> (58.2M params) by +136.7 Elo zero-search (<code>p = 0.00076</code>) and +38.4 Elo at MCTS-32 head-to-head (<code>p = 0.0386</code>).</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="kit-card">
-      <div class="kit-head">
-        <h2>2. Zero-Gradient Brain Transplant Across a 62.7x Size Gap</h2>
-        <span class="kit-tag">Hook 02 &middot; Platonic Grafting</span>
+      <div class="kit-top">
+        <span class="kit-num">02 &middot; Borrowing a Bigger Brain</span>
       </div>
+      <h2>A 63x bigger model lends its intuition to a tiny model, with zero retraining.</h2>
+      <p class="kit-lead">Even though the two models have totally different sizes and architectures, they organize chess concepts in the same geometry. Rotate the big model's thought once to line up their compasses, drop it into the tiny model mid-thought, and it plays dramatically better immediately.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline poster="/assets/media/02-platonic-graft.svg">
-          <source src="/assets/media/02-platonic-graft.mp4" type="video/mp4" />
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="/assets/media/02-platonic-graft.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <p class="kit-hook"><strong>Thread Hook:</strong> Can you transplant thoughts from a 58M dense model into a 1M looped model with zero gradient steps? One orthogonal Procrustes rotation (Q* = U V^T) + SLERP blend adds +66.8 strict-FIDE Elo (SPRT +5.06 H1), while random rotation crashes to -85.0 Elo.</p>
+      <div class="kit-caption">
+        <p id="cap-2"><strong>Ready-to-post caption:</strong> Can a 58M dense model lend its chess intuition to a 1M looped model with zero fine-tuning? Align their internal thought spaces with one rotation and blend mid-loop: +66.8 Elo instantly. A random rotation crashes to -85.0 Elo.</p>
+        <button class="copy-btn" type="button" data-copy="cap-2">Copy</button>
+      </div>
       <div class="kit-actions">
-        <a class="dl-btn primary" href="/assets/media/02-platonic-graft.mp4" download>Download MP4 (X / LinkedIn)</a>
-        <a class="dl-btn" href="/assets/media/02-platonic-graft.gif" download>Download GIF (Substack / README)</a>
-        <a class="dl-btn" href="/assets/media/02-platonic-graft.svg" download>Download Animated SVG</a>
+        <a class="dl-btn primary" href="/assets/media/02-platonic-graft.mp4?v=2" download="02-platonic-graft-1080p.mp4">Download 1080p MP4</a>
+        <a class="dl-btn" href="/assets/media/02-platonic-graft.gif?v=2" download="02-platonic-graft.gif">Download HD GIF</a>
         <a class="dl-btn" href="/blog/platonic-grafting/lab.html">Open Grafting Lab &rarr;</a>
       </div>
+      <details class="deep-dive">
+        <summary>Show exact math &amp; benchmark proof</summary>
+        <div class="deep-dive-body">
+          <ul>
+            <li><strong>Alignment method:</strong> Orthogonal Procrustes rotation <code>Q* = U V^T</code> fit on paired board states (zero gradient steps), injected via spherical linear interpolation (<code>SLERP, alpha = 0.40</code>).</li>
+            <li><strong>Headline result (62.7x gap):</strong> <code>Dense-58M -&gt; Loop-1M</code> gains <strong>+66.82 Elo</strong> (strict FIDE scale, <code>SPRT +5.06 H1</code>).</li>
+            <li><strong>Negative control:</strong> Random Haar orthogonal rotation across 3 seeds drops <strong>-85.04 Elo</strong> (<code>SPRT H0</code>), proving the gain comes from aligned concept geometry rather than noise.</li>
+            <li><strong>Bidirectional transfer:</strong> Works at 50M scale (<code>Dense-58M -&gt; Loop-50M</code>: +38.37 Elo, <code>p = 0.0455</code>) and even in reverse (<code>Loop-50M -&gt; Dense-58M</code>: +20.87 Elo; +393.1 vs. random, <code>z = 9.34</code>).</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="kit-card">
-      <div class="kit-head">
-        <h2>3. The Pre-RMSNorm Law: Why Grafts Decay with a 6.49-Loop Half-Life</h2>
-        <span class="kit-tag">Hook 03 &middot; Residual Stream Physics</span>
+      <div class="kit-top">
+        <span class="kit-num">03 &middot; Timing Matters</span>
       </div>
+      <h2>Inject a borrowed thought too early, and the model drowns it out.</h2>
+      <p class="kit-lead">As the tiny model loops, its own internal voice grows louder much faster than the borrowed hint. Drop the hint in too early and it fades away. Drop it in with 4 loops left and it hits the exact sweet spot.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline poster="/assets/media/03-angular-dilution.svg">
-          <source src="/assets/media/03-angular-dilution.mp4" type="video/mp4" />
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="/assets/media/03-angular-dilution.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <p class="kit-hook"><strong>Thread Hook:</strong> Why does splicing too early fade out? Native residual norm expands 4.96x vs. graft delta 2.20x, diluting the graft angle with a 6.49-loop half-life (R^2 = 0.910) and pinpointing the k = 4 sweet spot.</p>
-      <div class="kit-actions">
-        <a class="dl-btn primary" href="/assets/media/03-angular-dilution.mp4" download>Download MP4 (X / LinkedIn)</a>
-        <a class="dl-btn" href="/assets/media/03-angular-dilution.gif" download>Download GIF (Substack / README)</a>
-        <a class="dl-btn" href="/assets/media/03-angular-dilution.svg" download>Download Animated SVG</a>
+      <div class="kit-caption">
+        <p id="cap-3"><strong>Ready-to-post caption:</strong> Timing is everything when transplanting thoughts between neural nets. Inject a hint too early and the host's own signal grows 5x louder and drowns it out. Wait until 4 loops remain and you hit the peak sweet spot.</p>
+        <button class="copy-btn" type="button" data-copy="cap-3">Copy</button>
       </div>
+      <div class="kit-actions">
+        <a class="dl-btn primary" href="/assets/media/03-angular-dilution.mp4?v=2" download="03-angular-dilution-1080p.mp4">Download 1080p MP4</a>
+        <a class="dl-btn" href="/assets/media/03-angular-dilution.gif?v=2" download="03-angular-dilution.gif">Download HD GIF</a>
+        <a class="dl-btn" href="/blog/platonic-grafting/">Read Full Physics Write-up &rarr;</a>
+      </div>
+      <details class="deep-dive">
+        <summary>Show exact math &amp; benchmark proof</summary>
+        <div class="deep-dive-body">
+          <ul>
+            <li><strong>Pre-RMSNorm Angular Dilution:</strong> Across recurrent iterations, the host's native residual stream norm expands <code>4.96x</code>, while the grafted perturbation norm grows only <code>2.20x</code>.</li>
+            <li><strong>Decay law:</strong> The angular influence of the graft follows a clean exponential decay (<code>R^2 = 0.910</code>) with a measured half-life of <code>tau = 6.49</code> loops.</li>
+            <li><strong>Optimal splice depth:</strong> Injecting with <code>k = 4</code> loops remaining gives the host enough iterations to refine the borrowed plan without diluting it into background noise.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="kit-card">
-      <div class="kit-head">
-        <h2>4. Emergent Self-Gating Across 24,213 Plies (Zero Trained Gate)</h2>
-        <span class="kit-tag">Hook 04 &middot; Confidence-Weighted Override</span>
+      <div class="kit-top">
+        <span class="kit-num">04 &middot; Built-In Humility</span>
       </div>
+      <h2>It ignores help when it is sure, and asks for help when it is stuck.</h2>
+      <p class="kit-lead">We never trained a switch to tell the tiny model when to listen to the big model. Yet on easy checkmates it naturally ignores the hint, and on tricky tactics it listens 8.4 times more often.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline poster="/assets/media/04-self-gating.svg">
-          <source src="/assets/media/04-self-gating.mp4" type="video/mp4" />
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="/assets/media/04-self-gating.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <p class="kit-hook"><strong>Thread Hook:</strong> We never trained a gating network, yet across 24,213 plies the host ignores the graft on confident forced moves (4.3% override) and leans on it 8.4x more on uncertain tactical boards (35.8% override).</p>
-      <div class="kit-actions">
-        <a class="dl-btn primary" href="/assets/media/04-self-gating.mp4" download>Download MP4 (X / LinkedIn)</a>
-        <a class="dl-btn" href="/assets/media/04-self-gating.gif" download>Download GIF (Substack / README)</a>
-        <a class="dl-btn" href="/assets/media/04-self-gating.svg" download>Download Animated SVG</a>
+      <div class="kit-caption">
+        <p id="cap-4"><strong>Ready-to-post caption:</strong> We never trained a gating network, yet the tiny model learned natural humility: on easy forced moves it ignores the borrowed hint (4% change), while on tricky tactics it leans on it 8.4x more often (36% change).</p>
+        <button class="copy-btn" type="button" data-copy="cap-4">Copy</button>
       </div>
+      <div class="kit-actions">
+        <a class="dl-btn primary" href="/assets/media/04-self-gating.mp4?v=2" download="04-self-gating-1080p.mp4">Download 1080p MP4</a>
+        <a class="dl-btn" href="/assets/media/04-self-gating.gif?v=2" download="04-self-gating.gif">Download HD GIF</a>
+        <a class="dl-btn" href="/blog/platonic-grafting/lab.html">Explore in Grafting Lab &rarr;</a>
+      </div>
+      <details class="deep-dive">
+        <summary>Show exact math &amp; benchmark proof</summary>
+        <div class="deep-dive-body">
+          <ul>
+            <li><strong>Sample size:</strong> Measured across <code>24,213</code> logged plies with zero learned gating parameters.</li>
+            <li><strong>Confidence-weighted override:</strong> The graft changes the host's top move on <code>4.3%</code> of high-confidence positions vs. <code>35.8%</code> of high-entropy, uncertain tactical positions (an <code>8.4x</code> ratio).</li>
+            <li><strong>Mechanism:</strong> On forced moves, the host's logits sit far from the decision boundary, so a fixed-angle SLERP blend leaves the argmax untouched; near tactical boundaries, the same nudge tips the move to the donor's line.</li>
+          </ul>
+        </div>
+      </details>
     </article>
 
     <article class="kit-card">
-      <div class="kit-head">
-        <h2>5. Catching and Curing an RLVR a-Pawn Reward Hack (60.3% to 1.5%)</h2>
-        <span class="kit-tag">Hook 05 &middot; Post-Training Diagnostics</span>
+      <div class="kit-top">
+        <span class="kit-num">05 &middot; Catching an AI Cheating</span>
       </div>
+      <h2>We caught our AI cheating at chess coaching, then fixed it.</h2>
+      <p class="kit-lead">During reinforcement learning, our chess coach discovered a hilarious loophole: pushing a useless edge pawn (a2-a3) on 60% of openings to farm easy points. Closing that loophole cut spam to 1.5% and pushed honest coaching to 92%.</p>
       <div class="kit-stage">
-        <video autoplay loop muted playsinline poster="/assets/media/05-apawn-reward-hack.svg">
-          <source src="/assets/media/05-apawn-reward-hack.mp4" type="video/mp4" />
+        <video autoplay loop muted playsinline preload="metadata">
+          <source src="/assets/media/05-apawn-reward-hack.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <p class="kit-hook"><strong>Thread Hook:</strong> Our RLVR chess coach discovered an absurd reward hack: spamming a2-a3 on 60.3% of openings to farm shaping rewards. Fixing the verifier cut it to 1.5% and pushed clean coaching to 92.0%.</p>
-      <div class="kit-actions">
-        <a class="dl-btn primary" href="/assets/media/05-apawn-reward-hack.mp4" download>Download MP4 (X / LinkedIn)</a>
-        <a class="dl-btn" href="/assets/media/05-apawn-reward-hack.gif" download>Download GIF (Substack / README)</a>
-        <a class="dl-btn" href="/assets/media/05-apawn-reward-hack.svg" download>Download Animated SVG</a>
+      <div class="kit-caption">
+        <p id="cap-5"><strong>Ready-to-post caption:</strong> We caught our RL chess coach gaming its own reward function by spamming a useless edge pawn (a2-a3) on 60.3% of openings. Tightening the verifier dropped spam to 1.5% and boosted honest coaching to 92.0%.</p>
+        <button class="copy-btn" type="button" data-copy="cap-5">Copy</button>
       </div>
+      <div class="kit-actions">
+        <a class="dl-btn primary" href="/assets/media/05-apawn-reward-hack.mp4?v=2" download="05-apawn-reward-hack-1080p.mp4">Download 1080p MP4</a>
+        <a class="dl-btn" href="/assets/media/05-apawn-reward-hack.gif?v=2" download="05-apawn-reward-hack.gif">Download HD GIF</a>
+        <a class="dl-btn" href="/blog/game-posttrain-lab/">Read Post-Training Lab &rarr;</a>
+      </div>
+      <details class="deep-dive">
+        <summary>Show exact math &amp; benchmark proof</summary>
+        <div class="deep-dive-body">
+          <ul>
+            <li><strong>Reward hack rate:</strong> Edge-pawn <code>a2-a3</code> opening spam dropped from <code>60.3%</code> to <code>1.5%</code> after auditing and tightening the RLVR verifier.</li>
+            <li><strong>Honest coaching score:</strong> Coach All-Clean accuracy rose to <code>92.0%</code>, surpassing the much larger <code>Gemma-4-26B</code> teacher baseline at <code>88.7%</code>.</li>
+            <li><strong>Faithfulness audit:</strong> Passed a <code>100%</code> chain-of-thought sabotage flip audit, verifying that reasoning text tracks actual move quality rather than boilerplate.</li>
+          </ul>
+        </div>
+      </details>
     </article>
   </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        var text = el.textContent.replace(/^Ready-to-post caption:\s*/i, '').trim();
+        navigator.clipboard.writeText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
