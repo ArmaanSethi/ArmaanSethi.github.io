@@ -165,17 +165,17 @@
           <div class="figure-head">
             <div>
               <p class="figure-kicker">1080p Visual Clip &middot; Silent Reasoning in Action</p>
-              <h3 class="figure-title">One Tiny Brain. 16 Silent Loops. Watch It Change Its Mind.</h3>
+              <h3 class="figure-title">One Brain. 16 Silent Loops. Watch It Find a Queen Sacrifice.</h3>
             </div>
             <a class="ctrl-btn active emerald" href="/chess-fm/loopchess.html" style="text-decoration:none;">Scrub R=1..16 Live &rarr;</a>
           </div>
           <div style="border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fbf9f5;aspect-ratio:16/9;">
-            <video poster="/assets/media/01-loop-mind-change-poster.png" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing LoopChess changing its mind from Be2 at Loop 1 to Nd5 at Loop 6" style="width:100%;height:100%;object-fit:cover;display:block;">
-              <source src="/assets/media/01-loop-mind-change.mp4?v=3" type="video/mp4" />
+            <video poster="/assets/media/01-loop-mind-change-poster.png?v=4" controls autoplay loop muted playsinline preload="metadata" aria-label="Animation showing LoopChess-50M on Morphy's Opera Game changing its mind from Qd3 at Loop 1 and Qb7 at Loops 2 to 5 to the Queen sacrifice Qb8+!! by Loop 6" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <source src="/assets/media/01-loop-mind-change.mp4?v=4" type="video/mp4" />
             </video>
           </div>
           <div class="inspector-strip">
-            <span><strong>Takeaway:</strong> With zero tree search, recycling the same 1M weights lets the model abandon its Loop-1 rushed guess (<code>Be2</code>) and lock onto the winning tactic (<code>Nd5!</code>) by Loop 6.</span>
+            <span><strong>Takeaway:</strong> On Paul Morphy's Opera Game (zero tree search), real <code>LoopChess-50M</code> weights abandon the Loop-1 gut guess (<code>Qd3</code>) and Loop-4 decoy (<code>Qb7</code>) to spot the forced Queen sacrifice <code>1. Qb8+!! Nxb8 2. Rd8#</code> by Loop 6.</span>
           </div>
         </div>
 
@@ -349,8 +349,11 @@
         </div>
 
         <div class="takeaway-strip cobalt" style="max-width:var(--wide);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
-          <div><strong>Full Interactive Deep Dive:</strong> Explore the Procrustes alignment diagram, self-gating breakdown, interactive angular dilution slider, and 7-model Platonic hub.</div>
-          <a class="ctrl-btn active cobalt" href="/blog/platonic-grafting/" style="text-decoration:none;white-space:nowrap;">Read Platonic Grafting &rarr;</a>
+          <div><strong>Pillar 2 &middot; Platonic Grafting:</strong> Splicing live thoughts from a 58.2M dense model into a 0.93M looped model with zero retraining. Try the live chessboard transplant lab or read the deep dive.</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a class="ctrl-btn active emerald" href="/blog/platonic-grafting/lab.html" style="text-decoration:none;white-space:nowrap;">Open Grafting Lab &rarr;</a>
+            <a class="ctrl-btn active cobalt" href="/blog/platonic-grafting/" style="text-decoration:none;white-space:nowrap;">Read Deep Dive &rarr;</a>
+          </div>
         </div>
       </section>
 
